@@ -15,7 +15,6 @@ import {
   ChevronRight,
   Layers,
   Search,
-  ExternalLink,
   List
 } from 'lucide-react';
 import { grammarQuestions as GRAMMAR_QUESTIONS, vocabularyList as N5_VOCAB_LIST } from './data';
@@ -665,18 +664,6 @@ export default function App() {
               </div>
             )}
 
-            {/* Credit Link */}
-            <div className="pt-2 text-center">
-              <a
-                href="https://nihongoichiban.com/2011/04/30/complete-list-of-vocabulary-for-the-jlpt-n5/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-500 hover:text-indigo-600 transition-colors"
-              >
-                Vocab reference: Nihongo Ichiban JLPT N5 List
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
           </div>
         )}
 
