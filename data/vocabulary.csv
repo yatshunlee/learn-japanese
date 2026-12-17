@@ -696,3 +696,205 @@ kanji,furigana,romaji,meaning,row
 渡す,わたす,watasu,"to hand over, to pass",わ-ん
 渡る,わたる,wataru,to cross (a bridge / street),わ-ん
 悪い,わるい,warui,"bad, poor, inferior",わ-ん
+つ,つ,tsu,Generic counter (can count anything),Counter
+人,にん,nin,Used for counting people,Counter
+名,めい,mei,Formal counter for people,Counter
+匹,ひき,hiki,Used for counting small to medium-sized animals,Counter
+頭,とう,tou,Used for counting large animals,Counter
+羽,わ,wa,Used for counting birds and rabbits,Counter
+個,こ,ko,General counter for counting small objects,Counter
+本,ほん,hon,Used for long cylindrical objects,Counter
+枚,まい,mai,Used for flat thin objects,Counter
+冊,さつ,satsu,Used for bound objects like books and magazines,Counter
+台,だい,dai,Used for machines vehicles and equipment,Counter
+着,ちゃく,chaku,Used for clothing items,Counter
+足,そく,soku,Used for pairs of footwear,Counter
+杯,はい,hai,Used for cups and glasses of drinks,Counter
+時,じ,ji,Used for counting hours,Counter
+分,ふん,fun,Used for counting minutes,Counter
+秒,びょう,byou,Used for counting seconds,Counter
+日,にち,nichi,Used for counting days,Counter
+週,しゅう,shuu,Used for counting weeks,Counter
+か月,かげつ,kagetsu,Used for counting months,Counter
+年,ねん,nen,Used for counting years,Counter
+回,かい,kai,Used for counting occurrences or times something happens,Counter
+度,ど,do,Used for counting degrees and occurrences,Counter
+軒,けん,ken,Used for counting houses and buildings,Counter
+棟,とう,tou,Used for counting buildings (more formal),Counter
+階,かい,kai,Used for counting floors of a building,Counter
+便,びん,bin,Used for counting flights buses and trains,Counter
+号,ごう,gou,Used for numbered items like trains rooms and highways,Counter
+キロ,きろ,kiro,Used for counting kilometers,Counter
+メートル,めーとる,meetoru,Used for counting meters,Counter
+歳/才,さい,sai,Used for counting age,Counter
+円,えん,en,Used for counting Japanese yen,Counter
+一つ,ひとつ,hitotsu,one thing,つ
+二つ,ふたつ,futatsu,two things,つ
+三つ,みっつ,mittsu,three things,つ
+四つ,よっつ,yottsu,four things,つ
+五つ,いつつ,itsutsu,five things,つ
+六つ,むっつ,muttsu,six things,つ
+七つ,ななつ,nanatsu,seven things,つ
+八つ,やっつ,yattsu,eight things,つ
+九つ,ここのつ,kokonotsu,nine things,つ
+十,とお,too,ten things,つ
+一人,ひとり,hitori,one person,人
+二人,ふたり,futari,two people,人
+三人,さんにん,sannin,three people,人
+四人,よにん,yonin,four people,人
+五人,ごにん,gonin,five people,人
+六人,ろくにん,rokunin,six people,人
+七人,しちにん,shichinin,seven people,人
+八人,はちにん,hachinin,eight people,人
+九人,きゅうにん,kyuunin,nine people,人
+十人,じゅうにん,juunin,ten people,人
+一枚,いちまい,ichimai,one flat object,枚
+二枚,にまい,nimai,two flat objects,枚
+三枚,さんまい,sanmai,three flat objects,枚
+四枚,よんまい,yonmai,four flat objects,枚
+五枚,ごまい,gomai,five flat objects,枚
+六枚,ろくまい,rokumai,six flat objects,枚
+七枚,ななまい,nanamai,seven flat objects,枚
+八枚,はちまい,hachimai,eight flat objects,枚
+九枚,きゅうまい,kyuumai,nine flat objects,枚
+十枚,じゅうまい,juumai,ten flat objects,枚
+一本,いっぽん,ippon,one long object,本
+二本,にほん,nihon,two long objects,本
+三本,さんぼん,sanbon,three long objects,本
+四本,よんほん,yonhon,four long objects,本
+五本,ごほん,gohon,five long objects,本
+六本,ろっぽん,roppon,six long objects,本
+七本,ななほん,nanahon,seven long objects,本
+八本,はっぽん,happon,eight long objects,本
+九本,きゅうほん,kyuuhon,nine long objects,本
+十本,じゅっぽん,juppon,ten long objects,本
+一匹,いっぴき,ippiki,one small animal,匹
+二匹,にひき,nihiki,two small animals,匹
+三匹,さんびき,sanbiki,three small animals,匹
+四匹,よんひき,yonhiki,four small animals,匹
+五匹,ごひき,gohiki,five small animals,匹
+六匹,ろっぴき,roppiki,six small animals,匹
+七匹,ななひき,nanahiki,seven small animals,匹
+八匹,はっぴき,happiki,eight small animals,匹
+九匹,きゅうひき,kyuuhiki,nine small animals,匹
+十匹,じゅっぴき,juppiki,ten small animals,匹
+一台,いちだい,ichidai,one machine or vehicle,台
+二台,にだい,nidai,two machines or vehicles,台
+三台,さんだい,sandai,three machines or vehicles,台
+四台,よんだい,yondai,four machines or vehicles,台
+五台,ごだい,godai,five machines or vehicles,台
+六台,ろくだい,rokudai,six machines or vehicles,台
+七台,ななだい,nanadai,seven machines or vehicles,台
+八台,はちだい,hachidai,eight machines or vehicles,台
+九台,きゅうだい,kyuudai,nine machines or vehicles,台
+十台,じゅうだい,juudai,ten machines or vehicles,台
+一個,いっこ,ikko,one small object,個
+二個,にこ,niko,two small objects,個
+三個,さんこ,sanko,three small objects,個
+四個,よんこ,yonko,four small objects,個
+五個,ごこ,goko,five small objects,個
+六個,ろっこ,rokko,six small objects,個
+七個,ななこ,nanako,seven small objects,個
+八個,はちこ,hachiko,eight small objects,個
+九個,きゅうこ,kyuuko,nine small objects,個
+十個,じゅっこ,jukko,ten small objects,個
+一歳,いっさい,issai,one year old,歳/才
+二歳,にさい,nisai,two years old,歳/才
+三歳,さんさい,sansai,three years old,歳/才
+四歳,よんさい,yonsai,four years old,歳/才
+五歳,ごさい,gosai,five years old,歳/才
+六歳,ろくさい,rokusai,six years old,歳/才
+七歳,ななさい,nanasai,seven years old,歳/才
+八歳,はっさい,hassai,eight years old,歳/才
+九歳,きゅうさい,kyuusai,nine years old,歳/才
+十歳,じゅっさい,jussai,ten years old,歳/才
+一回,いっかい,ikkai,one time,回
+二回,にかい,nikai,two times,回
+三回,さんかい,sankai,three times,回
+四回,よんかい,yonkai,four times,回
+五回,ごかい,gokai,five times,回
+六回,ろっかい,rokkai,six times,回
+七回,ななかい,nanakai,seven times,回
+八回,はっかい,hakkai,eight times,回
+九回,きゅうかい,kyuukai,nine times,回
+十回,じゅっかい,jukkai,ten times,回
+一階,いっかい,ikkai,first floor,階
+二階,にかい,nikai,second floor,階
+三階,さんがい,sangai,third floor,階
+四階,よんかい,yonkai,fourth floor,階
+五階,ごかい,gokai,fifth floor,階
+六階,ろっかい,rokkai,sixth floor,階
+七階,ななかい,nanakai,seventh floor,階
+八階,はっかい,hakkai,eighth floor,階
+九階,きゅうかい,kyuukai,ninth floor,階
+十階,じゅっかい,jukkai,tenth floor,階
+一円,いちえん,ichien,one yen,円
+二円,にえん,nien,two yen,円
+三円,さんえん,sanen,three yen,円
+四円,よえん,yoen,four yen,円
+五円,ごえん,goen,five yen,円
+六円,ろくえん,rokue n,six yen,円
+七円,ななえん,nanaen,seven yen,円
+八円,はちえん,hachien,eight yen,円
+九円,きゅうえん,kyuuen,nine yen,円
+十円,じゅうえん,juuen,ten yen,円
+一分,いっぷん,ippun,one minute,分
+二分,にふん,nifun,two minutes,分
+三分,さんぷん,sanpun,three minutes,分
+四分,よんぷん,yonpun,four minutes,分
+五分,ごふん,gofun,five minutes,分
+六分,ろっぷん,roppun,six minutes,分
+七分,ななふん,nanafun,seven minutes,分
+八分,はっぷん,happun,eight minutes,分
+九分,きゅうふん,kyuufun,nine minutes,分
+十分,じゅっぷん,juppun,ten minutes,分
+一時間,いちじかん,ichijikan,one hour,時
+二時間,にじかん,nijikan,two hours,時
+三時間,さんじかん,sanjikan,three hours,時
+四時間,よじかん,yojikan,four hours,時
+五時間,ごじかん,gojikan,five hours,時
+六時間,ろくじかん,rokujikan,six hours,時
+七時間,ななじかん,nanajikan,seven hours,時
+八時間,はちじかん,hachijikan,eight hours,時
+九時間,くじかん,kujikan,nine hours,時
+十時間,じゅうじかん,juujikan,ten hours,時
+一日,ついたち,tsuitachi,first day of the month,日
+二日,ふつか,futsuka,second day of the month,日
+三日,みっか,mikka,third day of the month,日
+四日,よっか,yokka,fourth day of the month,日
+五日,いつか,itsuka,fifth day of the month,日
+六日,むいか,muika,sixth day of the month,日
+七日,なのか,nanoka,seventh day of the month,日
+八日,ようか,youka,eighth day of the month,日
+九日,ここのか,kokonoka,ninth day of the month,日
+十日,とおか,tooka,tenth day of the month,日
+一週間,いっしゅうかん,isshuukan,one week,週
+二週間,にしゅうかん,nishuukan,two weeks,週
+三週間,さんしゅうかん,sanshuukan,three weeks,週
+四週間,よんしゅうかん,yonshuukan,four weeks,週
+五週間,ごしゅうかん,goshuukan,five weeks,週
+六週間,ろくしゅうかん,rokushuukan,six weeks,週
+七週間,ななしゅうかん,nanashuukan,seven weeks,週
+八週間,はっしゅうかん,hasshuukan,eight weeks,週
+九週間,きゅうしゅうかん,kyuushuukan,nine weeks,週
+十週間,じゅっしゅうかん,jusshuukan,ten weeks,週
+一か月,いっかげつ,ikkagetsu,one month,か月
+二か月,にかげつ,nikagetsu,two months,か月
+三か月,さんかげつ,sankagetsu,three months,か月
+四か月,よんかげつ,yonkagetsu,four months,か月
+五か月,ごかげつ,gokagetsu,five months,か月
+六か月,ろっかげつ,rokkagetsu,six months,か月
+七か月,ななかげつ,nanakagetsu,seven months,か月
+八か月,はっかげつ,hakkagetsu,eight months,か月
+九か月,きゅうかげつ,kyuukagetsu,nine months,か月
+十か月,じゅっかげつ,jukkagetsu,ten months,か月
+一年,いちねん,ichinen,one year,年
+二年,にねん,ninen,two years,年
+三年,さんねん,sannen,three years,年
+四年,よねん,yonen,four years,年
+五年,ごねん,gonen,five years,年
+六年,ろくねん,rokunen,six years,年
+七年,ななねん,nananen,seven years,年
+八年,はちねん,hachinen,eight years,年
+九年,きゅうねん,kyuunen,nine years,年
+十年,じゅうねん,juunen,ten years,年

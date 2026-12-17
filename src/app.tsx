@@ -8,8 +8,6 @@ import {
   ArrowLeft,
   RotateCcw,
   Sparkles,
-  Flame,
-  Trophy,
   Eye,
   EyeOff,
   FileSpreadsheet,
@@ -21,6 +19,34 @@ import {
   List
 } from 'lucide-react';
 import { grammarQuestions as GRAMMAR_QUESTIONS, vocabularyList as N5_VOCAB_LIST } from './data';
+
+function getHktDateKey(date = new Date()) {
+  const dateParts = Object.fromEntries(
+    new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Hong_Kong',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    })
+      .formatToParts(date)
+      .map(({ type, value }) => [type, value])
+  );
+  return `${dateParts.year}${dateParts.month}${dateParts.day}`;
+}
+
+function createSeededRandom(seed) {
+  let state = 2166136261;
+  for (let i = 0; i < seed.length; i += 1) {
+    state = Math.imul(state ^ seed.charCodeAt(i), 16777619);
+  }
+
+  return () => {
+    let value = (state += 0x6d2b79f5);
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 // Curated hiragana pool for synthesizing plausible fallback distractors
 const HIRAGANA_POOL = [
@@ -41,27 +67,29 @@ const HIRAGANA_POOL = [
   'ぱ', 'ぴ', 'ぷ', 'ぺ', 'ぽ'
 ];
 
-// Synthesize a plausible furigana distractor preserving the exact same ending character
-function makeFakeFurigana(targetFurigana, seenSet) {
+// Synthesize a furigana distractor preserving the first and last characters
+function makeFakeFurigana(targetFurigana, seenSet, random) {
+  const firstChar = targetFurigana.slice(0, 1);
   const endingChar = targetFurigana.slice(-1);
-  const targetLen = Math.max(2, targetFurigana.length);
-  for (let attempt = 0; attempt < 25; attempt++) {
-    let prefix = '';
-    for (let k = 0; k < targetLen - 1; k++) {
-      prefix += HIRAGANA_POOL[Math.floor(Math.random() * HIRAGANA_POOL.length)];
+  const targetLen = Math.max(3, targetFurigana.length);
+
+  for (let attempt = 0; ; attempt += 1) {
+    const candidateLen = targetLen + Math.floor(attempt / 25);
+    let middle = '';
+    for (let k = 0; k < candidateLen - 2; k += 1) {
+      middle += HIRAGANA_POOL[Math.floor(random() * HIRAGANA_POOL.length)];
     }
-    const candidate = prefix + endingChar;
+    const candidate = firstChar + middle + endingChar;
     if (!seenSet.has(candidate)) {
       return candidate;
     }
   }
-  return HIRAGANA_POOL[Math.floor(Math.random() * HIRAGANA_POOL.length)] + endingChar;
 }
 
 // ============================================================================
 // DYNAMIC DISTRACTOR GENERATOR FOR NIHONGO ICHIBAN VOCAB
 // ============================================================================
-function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en') {
+function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en', random = Math.random) {
   return vocabEntries.map((entry, i) => {
     // Determine question direction
     const hasKanji = entry.kanji && entry.kanji !== entry.furigana;
@@ -84,18 +112,20 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en') {
     const seenMeaning = new Set([entry.meaning]);
 
     if (isKanjiToKana) {
-      // Priority 1: Real N5 words with the exact same ending furigana character
+      // Priority 1: Real N5 words with the same first and last furigana characters
+      const firstChar = entry.furigana.slice(0, 1);
       const endingChar = entry.furigana.slice(-1);
-      const sameEndingPool = allVocabPool
+      const sameBoundaryPool = allVocabPool
         .filter(
           (v) =>
             v.furigana !== entry.furigana &&
             v.meaning !== entry.meaning &&
+            v.furigana.slice(0, 1) === firstChar &&
             v.furigana.slice(-1) === endingChar
         )
-        .sort(() => Math.random() - 0.5);
+        .sort(() => random() - 0.5);
 
-      for (const candidate of sameEndingPool) {
+      for (const candidate of sameBoundaryPool) {
         if (distractors.length >= 3) break;
         if (!seenFurigana.has(candidate.furigana)) {
           seenFurigana.add(candidate.furigana);
@@ -103,9 +133,9 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en') {
         }
       }
 
-      // Priority 2 (fallback): Synthesize plausible furigana strings with the same ending
+      // Priority 2: Synthesize furigana with the same first and last characters
       while (distractors.length < 3) {
-        const fakeReading = makeFakeFurigana(entry.furigana, seenFurigana);
+        const fakeReading = makeFakeFurigana(entry.furigana, seenFurigana, random);
         seenFurigana.add(fakeReading);
         distractors.push({
           kanji: '',
@@ -127,7 +157,7 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en') {
         (v) => v.meaning !== entry.meaning && v.furigana !== entry.furigana
       );
       const sourcePool = sameRowPool.length >= 3 ? sameRowPool : fallbackPool;
-      const shuffledSource = [...sourcePool].sort(() => Math.random() - 0.5);
+      const shuffledSource = [...sourcePool].sort(() => random() - 0.5);
 
       for (const candidate of shuffledSource) {
         if (distractors.length >= 3) break;
@@ -139,12 +169,12 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en') {
       }
     }
 
-    const choices = [...distractors, entry].sort(() => Math.random() - 0.5);
+    const choices = [...distractors, entry].sort(() => random() - 0.5);
     const answerIndex = choices.findIndex((c) => c === entry);
 
     if (isKanjiToKana) {
       return {
-        id: `vocab-k2k-${entry.row}-${entry.romaji}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+        id: `vocab-k2k-${entry.row}-${entry.romaji}-${i}-${random().toString(36).slice(2, 5)}`,
         category: 'Vocab',
         topic: `N5 Vocab (${entry.row})`,
         question: entry.kanji,
@@ -159,7 +189,7 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en') {
     }
 
     return {
-      id: `vocab-${entry.row}-${entry.romaji}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+      id: `vocab-${entry.row}-${entry.romaji}-${i}-${random().toString(36).slice(2, 5)}`,
       category: 'Vocab',
       topic: `N5 Vocab (${entry.row})`,
       question: isJpToEn ? displayJP : entry.meaning,
@@ -192,26 +222,10 @@ export default function App() {
     }
   });
 
-  const [progress, setProgress] = useState(() => {
-    try {
-      const saved = localStorage.getItem('n5_topic_progress');
-      return saved ? JSON.parse(saved) : {};
-    } catch {
-      return {};
-    }
-  });
-
-  const [streak, setStreak] = useState(() => {
-    try {
-      return parseInt(localStorage.getItem('n5_streak') || '0', 10);
-    } catch {
-      return 0;
-    }
-  });
-
   const [showRomaji, setShowRomaji] = useState(true);
+  const [practiceMode, setPracticeMode] = useState('daily');
   const [quizMode, setQuizMode] = useState('jp-to-en'); // 'jp-to-en' | 'en-to-jp' | 'mixed'
-  const [quizLength, setQuizLength] = useState(10); // 10 | 15
+  const [quizLength, setQuizLength] = useState(10); // 5 | 10 | 15
 
   // Navigation: 'topics' | 'browse' | 'quiz' | 'results'
   const [view, setView] = useState('topics');
@@ -223,12 +237,13 @@ export default function App() {
 
   // Active quiz state
   const [quizTitle, setQuizTitle] = useState('');
-  const [quizKey, setQuizKey] = useState('');
-  const [quizSourceVocab, setQuizSourceVocab] = useState(null); // for "Next Round"
   const [quizQuestions, setQuizQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
   const [answersLog, setAnswersLog] = useState([]);
+
+  const createQuizRandom = () =>
+    practiceMode === 'daily' ? createSeededRandom(getHktDateKey()) : Math.random;
 
   useEffect(() => {
     try {
@@ -237,22 +252,6 @@ export default function App() {
       console.error('Failed to save custom questions', e);
     }
   }, [customQuestions]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('n5_topic_progress', JSON.stringify(progress));
-    } catch (e) {
-      console.error('Failed to save progress', e);
-    }
-  }, [progress]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('n5_streak', String(streak));
-    } catch (e) {
-      console.error('Failed to save streak', e);
-    }
-  }, [streak]);
 
   // Unique vocabulary rows
   const vocabRows = useMemo(() => {
@@ -340,22 +339,16 @@ export default function App() {
     });
   }, [searchQuery, browseRow]);
 
-  const totalMastered = useMemo(
-    () => Object.values(progress).filter((p) => p.bestScore >= 80).length,
-    [progress]
-  );
-
   // Start a quiz from a vocab list or static question list
-  const startVocabQuiz = (title, key, entries) => {
+  const startVocabQuiz = (title, entries) => {
+    const random = createQuizRandom();
     // For Kanji → Kana mode, prefer entries that actually have kanji different from furigana
     const kanjiOnly = entries.filter((e) => e.kanji && e.kanji !== e.furigana);
     const pool =
       quizMode === 'kanji-to-kana' && kanjiOnly.length > 0 ? kanjiOnly : entries;
-    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, quizLength);
-    const qs = generateVocabQuestions(shuffled, N5_VOCAB_LIST, quizMode);
+    const shuffled = [...pool].sort(() => random() - 0.5).slice(0, quizLength);
+    const qs = generateVocabQuestions(shuffled, N5_VOCAB_LIST, quizMode, random);
     setQuizTitle(title);
-    setQuizKey(key);
-    setQuizSourceVocab(entries);
     setQuizQuestions(qs);
     setCurrentIndex(0);
     setSelectedOption(null);
@@ -364,13 +357,13 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const startStaticQuiz = (title, key, questionsList, shuffle = false) => {
-    const deck = shuffle
-      ? [...questionsList].sort(() => Math.random() - 0.5)
-      : [...questionsList];
+  const startStaticQuiz = (title, questionsList) => {
+    const random = createQuizRandom();
+    const deck =
+      practiceMode === 'daily'
+        ? [...questionsList].sort(() => random() - 0.5)
+        : [...questionsList];
     setQuizTitle(title);
-    setQuizKey(key);
-    setQuizSourceVocab(null);
     setQuizQuestions(deck);
     setCurrentIndex(0);
     setSelectedOption(null);
@@ -380,16 +373,25 @@ export default function App() {
   };
 
   const startMixedReview = () => {
+    const random = createQuizRandom();
+    const grammarCount = Math.min(4, quizLength, GRAMMAR_QUESTIONS.length);
+    const vocabCount = quizLength - grammarCount;
     const sampleVocab = [...N5_VOCAB_LIST]
-      .sort(() => Math.random() - 0.5)
-      .slice(0, Math.max(6, quizLength - 4));
-    const vQs = generateVocabQuestions(sampleVocab, N5_VOCAB_LIST, quizMode);
-    const gQs = [...GRAMMAR_QUESTIONS].sort(() => Math.random() - 0.5).slice(0, 4);
-    const combined = [...vQs, ...gQs].sort(() => Math.random() - 0.5);
+      .sort(() => random() - 0.5)
+      .slice(0, vocabCount);
+    const vQs = generateVocabQuestions(sampleVocab, N5_VOCAB_LIST, quizMode, random);
+    const gQs = [...GRAMMAR_QUESTIONS].sort(() => random() - 0.5).slice(0, grammarCount);
+    const combined = [...vQs, ...gQs].sort(() => random() - 0.5);
     setQuizTitle('Mixed N5 Review');
-    setQuizKey('mixed-all');
-    setQuizSourceVocab(N5_VOCAB_LIST);
     setQuizQuestions(combined);
+    setCurrentIndex(0);
+    setSelectedOption(null);
+    setAnswersLog([]);
+    setView('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const retryQuiz = () => {
     setCurrentIndex(0);
     setSelectedOption(null);
     setAnswersLog([]);
@@ -404,7 +406,6 @@ export default function App() {
 
     setSelectedOption(optionIdx);
     setAnswersLog((prev) => [...prev, { question: currentQ, selected: optionIdx, isCorrect }]);
-    setStreak((s) => (isCorrect ? s + 1 : 0));
   };
 
   const handleNext = () => {
@@ -413,30 +414,12 @@ export default function App() {
       setSelectedOption(null);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      const correctCount = answersLog.filter((a) => a.isCorrect).length;
-      const pct = Math.round((correctCount / quizQuestions.length) * 100);
-      if (quizKey) {
-        setProgress((prev) => {
-          const existing = prev[quizKey] || { bestScore: 0, attempts: 0 };
-          return {
-            ...prev,
-            [quizKey]: {
-              bestScore: Math.max(existing.bestScore, pct),
-              attempts: existing.attempts + 1,
-              lastScore: pct
-            }
-          };
-        });
-      }
       setView('results');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   const currentQ = quizQuestions[currentIndex];
-  const quizCorrectCount = answersLog.filter((a) => a.isCorrect).length;
-  const quizScorePct =
-    quizQuestions.length > 0 ? Math.round((quizCorrectCount / quizQuestions.length) * 100) : 0;
 
   return (
     <div
@@ -464,14 +447,6 @@ export default function App() {
           </button>
 
           <div className="flex items-center gap-2">
-            <div
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-amber-50 border border-amber-200/80 text-amber-700 text-xs font-bold"
-              title="Current answer streak"
-            >
-              <Flame className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-              <span>{streak}</span>
-            </div>
-
             <button
               onClick={() => setShowRomaji((v) => !v)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all active:scale-95 ${
@@ -499,14 +474,10 @@ export default function App() {
                 桜
               </div>
               <div className="relative z-10 flex flex-col gap-3">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 px-2.5 py-1 rounded-full text-rose-200">
                     <Sparkles className="w-3.5 h-3.5" />
                     Nihongo Ichiban N5
-                  </span>
-                  <span className="text-xs font-medium text-slate-300 flex items-center gap-1">
-                    <Trophy className="w-3.5 h-3.5 text-amber-300" />
-                    {totalMastered}/{topicCards.length} Mastered
                   </span>
                 </div>
 
@@ -519,6 +490,33 @@ export default function App() {
 
                 {/* Quick Mode & Length Selector */}
                 <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                  <div
+                    className="inline-flex rounded-xl bg-white/10 p-0.5 text-[11px] font-semibold"
+                    aria-label="Question selection mode"
+                  >
+                    {[
+                      { id: 'daily', label: 'Daily' },
+                      { id: 'random', label: 'Random' }
+                    ].map((mode) => (
+                      <button
+                        key={mode.id}
+                        onClick={() => setPracticeMode(mode.id)}
+                        aria-pressed={practiceMode === mode.id}
+                        title={
+                          mode.id === 'daily'
+                            ? 'Use the same HKT-seeded questions for the day'
+                            : 'Choose questions randomly each time'
+                        }
+                        className={`px-2.5 py-1 rounded-lg transition-all ${
+                          practiceMode === mode.id
+                            ? 'bg-white text-slate-900'
+                            : 'text-slate-200 hover:text-white'
+                        }`}
+                      >
+                        {mode.label}
+                      </button>
+                    ))}
+                  </div>
                   <div className="inline-flex flex-wrap rounded-xl bg-white/10 p-0.5 text-[11px] font-semibold">
                     {[
                       { id: 'jp-to-en', label: 'JP → EN' },
@@ -538,7 +536,7 @@ export default function App() {
                     ))}
                   </div>
                   <div className="inline-flex rounded-xl bg-white/10 p-0.5 text-[11px] font-semibold">
-                    {[10, 15].map((len) => (
+                    {[5, 10, 15].map((len) => (
                       <button
                         key={len}
                         onClick={() => setQuizLength(len)}
@@ -617,8 +615,6 @@ export default function App() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {filteredTopics.map((item) => {
-                  const stat = progress[item.key];
-                  const bestScore = stat?.bestScore ?? null;
                   const isVocab = item.category === 'Vocab';
 
                   return (
@@ -626,8 +622,8 @@ export default function App() {
                       key={item.key}
                       onClick={() =>
                         item.vocabEntries
-                          ? startVocabQuiz(item.topic, item.key, item.vocabEntries)
-                          : startStaticQuiz(item.topic, item.key, item.questions, false)
+                          ? startVocabQuiz(item.topic, item.vocabEntries)
+                          : startStaticQuiz(item.topic, item.questions)
                       }
                       className="group bg-white border border-stone-200/90 hover:border-indigo-300 rounded-2xl p-4 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:shadow-md transition-all active:scale-[0.98] flex flex-col gap-3"
                     >
@@ -649,17 +645,6 @@ export default function App() {
                           {item.isCustom ? `Custom • ${item.category}` : item.category}
                         </div>
 
-                        {bestScore !== null && (
-                          <span
-                            className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                              bestScore >= 80
-                                ? 'bg-emerald-50 text-emerald-700'
-                                : 'bg-stone-100 text-stone-600'
-                            }`}
-                          >
-                            Best {bestScore}%
-                          </span>
-                        )}
                       </div>
 
                       <div className="flex items-center justify-between gap-2">
@@ -674,14 +659,6 @@ export default function App() {
                         </div>
                       </div>
 
-                      <div className="w-full h-1.5 bg-stone-100 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full rounded-full transition-all duration-500 ${
-                            bestScore >= 80 ? 'bg-emerald-500' : 'bg-rose-400'
-                          }`}
-                          style={{ width: `${bestScore ?? 0}%` }}
-                        />
-                      </div>
                     </button>
                   );
                 })}
@@ -945,7 +922,7 @@ export default function App() {
                   ) : (
                     <>
                       See Results
-                      <Trophy className="w-4 h-4" />
+                      <ArrowRight className="w-4 h-4" />
                     </>
                   )}
                 </button>
@@ -958,42 +935,24 @@ export default function App() {
         {view === 'results' && (
           <div className="space-y-5">
             <div className="bg-white border border-stone-200 rounded-3xl p-6 text-center shadow-sm space-y-4">
-              <div
-                className={`w-16 h-16 rounded-2xl mx-auto flex items-center justify-center ${
-                  quizScorePct >= 80
-                    ? 'bg-emerald-100 text-emerald-600'
-                    : quizScorePct >= 50
-                    ? 'bg-amber-100 text-amber-600'
-                    : 'bg-rose-100 text-rose-600'
-                }`}
-              >
-                <Trophy className="w-8 h-8" />
+              <div className="w-16 h-16 rounded-2xl mx-auto flex items-center justify-center bg-indigo-50 text-indigo-600">
+                <BookOpen className="w-8 h-8" />
               </div>
 
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-stone-400">
-                  {quizTitle}
+                  Practice complete
                 </p>
-                <h2 className="text-4xl font-extrabold text-slate-900 mt-1">
-                  {quizScorePct}%
-                </h2>
-                <p className="text-sm text-stone-600 mt-1">
-                  You got <strong className="text-slate-900">{quizCorrectCount}</strong> out of{' '}
-                  <strong className="text-slate-900">{quizQuestions.length}</strong> right.
-                </p>
+                <h2 className="text-xl font-extrabold text-slate-900 mt-1">{quizTitle}</h2>
               </div>
 
               <div className="flex items-center gap-2.5 pt-2">
                 <button
-                  onClick={() =>
-                    quizSourceVocab
-                      ? startVocabQuiz(quizTitle, quizKey, quizSourceVocab)
-                      : startStaticQuiz(quizTitle, quizKey, quizQuestions, true)
-                  }
+                  onClick={retryQuiz}
                   className="flex-1 flex items-center justify-center gap-2 bg-rose-500 hover:bg-rose-600 active:scale-[0.98] text-white font-bold py-3 px-4 rounded-2xl text-sm transition-all"
                 >
                   <RotateCcw className="w-4 h-4" />
-                  {quizSourceVocab ? 'Next Round' : 'Retry'}
+                  Try Again
                 </button>
                 <button
                   onClick={() => setView('topics')}
@@ -1007,9 +966,7 @@ export default function App() {
 
             {answersLog.some((a) => !a.isCorrect) ? (
               <div className="space-y-3">
-                <h3 className="text-sm font-bold text-slate-700 px-1">
-                  Review Missed Questions ({answersLog.filter((a) => !a.isCorrect).length})
-                </h3>
+                <h3 className="text-sm font-bold text-slate-700 px-1">Review these questions</h3>
                 {answersLog
                   .filter((a) => !a.isCorrect)
                   .map((entry, idx) => (
@@ -1039,13 +996,7 @@ export default function App() {
                     </div>
                   ))}
               </div>
-            ) : (
-              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-center">
-                <p className="font-bold text-emerald-800 text-sm">
-                  Perfect score! すばらしい！ Every question answered correctly.
-                </p>
-              </div>
-            )}
+            ) : null}
           </div>
         )}
 
