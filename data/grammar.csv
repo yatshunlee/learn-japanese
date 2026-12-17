@@ -1,0 +1,16 @@
+id,topic,question,romaji,option1,option2,option3,option4,answer,explanation
+g-part-1,Particles (は/が/を/に/で),わたし ( ___ ) がくせいです。,Watashi ( ___ ) gakusei desu.,は,を,に,で,1,"The topic marker「は」(pronounced ""wa"") marks what the sentence is about: ""As for me, I am a student."""
+g-part-2,Particles (は/が/を/に/で),りんご ( ___ ) たべます。,Ringo ( ___ ) tabemasu.,は,を,で,へ,2,"The direct object marker「を」(pronounced ""o"") marks the thing receiving the action of the verb."
+g-part-3,Particles (は/が/を/に/で),としょかん ( ___ ) べんきょうします。,Toshokan ( ___ ) benkyou shimasu.,を,へ,で,が,3,"The particle「で」marks the location where an active action takes place: ""I study AT the library."""
+g-part-4,Particles (は/が/を/に/で),あした とうきょう ( ___ ) いきます。,Ashita Toukyou ( ___ ) ikimasu.,を,で,が,に,4,"The particle「に」(or「へ」) marks the destination of movement verbs like いきます (go), きます (come), and かえります (return)."
+g-part-5,Particles (は/が/を/に/で),7じ ( ___ ) おきます。,Shichi-ji ( ___ ) okimasu.,に,で,を,は,1,"Use「に」with specific points in time (hours, days of the week, dates)."
+g-verb-1,Verb Conjugations (ます/て/ない),わたしは にくを たべ ( ___ )。,Watashi wa niku o tabe ( ___ ).,です,でした,ません,じゃありません,3,"To make a polite verb negative (""do not eat""), change「ます」to「ません」: たべます → たべません."
+g-verb-2,Verb Conjugations (ます/て/ない),きのう えいがを み ( ___ )。,Kinou eiga o mi ( ___ ).,ます,ません,じゃありません,ました,4,"To express a completed action in the past (""watched""), change「ます」to「ました」."
+g-verb-3,Verb Conjugations (ます/て/ない),まどを あけ ( ___ ) ください。,Mado o ake ( ___ ) kudasai.,て,で,た,ない,1,"To politely ask someone to do something, use the Te-form +「ください」: あける (ru-verb) → あけてください."
+g-verb-4,Verb Conjugations (ます/て/ない),きのう べんきょうし ( ___ )。(Past Negative),Kinou benkyou shi ( ___ ).,ませんでした,ません,ました,じゃありません,1,"The polite past negative form of a verb is「ませんでした」: ""I did not study yesterday."""
+g-verb-5,Verb Conjugations (ます/て/ない),ここで しゃしんを とら ( ___ ) でください。,Koko de shashin o tora ( ___ ) de kudasai.,ない,ます,て,ました,1,"To politely ask someone NOT to do something, use Nai-form +「でください」: とる → とらないでください."
+g-adj-1,Adjectives (い / な),この へやは ( ___ ) です。(quiet),Kono heya wa ( ___ ) desu.,しずか,しずかな,しずかく,しずかい,1,"「しずか」is a na-adjective. Before「です」, drop「な」and say「しずかです」."
+g-adj-2,Adjectives (い / な),きのうは さむ ( ___ ) です。(cold - past),Kinou wa samu ( ___ ) desu.,かった,くない,くなかった,でした,1,"To put an i-adjective in the past tense, replace「い」with「かった」: さむい → さむかったです."
+g-adj-3,Adjectives (い / な),これは ( ___ ) ほん です。(interesting),Kore wa ( ___ ) hon desu.,おもしろい,おもしろいな,おもしろく,おもしろ,1,An i-adjective connects directly before a noun without adding「な」: おもしろい + ほん.
+g-adj-4,Adjectives (い / な),あの まちは ( ___ ) です。(famous - na-adj before noun: ゆうめいな),Ano machi wa ( ___ ) desu.,ゆうめい,ゆうめいな,ゆうめいく,ゆうめいい,1,"「ゆうめい」(famous) is a na-adjective even though it ends in「い」! Before です, use「ゆうめいです」."
+g-adj-5,Adjectives (い / な),この りんごは おいし ( ___ ) です。(not delicious),Kono ringo wa oishi ( ___ ) desu.,くない,じゃない,かった,くなかった,1,"To negate an i-adjective, drop the final「い」and add「くない」: おいしい → おいしくないです."
