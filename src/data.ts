@@ -1,4 +1,5 @@
 import grammarCsv from '../data/grammar.csv?raw';
+import n5IntensiveCsv from '../data/n5_intensive.csv?raw';
 import vocabularyCsv from '../data/vocabulary.csv?raw';
 
 export type VocabularyEntry = {
@@ -7,13 +8,28 @@ export type VocabularyEntry = {
   romaji: string;
   meaning: string;
   row: string;
+  category: string;
 };
 
 export type GrammarQuestion = {
   id: string;
   category: 'Grammar';
   topic: string;
+  topicGroup: string;
   question: string;
+  subtitleHint: string;
+  romaji: string;
+  options: string[];
+  answer: number;
+  explanation: string;
+};
+
+export type PilotQuestion = {
+  id: string;
+  category: 'N5 Pilot';
+  topic: string;
+  question: string;
+  subtitleHint: string;
   romaji: string;
   options: string[];
   answer: number;
@@ -79,39 +95,69 @@ export const vocabularyList: VocabularyEntry[] = parseTable(vocabularyCsv, [
   'romaji',
   'meaning',
   'row',
+  'category',
 ]).map((entry) => ({
   kanji: entry.kanji,
   furigana: entry.furigana,
   romaji: entry.romaji,
   meaning: entry.meaning,
   row: entry.row,
+  category: entry.category,
 }));
 
 export const grammarQuestions: GrammarQuestion[] = parseTable(grammarCsv, [
   'id',
-  'topic',
-  'question',
-  'romaji',
-  'option1',
-  'option2',
-  'option3',
-  'option4',
+  'topic_group',
+  'grammar_point',
+  'question_type',
+  'prompt_jp',
+  'prompt_en',
+  'options',
   'answer',
   'explanation',
+  'distractor_notes',
 ]).map((entry) => {
-  const answer = Number(entry.answer);
-  if (!Number.isInteger(answer) || answer < 1 || answer > 4) {
-    throw new Error(`Invalid answer index for grammar question "${entry.id}".`);
+  const options = entry.question_type === 'star_ordering'
+    ? entry.options.split(/(?:^|\s)\d+\.\s*/).filter(Boolean)
+    : entry.options.split('|').map((option) => option.trim());
+  const answer = options.indexOf(entry.answer);
+
+  if (options.length !== 4 || answer === -1) {
+    throw new Error(`Invalid options or answer for grammar question "${entry.id}".`);
   }
 
   return {
     id: entry.id,
     category: 'Grammar',
-    topic: entry.topic,
-    question: entry.question,
-    romaji: entry.romaji,
-    options: [entry.option1, entry.option2, entry.option3, entry.option4],
-    answer: answer - 1,
-    explanation: entry.explanation,
+    topic: entry.grammar_point,
+    topicGroup: entry.topic_group,
+    question: entry.prompt_jp,
+    subtitleHint: entry.prompt_en,
+    romaji: '',
+    options,
+    answer,
+    explanation: `${entry.explanation} ${entry.distractor_notes}`,
   };
 });
+
+export const n5PilotQuestions: PilotQuestion[] = parseTable(n5IntensiveCsv, [
+  'id',
+  'type',
+  'category',
+  'question',
+  'answer',
+  'option_2',
+  'option_3',
+  'option_4',
+  'explanation',
+]).map((entry) => ({
+  id: entry.id,
+  category: 'N5 Pilot',
+  topic: entry.category,
+  question: entry.question,
+  subtitleHint: entry.type,
+  romaji: '',
+  options: [entry.answer, entry.option_2, entry.option_3, entry.option_4],
+  answer: 0,
+  explanation: entry.explanation,
+}));

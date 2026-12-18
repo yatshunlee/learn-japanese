@@ -3,8 +3,10 @@
 Practice JLPT N5 vocabulary and grammar with quizzes and a vocabulary browser.
 
 Built-in content is maintained in [`data/vocabulary.csv`](./data/vocabulary.csv)
-and [`data/grammar.csv`](./data/grammar.csv). CSV upload and paste import are
-disabled in the app.
+and [`data/grammar.csv`](./data/grammar.csv). Vocabulary decks are grouped by
+their category, and the **N5 Pilot** tab contains practice questions from
+[`data/n5_intensive.csv`](./data/n5_intensive.csv). CSV upload and paste import
+are disabled in the app.
 
 ## Run locally
 

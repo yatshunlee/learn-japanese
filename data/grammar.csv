@@ -1,16 +1,501 @@
-id,topic,question,romaji,option1,option2,option3,option4,answer,explanation
-g-part-1,Particles (は/が/を/に/で),わたし ( ___ ) がくせいです。,Watashi ( ___ ) gakusei desu.,は,を,に,で,1,"The topic marker「は」(pronounced ""wa"") marks what the sentence is about: ""As for me, I am a student."""
-g-part-2,Particles (は/が/を/に/で),りんご ( ___ ) たべます。,Ringo ( ___ ) tabemasu.,は,を,で,へ,2,"The direct object marker「を」(pronounced ""o"") marks the thing receiving the action of the verb."
-g-part-3,Particles (は/が/を/に/で),としょかん ( ___ ) べんきょうします。,Toshokan ( ___ ) benkyou shimasu.,を,へ,で,が,3,"The particle「で」marks the location where an active action takes place: ""I study AT the library."""
-g-part-4,Particles (は/が/を/に/で),あした とうきょう ( ___ ) いきます。,Ashita Toukyou ( ___ ) ikimasu.,を,で,が,に,4,"The particle「に」(or「へ」) marks the destination of movement verbs like いきます (go), きます (come), and かえります (return)."
-g-part-5,Particles (は/が/を/に/で),7じ ( ___ ) おきます。,Shichi-ji ( ___ ) okimasu.,に,で,を,は,1,"Use「に」with specific points in time (hours, days of the week, dates)."
-g-verb-1,Verb Conjugations (ます/て/ない),わたしは にくを たべ ( ___ )。,Watashi wa niku o tabe ( ___ ).,です,でした,ません,じゃありません,3,"To make a polite verb negative (""do not eat""), change「ます」to「ません」: たべます → たべません."
-g-verb-2,Verb Conjugations (ます/て/ない),きのう えいがを み ( ___ )。,Kinou eiga o mi ( ___ ).,ます,ません,じゃありません,ました,4,"To express a completed action in the past (""watched""), change「ます」to「ました」."
-g-verb-3,Verb Conjugations (ます/て/ない),まどを あけ ( ___ ) ください。,Mado o ake ( ___ ) kudasai.,て,で,た,ない,1,"To politely ask someone to do something, use the Te-form +「ください」: あける (ru-verb) → あけてください."
-g-verb-4,Verb Conjugations (ます/て/ない),きのう べんきょうし ( ___ )。(Past Negative),Kinou benkyou shi ( ___ ).,ませんでした,ません,ました,じゃありません,1,"The polite past negative form of a verb is「ませんでした」: ""I did not study yesterday."""
-g-verb-5,Verb Conjugations (ます/て/ない),ここで しゃしんを とら ( ___ ) でください。,Koko de shashin o tora ( ___ ) de kudasai.,ない,ます,て,ました,1,"To politely ask someone NOT to do something, use Nai-form +「でください」: とる → とらないでください."
-g-adj-1,Adjectives (い / な),この へやは ( ___ ) です。(quiet),Kono heya wa ( ___ ) desu.,しずか,しずかな,しずかく,しずかい,1,"「しずか」is a na-adjective. Before「です」, drop「な」and say「しずかです」."
-g-adj-2,Adjectives (い / な),きのうは さむ ( ___ ) です。(cold - past),Kinou wa samu ( ___ ) desu.,かった,くない,くなかった,でした,1,"To put an i-adjective in the past tense, replace「い」with「かった」: さむい → さむかったです."
-g-adj-3,Adjectives (い / な),これは ( ___ ) ほん です。(interesting),Kore wa ( ___ ) hon desu.,おもしろい,おもしろいな,おもしろく,おもしろ,1,An i-adjective connects directly before a noun without adding「な」: おもしろい + ほん.
-g-adj-4,Adjectives (い / な),あの まちは ( ___ ) です。(famous - na-adj before noun: ゆうめいな),Ano machi wa ( ___ ) desu.,ゆうめい,ゆうめいな,ゆうめいく,ゆうめいい,1,"「ゆうめい」(famous) is a na-adjective even though it ends in「い」! Before です, use「ゆうめいです」."
-g-adj-5,Adjectives (い / な),この りんごは おいし ( ___ ) です。(not delicious),Kono ringo wa oishi ( ___ ) desu.,くない,じゃない,かった,くなかった,1,"To negate an i-adjective, drop the final「い」and add「くない」: おいしい → おいしくないです."
+﻿id,topic_group,grammar_point,question_type,prompt_jp,prompt_en,options,answer,explanation,distractor_notes
+1,copula_noun,〜は〜です,fill_in_blank,わたしは がくせい（　）。,I am a student.,です|だ|ます|いる,です,Polite copula for nouns/na-adjectives.,だ is plain; ます is verb.
+2,copula_noun,〜は〜じゃありません,fill_in_blank,きのうは やすみ（　）。,Yesterday was not a day off.,じゃありません|じゃないです|ありません|でした,じゃありません,Polite negative copula.,ありません is non-existence.
+3,copula_noun,〜でした,fill_in_blank,おとといは にちようび（　）。,The day before yesterday was Sunday.,でした|です|だ|ます,でした,Polite past affirmative copula.,です is non-past.
+4,copula_noun,〜じゃありませんでした,fill_in_blank,せんせいは けんきゅうしゃ（　）。,The teacher was not a researcher.,じゃありませんでした|じゃない|ありません|でした,じゃありませんでした,Polite past negative copula.,じゃない is casual.
+5,copula_noun,〜も,fill_in_blank,はい、わたし（　） にほんじんです。,"Yes, I am also Japanese.",も|が|を|に,も,も marks 'also/too'.,が/を/に do not mean 'also'.
+6,copula_noun,〜の (possession),fill_in_blank,これは わたし（　） かばんです。,This is my bag.,の|は|が|を,の,の links two nouns.,は/が/を cannot modify nouns directly.
+7,copula_noun,〜の (ellipsis),fill_in_blank,この ほんは だれの ですか。— わたし（　）です。,Whose book is this? — Mine.,の|は|が|を,の,の substitutes for a noun.,を cannot precede です.
+8,copula_noun,〜か (question),fill_in_blank,あれは ぎんこうです（　）。,Is that over there a bank?,か|ね|よ|な,か,か turns a statement into a question.,ね seeks agreement.
+9,copula_noun,〜と〜 (and),fill_in_blank,つくえの うえに ほん（　） ペンが あります。,There are a book and a pen on the desk.,と|や|も|か,と,と exhaustively connects nouns.,や is non-exhaustive.
+10,copula_noun,〜や〜 (examples),fill_in_blank,かばんに りんご（　） みかんが はいっています。,"In the bag there are apples, mandarins, etc.",や|と|に|で,や,や lists non-exhaustive examples.,と implies a complete list.
+11,copula_noun,こそあど (これ),fill_in_blank,（　）は わたしの じしょです。,This (near speaker) is my dictionary.,これ|この|ここ|どれ,これ,これ is standalone.,この requires a noun.
+12,copula_noun,こそあど (その),fill_in_blank,（　）とけいは いくらですか。,How much is that watch (near listener)?,その|それ|そこ|どの,その,その modifies a noun.,それ is standalone.
+13,copula_noun,こそあど (どこ),fill_in_blank,おてあらいは （　）ですか。,Where is the restroom?,どこ|どれ|だれ|なに,どこ,どこ asks for location.,どれ asks for selection.
+14,copula_noun,こそあど (こちら),fill_in_blank,うけつけは （　）です。,Reception is this way (polite).,こちら|ここ|これ|こう,こちら,こちら is polite direction.,ここ is neutral.
+15,copula_noun,だれ,fill_in_blank,あの ひとは （　）ですか。,Who is that person?,だれ|なに|どこ|いつ,だれ,だれ asks for a person.,なに asks for a thing.
+16,copula_noun,なん,fill_in_blank,それは （　）の ざっしですか。,What kind of magazine is that?,なん|なに|だれ|どれ,なん,なん precedes の/counters.,なに is standalone.
+17,particles,は (topic),fill_in_blank,さくら（　） きれいです。,"As for sakura, it's pretty.",は|を|に|で,は,は marks the topic.,を marks direct objects.
+18,particles,が (existence),fill_in_blank,きょうしつに せんせい（　） います。,There is a teacher in the classroom.,が|は|を|で,が,が marks the subject of existence.,を is transitive.
+19,particles,を (object),fill_in_blank,まいあさ コーヒー（　） のみます。,I drink coffee every morning.,を|が|に|へ,を,を marks direct object.,に marks targets.
+20,particles,に (time),fill_in_blank,7じ（　） おきます。,I wake up at 7 o'clock.,に|で|を|は,に,に marks specific times.,で is duration/means.
+21,particles,に (destination),fill_in_blank,まいにち がっこう（　） いきます。,I go to school every day.,に|で|を|から,に,に marks destination.,から is origin.
+22,particles,へ (direction),fill_in_blank,らいしゅう きょうと（　） りょこうします。,Next week I'll travel toward Kyoto.,へ|を|で|が,へ,へ emphasizes direction.,を cannot mark destinations.
+23,particles,で (action place),fill_in_blank,としょかん（　） べんきょうします。,I study at the library.,で|に|を|が,で,で marks action location.,に is for existence.
+24,particles,で (means),fill_in_blank,でんしゃ（　） かいしゃへ いきます。,I go to the office by train.,で|に|を|が,で,で marks transport/tools.,に is time/destination.
+25,particles,から (start),fill_in_blank,9じ（　） はたらきます。,I work from 9 o'clock.,から|まで|に|で,から,から marks starting point.,まで is endpoint.
+26,particles,まで (end),fill_in_blank,ぎんこうは 3じ（　） です。,The bank is open until 3 o'clock.,まで|から|へ|を,まで,まで marks endpoint.,から is start.
+27,particles,に (recipient),fill_in_blank,ともだち（　） プレゼントを あげました。,I gave a present to my friend.,に|を|で|が,に,に marks recipient.,を marks object.
+28,particles,に (source),fill_in_blank,せんせい（　） ほんを もらいました。,I received a book from the teacher.,に|を|が|へ,に,に marks giver with もらう.,へ is direction.
+29,particles,と (companion),fill_in_blank,かぞく（　） いっしょに たべます。,I eat with my family.,と|に|を|が,と,と marks companion.,を marks object.
+30,particles,も (negative),fill_in_blank,きのう なに（　） たべませんでした。,I didn't eat anything yesterday.,も|が|を|に,も,Interrogative + も + negative = nothing.,を + negative is normal.
+31,particles,か (indefinite),fill_in_blank,だれ（　） きましたか。,Did someone come?,か|も|は|を,か,Interrogative + か = some-.,も + negative = no-.
+32,particles,ね (agreement),fill_in_blank,きょうは あついですね（　）。,"It's hot today, isn't it?",ね|か|を|に,ね,ね seeks agreement.,か asks a question.
+33,particles,よ (assertion),fill_in_blank,この でんしゃは とうきょうへ いきます（　）。,This train goes to Tokyo.,よ|か|の|が,よ,よ emphasizes new info.,か asks a question.
+34,particles,しか〜ない,fill_in_blank,みず（　） のみません。,I only drink water.,しか|だけ|も|を,しか,しか requires negative.,だけ is affirmative.
+35,particles,だけ,fill_in_blank,ひらがな（　） よめます。,I can read only hiragana.,だけ|しか|も|に,だけ,だけ pairs with affirmative.,しか is negative.
+36,existence,あります,fill_in_blank,れいぞうこに たまごが （　）。,There are eggs in the fridge.,あります|います|します|なります,あります,Inanimate existence.,います is animate.
+37,existence,います,fill_in_blank,にわに いぬが （　）。,There is a dog in the yard.,います|あります|します|できます,います,Animate existence.,あります is inanimate.
+38,existence,の うえに,fill_in_blank,ベッド（　） ねこが います。,There is a cat on the bed.,の うえに|を うえに|で うえに|が うえに,の うえに,Location noun takes の.,を/で/が are wrong.
+39,existence,の したに,fill_in_blank,テーブルの （　） くつが あります。,Shoes are under the table.,したに|うえに|となりに|なかに,したに,した = under.,うえ = above.
+40,existence,の なかに,fill_in_blank,はこの （　） てがみが はいっています。,A letter is inside the box.,なかに|そとに|まえに|うしろに,なかに,なか = inside.,そと = outside.
+41,existence,の となりに,fill_in_blank,ゆうびんきょくの （　） ぎんこうが あります。,A bank is next to the post office.,となりに|あいだに|まえに|そばに,となりに,となり = adjacent.,あいだ = between.
+42,existence,の あいだに,fill_in_blank,えきと がっこうの （　） こうえんが あります。,A park is between station and school.,あいだに|となりに|うえに|なかに,あいだに,あいだ = between.,となり = next to.
+43,verbs_tense,ます-form,fill_in_blank,まいにち 6じに （　）。,I wake up at 6 every day.,おきます|おきました|おきません|おきませんでした,おきます,Habitual present.,おきました is past.
+44,verbs_tense,ません-form,fill_in_blank,にちようびは しごとを （　）。,I don't work on Sundays.,しません|しました|します|しませんでした,しません,Present/future negative.,しませんでした is past.
+45,verbs_tense,ました-form,fill_in_blank,きのう えいがを （　）。,I watched a movie yesterday.,みました|みます|みません|みませんでした,みました,Completed past.,みます is present.
+46,verbs_tense,て-form,fill_in_blank,うちへ （　）、てを あらいます。,I go home and wash my hands.,かえって|かえる|かえり|かえった,かえって,て-form chains actions.,Plain forms cannot.
+47,verbs_tense,てください,fill_in_blank,ここに なまえを （　）。,Please write your name here.,かいてください|かきますください|かかないください|かいたください,かいてください,Polite request.,Other forms fail.
+48,verbs_tense,ている,fill_in_blank,いま おんがくを （　）。,I'm listening to music now.,きいています|ききます|ききました|ききません,きいています,Progressive action.,ききます is habitual.
+49,verbs_tense,てもいい,fill_in_blank,しゃしんを とって（　）。,May I take a photo?,もいいですか|はいけません|てはいけません|なくてもいい,もいいですか,Permission.,てはいけません is prohibition.
+50,verbs_tense,てはいけません,fill_in_blank,ここで たばこを すって（　）。,You must not smoke here.,はいけません|もいいです|なくてもいい|てきます,はいけません,Prohibition.,もいいです is permission.
+51,verbs_tense,ない-form,fill_in_blank,あした かいぎに （　）。,I won't attend tomorrow.,いかない|いく|いった|いって,いかない,Plain negative.,いく is affirmative.
+52,verbs_tense,ないでください,fill_in_blank,わすれないで（　）。,Please don't forget.,ください|ます|です|だ,ください,Negative request.,ます cannot follow ない.
+53,verbs_tense,なければならない,fill_in_blank,あした はやく （　）。,I must wake up early tomorrow.,おきなければなりません|おきらなくていい|おきています|おきたかった,おきなければなりません,Obligation.,なくていい is optional.
+54,verbs_tense,なくてもいい,fill_in_blank,くつを ぬが（　）。,You don't have to take off shoes.,なくてもいいです|なければなりません|てはいけません|てみます,なくてもいいです,No obligation.,なければなりません is required.
+55,verbs_tense,たことがある,fill_in_blank,ふじさんに のぼった（　）。,I have climbed Mt. Fuji.,ことがあります|ことがありません|ところです|ばかりです,ことがあります,Past experience.,ところです is timing.
+56,verbs_tense,たり〜たりする,fill_in_blank,やすみのひは ほんを よんだり（　）。,"On days off I read books, etc.",します|います|あります|なります,します,Lists sample actions.,います is progressive.
+57,verbs_tense,なる (i-adj),fill_in_blank,そとが くら（　）。,It has gotten dark outside.,くなりました|くあります|くいます|くします,くなりました,Change of state.,くします is transitive.
+58,verbs_tense,なる (na-adj),fill_in_blank,へやが きれいに （　）。,The room became clean.,なりました|しました|ありました|いました,なりました,Change of state.,しました is transitive.
+59,verbs_tense,たい,fill_in_blank,すしが たべ（　）。,I want to eat sushi.,たいです|ます|ません|ました,たいです,First-person desire.,ます is neutral.
+60,verbs_tense,ましょう,fill_in_blank,ちょっと やすみ（　）。,Let's rest a little.,ましょう|ませんか|ますか|ました,ましょう,Volitional proposal.,ませんか is softer.
+61,verbs_tense,ませんか,fill_in_blank,いっしょに ひるごはんを たべ（　）。,Won't you eat lunch together?,ませんか|ましょう|ます|ました,ませんか,Polite invitation.,ましょう is direct.
+62,verbs_tense,てくれる,fill_in_blank,ともだちが じてんしゃを かして（　）。,A friend lent me a bike.,くれました|あげました|もらいました|ました,くれました,Action for speaker.,あげました is outward.
+63,verbs_tense,てもらう,fill_in_blank,せんせいに にほんごを おしえて（　）。,I had the teacher teach me.,もらいました|あげました|くれました|きました,もらいました,Receiving action.,あげました is giving.
+64,verbs_tense,てあげる,fill_in_blank,おとうとに ほんを よんで（　）。,I read a book to my brother.,あげました|もらいました|くれました|います,あげました,Giving action.,もらいました is receiving.
+65,verbs_tense,つもり,fill_in_blank,あした とうきょうへ （　） つもりです。,I plan to go to Tokyo.,いく|いった|いって|いかない,いく,Intention.,いった is past.
+66,verbs_tense,ことができる,fill_in_blank,かんじを かく（　）。,I can write kanji.,ことができます|ことがあります|つもりです|ところです,ことができます,Ability.,ことがある is experience.
+67,verbs_tense,てみる,fill_in_blank,この ケーキを たべて（　）。,Try eating this cake.,みてください|みないでください|ています|あります,みてください,Trial.,ています is progressive.
+68,verbs_tense,たほうがいい,fill_in_blank,はやく ねた（　）。,You had better sleep early.,ほうがいいです|ほうがいです|ほうです|いいです,ほうがいいです,Advice.,ほうがいです is wrong.
+69,verbs_tense,まえに,fill_in_blank,ねる（　）、はを みがきます。,"Before sleeping, I brush my teeth.",まえに|あとで|ときに|ながら,まえに,Before V-ing.,あとで is after.
+70,verbs_tense,あとで,fill_in_blank,ごはんを たべた（　）、くすりを のみます。,"After eating, I take medicine.",あとで|まえに|ながら|まえ,あとで,After V-ing.,まえに is before.
+71,adjectives,i-adj polite,fill_in_blank,この ラーメンは おいしい（　）。,This ramen is delicious.,です|だ|に|な,です,Polite i-adj.,だ is plain.
+72,adjectives,i-adj neg,fill_in_blank,きょうは さむく（　）。,Today is not cold.,ありません|じゃない|です|でした,ありません,Negative i-adj.,じゃない is na-adj.
+73,adjectives,i-adj past,fill_in_blank,きのうの テストは むずかしかった（　）。,Yesterday's test was hard.,です|だ|に|な,です,Past i-adj.,だ is plain.
+74,adjectives,i-adj noun mod,fill_in_blank,（　） くるまを かいました。,I bought a new car.,あたらしい|あたらしな|あたらしく|あたらし,あたらしい,Direct modification.,な is for na-adj.
+75,adjectives,na-adj noun mod,fill_in_blank,（　） まちですね。,It's a quiet town.,しずかな|しずかい|しずかに|しずか,しずかな,na-adj + な + noun.,い is wrong.
+76,adjectives,na-adj neg,fill_in_blank,この へやは きれい（　）。,This room is not clean.,じゃありません|くありません|くない|いです,じゃありません,Negative na-adj.,くありません is i-adj.
+77,adjectives,いい neg,fill_in_blank,この てんきは よく（　）。,This weather isn't good.,ありません|くない|じゃない|です,ありません,Irregular よい/いい.,いいくない is wrong.
+78,adjectives,i-adj te-form,fill_in_blank,この かばんは かる（　）、じょうぶです。,Light and sturdy.,くて|で|な|に,くて,i-adj te-form.,で is na-adj.
+79,adjectives,na-adj te-form,fill_in_blank,この まちは にぎやか（　）、べんりです。,Lively and convenient.,で|て|くて|に,で,na-adj te-form.,くて is i-adj.
+80,adjectives,comparative,fill_in_blank,でんしゃは バス（　） はやいです。,Trains are faster than buses.,より|ほど|と|に,より,Comparison standard.,ほど is negative.
+81,adjectives,negative comp,fill_in_blank,きょうは きのう（　） さむくないです。,Not as cold as yesterday.,ほど|より|も|で,ほど,Negative comparison.,より is affirmative.
+82,counters_time,はん,fill_in_blank,いま 4じ（　） です。,It is 4:30.,はん|ふん|じゅう|にち,はん,Half past.,ふん is minute.
+83,counters_time,じかん,fill_in_blank,まいにち 2（　） べんきょうします。,Study for 2 hours.,じかん|じ|かげつ|にち,じかん,Duration in hours.,じ is clock time.
+84,counters_time,にん,fill_in_blank,きょうしつに 5（　） います。,5 people in class.,にん|こ|ほん|まい,にん,People counter.,こ/ほん/まい are objects.
+85,counters_time,まい,fill_in_blank,きってを 3（　） かいました。,Bought 3 stamps.,まい|だい|さつ|ひき,まい,Flat objects.,だい is machines.
+86,counters_time,さつ,fill_in_blank,ほんを 2（　） かりました。,Borrowed 2 books.,さつ|ほん|こ|つ,さつ,Bound volumes.,ほん is cylindrical.
+87,counters_time,ぽん,fill_in_blank,ペンを 1（　） ください。,1 pen please.,ぽん|ほん|ぼん|こ,ぽん,Sound change for 1本.,ほん is base.
+88,counters_time,だい,fill_in_blank,くるまが 4（　） あります。,4 cars.,だい|まい|ひき|にん,だい,Machines/vehicles.,ひき is animals.
+89,counters_time,びき,fill_in_blank,ねこが 3（　） います。,3 cats.,びき|ひき|ぴき|わ,びき,Rendaku for 3匹.,ひき is base.
+90,counters_time,よっつ,fill_in_blank,りんごを （　） ください。,4 apples please.,よっつ|よん|よにん|よっか,よっつ,Native counter.,よん is bare number.
+91,counters_time,ごろ,fill_in_blank,8じ（　） かえります。,Return around 8.,ごろ|くらい|まえ|あと,ごろ,Approximate time point.,くらい is duration.
+92,counters_time,くらい,fill_in_blank,30ぷん（　） かかります。,Takes about 30 min.,くらい|ごろ|に|へ,くらい,Approximate duration.,ごろ is time point.
+93,counters_time,いくら,fill_in_blank,この シャツは （　） ですか。,How much is this shirt?,いくら|いくつ|なんじ|だれ,いくら,Price question.,いくつ is count.
+94,clauses,noun mod,fill_in_blank,きのう （　） ほんは おもしろかったです。,The book I bought yesterday.,かった|かう|かって|かわない,かった,Plain past modifies noun.,Polite cannot.
+95,clauses,の とき,fill_in_blank,こども（　） とき、あそびました。,When I was a child.,の|な|い|に,の,Noun + の + とき.,な is na-adj.
+96,clauses,から (reason),fill_in_blank,あめが ふっている（　）、でかけません。,Because it's raining.,から|ので|が|と,から,Reason clause.,が is contrast.
+97,clauses,てから,fill_in_blank,てを あらっ（　）、たべます。,After washing hands.,てから|ても|ていて|ていく,てから,Sequential order.,ても is even if.
+98,clauses,ながら,fill_in_blank,おんがくを きき（　）、はしります。,While listening to music.,ながら|てから|まえに|あとで,ながら,Simultaneous action.,てから is sequential.
+99,clauses,てしまう,fill_in_blank,ケーキを ぜんぶ たべて（　）。,Ate the whole cake.,しまいました|いました|ありました|なりました,しまいました,Completion/regret.,いました is ongoing.
+100,clauses,ておく,fill_in_blank,チケットを かって（　）。,Buy tickets in advance.,おきます|います|みます|きます,おきます,Preparation.,みます is trial.
+101,clauses,と思う,fill_in_blank,あした はれると （　）。,I think it will be sunny.,おもいます|いいます|ききます|みます,おもいます,Opinion.,いいます is saying.
+102,clauses,と言う,fill_in_blank,らいしゅう くると （　）。,Said they're coming next week.,いっていました|おもっていました|みていました|していました,いっていました,Reported speech.,おもっていました is thought.
+103,clauses,でしょう,fill_in_blank,あしたも あつい（　）。,Probably hot tomorrow too.,でしょう|でした|です|か,でしょう,Conjecture.,でした is past.
+104,clauses,かもしれません,fill_in_blank,きょう やすむ（　）。,Might take the day off.,かもしれません|にちがいありません|はずです|べきです,かもしれません,Possibility.,にちがいありません is certain.
+105,clauses,ても,fill_in_blank,あめが ふっ（　）、いきます。,Even if it rains.,ても|てから|ていて|ていく,ても,Concessive.,てから is sequential.
+106,clauses,ないで,fill_in_blank,かさを持た（　）、でかけました。,Went out without umbrella.,ないで|なくて|なく|ずに,ないで,Unperformed action.,なくて is state/reason.
+107,clauses,すぎる,fill_in_blank,コーヒーは あま（　）。,Too sweet.,すぎます|たいです|やすいです|にくいです,すぎます,Excess.,たい is desire.
+108,clauses,やすい,fill_in_blank,この ペンは かき（　）。,Easy to write with.,やすいです|にくいです|たいです|そうです,やすいです,Ease.,にくいです is difficulty.
+109,clauses,にくい,fill_in_blank,この かんじは よみ（　）。,Hard to read.,にくいです|やすいです|たいです|そうです,にくいです,Difficulty.,やすい is ease.
+110,clauses,てある,fill_in_blank,まどが あけ（　）。,Window is left open.,てあります|ています|てみます|てきます,てあります,Resultant state.,ています is general.
+111,clauses,ところ,fill_in_blank,いま でかける（　） です。,About to head out.,ところ|こと|もの|ほう,ところ,Immediate timing.,こと nominalizes.
+112,clauses,こと,fill_in_blank,えを かく（　） が すきです。,Like drawing pictures.,こと|もの|ところ|の,こと,Nominalizer.,ところ is timing.
+113,clauses,し,fill_in_blank,やすいし、おいしい（　）、すきです。,Cheap and delicious.,し|が|と|に,し,Listing reasons.,と connects nouns.
+114,clauses,かどうか,fill_in_blank,くる（　）、わかりません。,Don't know if coming.,かどうか|とか|のに|から,かどうか,Whether or not.,のに is despite.
+115,clauses,かな,fill_in_blank,あした はれる（　）。,Wonder if it'll be sunny.,かな|よ|ね|ぞ,かな,Inner wondering.,ね seeks agreement.
+116,clauses,ように,fill_in_blank,わすれない（　）、メモします。,So I don't forget.,ように|ために|ことに|ものに,ように,Purpose (non-volitional).,ために is volitional.
+117,clauses,ために,fill_in_blank,にほんへ いく（　）、ためます。,Save money to go to Japan.,ために|ように|ことに|より,ために,Goal/purpose.,ように is state/ability.
+118,clauses,んです,fill_in_blank,どうして やすんだ（　）。,Why did you take off?,んですか|ますか|ですか|のです,んですか,Explanatory question.,ますか is neutral.
+119,conjugation,たべます (to eat) → て-form,conjugation,「たべます (to eat)」の て-form は どれですか。,Which is the て-form of たべます (to eat)?,たべて|たべって|たべんで|たべいた,たべて,Group 2 (Ichidan): drop ます → て.,Check verb group / adjective type conjugation rules.
+120,conjugation,みます (to see/watch) → て-form,conjugation,「みます (to see/watch)」の て-form は どれですか。,Which is the て-form of みます (to see/watch)?,みて|みって|みんで|みいた,みて,Group 2 (Ichidan): drop ます → て.,Check verb group / adjective type conjugation rules.
+121,conjugation,おきます (to wake up) → て-form,conjugation,「おきます (to wake up)」の て-form は どれですか。,Which is the て-form of おきます (to wake up)?,おきて|おきって|おいて|おきんで,おきて,Group 2 (Ichidan): drop ます → て.,Check verb group / adjective type conjugation rules.
+122,conjugation,ねます (to sleep) → て-form,conjugation,「ねます (to sleep)」の て-form は どれですか。,Which is the て-form of ねます (to sleep)?,ねて|ねって|ねんで|ねいた,ねて,Group 2 (Ichidan): drop ます → て.,Check verb group / adjective type conjugation rules.
+123,conjugation,かります (to borrow) → て-form,conjugation,「かります (to borrow)」の て-form は どれですか。,Which is the て-form of かります (to borrow)?,かりて|かりって|かりんで|かいって,かりて,Group 2 (Ichidan): exception ichidan verb.,Check verb group / adjective type conjugation rules.
+124,conjugation,あけます (to open) → て-form,conjugation,「あけます (to open)」の て-form は どれですか。,Which is the て-form of あけます (to open)?,あけて|あけって|あけんで|あけいた,あけて,Group 2 (Ichidan): drop ます → て.,Check verb group / adjective type conjugation rules.
+125,conjugation,しめます (to close) → て-form,conjugation,「しめます (to close)」の て-form は どれですか。,Which is the て-form of しめます (to close)?,しめて|しめって|しめんで|しめいた,しめて,Group 2 (Ichidan): drop ます → て.,Check verb group / adjective type conjugation rules.
+126,conjugation,おしえます (to teach) → て-form,conjugation,「おしえます (to teach)」の て-form は どれですか。,Which is the て-form of おしえます (to teach)?,おしえて|おしえって|おしえんで|おしえいた,おしえて,Group 2 (Ichidan): drop ます → て.,Check verb group / adjective type conjugation rules.
+127,conjugation,みます (to see) → ない-form,conjugation,「みます (to see)」の ない-form は どれですか。,Which is the ない-form of みます (to see)?,みない|みらない|まわない|みわない,みない,Group 2: drop ます → ない.,Check verb group / adjective type conjugation rules.
+128,conjugation,たべます (to eat) → ない-form,conjugation,「たべます (to eat)」の ない-form は どれですか。,Which is the ない-form of たべます (to eat)?,たべない|たべらない|たばない|たべわない,たべない,Group 2: drop ます → ない.,Check verb group / adjective type conjugation rules.
+129,conjugation,ねます (to sleep) → ない-form,conjugation,「ねます (to sleep)」の ない-form は どれですか。,Which is the ない-form of ねます (to sleep)?,ねない|ねらない|なない|ねわない,ねない,Group 2: drop ます → ない.,Check verb group / adjective type conjugation rules.
+130,conjugation,おきます (to wake up) → ない-form,conjugation,「おきます (to wake up)」の ない-form は どれですか。,Which is the ない-form of おきます (to wake up)?,おきない|おきらない|おかない|おきわない,おきない,Group 2: drop ます → ない.,Check verb group / adjective type conjugation rules.
+131,conjugation,かいます (to buy) → て-form,conjugation,「かいます (to buy)」の て-form は どれですか。,Which is the て-form of かいます (to buy)?,かって|かいて|かんで|かて,かって,Group 1 (う/つ/る → って).,Check verb group / adjective type conjugation rules.
+132,conjugation,まちます (to wait) → て-form,conjugation,「まちます (to wait)」の て-form は どれですか。,Which is the て-form of まちます (to wait)?,まって|まいて|まんで|まて,まって,Group 1 (う/つ/る → って).,Check verb group / adjective type conjugation rules.
+133,conjugation,かえります (to return) → て-form,conjugation,「かえります (to return)」の て-form は どれですか。,Which is the て-form of かえります (to return)?,かえって|かえりて|かえいて|かえんで,かえって,Group 1 (う/つ/る → って).,Check verb group / adjective type conjugation rules.
+134,conjugation,とります (to take) → て-form,conjugation,「とります (to take)」の て-form は どれですか。,Which is the て-form of とります (to take)?,とって|とりて|といて|とんで,とって,Group 1 (う/つ/る → って).,Check verb group / adjective type conjugation rules.
+135,conjugation,つくります (to make) → て-form,conjugation,「つくります (to make)」の て-form は どれですか。,Which is the て-form of つくります (to make)?,つくって|つくりて|つくいて|つくんで,つくって,Group 1 (う/つ/る → って).,Check verb group / adjective type conjugation rules.
+136,conjugation,あそびます (to play) → て-form,conjugation,「あそびます (to play)」の て-form は どれですか。,Which is the て-form of あそびます (to play)?,あそんで|あそびて|あそって|あそいて,あそんで,Group 1 (ぬ/ぶ/む → んで).,Check verb group / adjective type conjugation rules.
+137,conjugation,よびます (to call) → て-form,conjugation,「よびます (to call)」の て-form は どれですか。,Which is the て-form of よびます (to call)?,よんで|よびて|よって|よいて,よんで,Group 1 (ぬ/ぶ/む → んで).,Check verb group / adjective type conjugation rules.
+138,conjugation,のみます (to drink) → て-form,conjugation,「のみます (to drink)」の て-form は どれですか。,Which is the て-form of のみます (to drink)?,のんで|のみて|のって|のいて,のんで,Group 1 (ぬ/ぶ/む → んで).,Check verb group / adjective type conjugation rules.
+139,conjugation,よみます (to read) → て-form,conjugation,「よみます (to read)」の て-form は どれですか。,Which is the て-form of よみます (to read)?,よんで|よみて|よって|よいて,よんで,Group 1 (ぬ/ぶ/む → んで).,Check verb group / adjective type conjugation rules.
+140,conjugation,しにます (to die) → て-form,conjugation,「しにます (to die)」の て-form は どれですか。,Which is the て-form of しにます (to die)?,しんで|しにて|しって|しいて,しんで,Group 1 (ぬ/ぶ/む → んで).,Check verb group / adjective type conjugation rules.
+141,conjugation,かきます (to write) → て-form,conjugation,「かきます (to write)」の て-form は どれですか。,Which is the て-form of かきます (to write)?,かいて|かきて|かって|かいで,かいて,Group 1 (く → いて).,Check verb group / adjective type conjugation rules.
+142,conjugation,ききます (to listen) → て-form,conjugation,「ききます (to listen)」の て-form は どれですか。,Which is the て-form of ききます (to listen)?,きいて|ききて|きって|きいで,きいて,Group 1 (く → いて).,Check verb group / adjective type conjugation rules.
+143,conjugation,はたらきます (to work) → て-form,conjugation,「はたらきます (to work)」の て-form は どれですか。,Which is the て-form of はたらきます (to work)?,はたらいて|はたらきて|はたらって|はたらいで,はたらいて,Group 1 (く → いて).,Check verb group / adjective type conjugation rules.
+144,conjugation,あるきます (to walk) → て-form,conjugation,「あるきます (to walk)」の て-form は どれですか。,Which is the て-form of あるきます (to walk)?,あるいて|あるきて|あるって|あるいで,あるいて,Group 1 (く → いて).,Check verb group / adjective type conjugation rules.
+145,conjugation,いきます (to go) → て-form,conjugation,「いきます (to go)」の て-form は どれですか。,Which is the て-form of いきます (to go)?,いって|いいて|いきて|いんで,いって,Group 1 irregular exception: 行く → 行って.,Check verb group / adjective type conjugation rules.
+146,conjugation,およぎます (to swim) → て-form,conjugation,「およぎます (to swim)」の て-form は どれですか。,Which is the て-form of およぎます (to swim)?,およいで|およぎて|およいて|およって,およいで,Group 1 (ぐ → いで).,Check verb group / adjective type conjugation rules.
+147,conjugation,いそぎます (to hurry) → て-form,conjugation,「いそぎます (to hurry)」の て-form は どれですか。,Which is the て-form of いそぎます (to hurry)?,いそいで|いそぎて|いそいて|いそって,いそいで,Group 1 (ぐ → いで).,Check verb group / adjective type conjugation rules.
+148,conjugation,はなします (to speak) → て-form,conjugation,「はなします (to speak)」の て-form は どれですか。,Which is the て-form of はなします (to speak)?,はなして|はなきて|はないて|はなって,はなして,Group 1 (す → して).,Check verb group / adjective type conjugation rules.
+149,conjugation,だします (to take out) → て-form,conjugation,「だします (to take out)」の て-form は どれですか。,Which is the て-form of だします (to take out)?,だして|だきて|だいて|だって,だして,Group 1 (す → して).,Check verb group / adjective type conjugation rules.
+150,conjugation,かします (to lend) → て-form,conjugation,「かします (to lend)」の て-form は どれですか。,Which is the て-form of かします (to lend)?,かして|かきて|かいて|かって,かして,Group 1 (す → して).,Check verb group / adjective type conjugation rules.
+151,conjugation,きます (to come) → て-form,conjugation,「きます (to come)」の て-form は どれですか。,Which is the て-form of きます (to come)?,きて|きって|くって|こて,きて,Group 3 irregular: 来る → 来て (きて).,Check verb group / adjective type conjugation rules.
+152,conjugation,します (to do) → て-form,conjugation,「します (to do)」の て-form は どれですか。,Which is the て-form of します (to do)?,して|しって|すて|さって,して,Group 3 irregular: する → して.,Check verb group / adjective type conjugation rules.
+153,conjugation,べんきょうします (to study) → て-form,conjugation,「べんきょうします (to study)」の て-form は どれですか。,Which is the て-form of べんきょうします (to study)?,べんきょうして|べんきょうしって|べんきょうすて|べんきょうさって,べんきょうして,Group 3 する-verb.,Check verb group / adjective type conjugation rules.
+154,conjugation,かいます (to buy) → ない-form,conjugation,「かいます (to buy)」の ない-form は どれですか。,Which is the ない-form of かいます (to buy)?,かわない|かあない|かいない|かったない,かわない,Group 1 (う → わ + ない).,Check verb group / adjective type conjugation rules.
+155,conjugation,あいます (to meet) → ない-form,conjugation,「あいます (to meet)」の ない-form は どれですか。,Which is the ない-form of あいます (to meet)?,あわない|ああない|あいない|あったない,あわない,Group 1 (う → わ + ない).,Check verb group / adjective type conjugation rules.
+156,conjugation,いいます (to say) → ない-form,conjugation,「いいます (to say)」の ない-form は どれですか。,Which is the ない-form of いいます (to say)?,いわない|いあない|いいない|いったない,いわない,Group 1 (う → わ + ない).,Check verb group / adjective type conjugation rules.
+157,conjugation,まちます (to wait) → ない-form,conjugation,「まちます (to wait)」の ない-form は どれですか。,Which is the ない-form of まちます (to wait)?,またない|まちない|まってない|まわない,またない,Group 1 (つ → た + ない).,Check verb group / adjective type conjugation rules.
+158,conjugation,もちます (to hold) → ない-form,conjugation,「もちます (to hold)」の ない-form は どれですか。,Which is the ない-form of もちます (to hold)?,もたない|もちない|もってない|もわない,もたない,Group 1 (つ → た + ない).,Check verb group / adjective type conjugation rules.
+159,conjugation,かえります (to return) → ない-form,conjugation,「かえります (to return)」の ない-form は どれですか。,Which is the ない-form of かえります (to return)?,かえらない|かえりない|かえってない|かえない,かえらない,Group 1 (る → ら + ない).,Check verb group / adjective type conjugation rules.
+160,conjugation,のります (to ride) → ない-form,conjugation,「のります (to ride)」の ない-form は どれですか。,Which is the ない-form of のります (to ride)?,のらない|のりない|のってない|のわない,のらない,Group 1 (る → ら + ない).,Check verb group / adjective type conjugation rules.
+161,conjugation,のみます (to drink) → ない-form,conjugation,「のみます (to drink)」の ない-form は どれですか。,Which is the ない-form of のみます (to drink)?,のまない|のみない|のんでない|のわない,のまない,Group 1 (む → ま + ない).,Check verb group / adjective type conjugation rules.
+162,conjugation,よみます (to read) → ない-form,conjugation,「よみます (to read)」の ない-form は どれですか。,Which is the ない-form of よみます (to read)?,よまない|よみない|よんでない|よわない,よまない,Group 1 (む → ま + ない).,Check verb group / adjective type conjugation rules.
+163,conjugation,あそびます (to play) → ない-form,conjugation,「あそびます (to play)」の ない-form は どれですか。,Which is the ない-form of あそびます (to play)?,あそばない|あそびない|あそんでない|あそわない,あそばない,Group 1 (ぶ → ば + ない).,Check verb group / adjective type conjugation rules.
+164,conjugation,かきます (to write) → ない-form,conjugation,「かきます (to write)」の ない-form は どれですか。,Which is the ない-form of かきます (to write)?,かかない|かきない|かいてない|かわない,かかない,Group 1 (く → か + ない).,Check verb group / adjective type conjugation rules.
+165,conjugation,いきます (to go) → ない-form,conjugation,「いきます (to go)」の ない-form は どれですか。,Which is the ない-form of いきます (to go)?,いかない|いきない|いってない|いわない,いかない,Group 1 (く → か + ない).,Check verb group / adjective type conjugation rules.
+166,conjugation,およぎます (to swim) → ない-form,conjugation,「およぎます (to swim)」の ない-form は どれですか。,Which is the ない-form of およぎます (to swim)?,およがない|およぎない|およいでない|およわない,およがない,Group 1 (ぐ → が + ない).,Check verb group / adjective type conjugation rules.
+167,conjugation,はなします (to speak) → ない-form,conjugation,「はなします (to speak)」の ない-form は どれですか。,Which is the ない-form of はなします (to speak)?,はなさない|はなしない|はなしてない|はなわない,はなさない,Group 1 (す → さ + ない).,Check verb group / adjective type conjugation rules.
+168,conjugation,きます (to come) → ない-form,conjugation,「きます (to come)」の ない-form は どれですか。,Which is the ない-form of きます (to come)?,こない|きない|くらない|かいない,こない,Group 3 irregular: 来る → 来ない (こない).,Check verb group / adjective type conjugation rules.
+169,conjugation,します (to do) → ない-form,conjugation,「します (to do)」の ない-form は どれですか。,Which is the ない-form of します (to do)?,しない|さない|すない|しらない,しない,Group 3 irregular: する → しない.,Check verb group / adjective type conjugation rules.
+170,conjugation,たべます (to eat) → dictionary-form,conjugation,「たべます (to eat)」の dictionary-form は どれですか。,Which is the dictionary-form of たべます (to eat)?,たべる|たぶ|たべう|たべむ,たべる,Group 2: drop ます → る.,Check verb group / adjective type conjugation rules.
+171,conjugation,みます (to see) → dictionary-form,conjugation,「みます (to see)」の dictionary-form は どれですか。,Which is the dictionary-form of みます (to see)?,みる|む|みう|みむ,みる,Group 2: drop ます → る.,Check verb group / adjective type conjugation rules.
+172,conjugation,おきます (to wake up) → dictionary-form,conjugation,「おきます (to wake up)」の dictionary-form は どれですか。,Which is the dictionary-form of おきます (to wake up)?,おきる|おく|おきう|おきむ,おきる,Group 2: drop ます → る.,Check verb group / adjective type conjugation rules.
+173,conjugation,かいます (to buy) → dictionary-form,conjugation,「かいます (to buy)」の dictionary-form は どれですか。,Which is the dictionary-form of かいます (to buy)?,かう|かいる|かわる|かつ,かう,Group 1: い-row → う-row.,Check verb group / adjective type conjugation rules.
+174,conjugation,まちます (to wait) → dictionary-form,conjugation,「まちます (to wait)」の dictionary-form は どれですか。,Which is the dictionary-form of まちます (to wait)?,まつ|まちる|またる|ます,まつ,Group 1: ち → つ.,Check verb group / adjective type conjugation rules.
+175,conjugation,のみます (to drink) → dictionary-form,conjugation,「のみます (to drink)」の dictionary-form は どれですか。,Which is the dictionary-form of のみます (to drink)?,のむ|のみる|のまる|のぬ,のむ,Group 1: み → む.,Check verb group / adjective type conjugation rules.
+176,conjugation,かきます (to write) → dictionary-form,conjugation,「かきます (to write)」の dictionary-form は どれですか。,Which is the dictionary-form of かきます (to write)?,かく|かきる|かかる|かぐ,かく,Group 1: き → く.,Check verb group / adjective type conjugation rules.
+177,conjugation,およぎます (to swim) → dictionary-form,conjugation,「およぎます (to swim)」の dictionary-form は どれですか。,Which is the dictionary-form of およぎます (to swim)?,およぐ|およぎる|およがる|およく,およぐ,Group 1: ぎ → ぐ.,Check verb group / adjective type conjugation rules.
+178,conjugation,はなします (to speak) → dictionary-form,conjugation,「はなします (to speak)」の dictionary-form は どれですか。,Which is the dictionary-form of はなします (to speak)?,はなす|はなしる|はなさる|はなつ,はなす,Group 1: し → す.,Check verb group / adjective type conjugation rules.
+179,conjugation,きます (to come) → dictionary-form,conjugation,「きます (to come)」の dictionary-form は どれですか。,Which is the dictionary-form of きます (to come)?,くる|きる|かる|ころ,くる,Group 3 irregular: 来る (くる).,Check verb group / adjective type conjugation rules.
+180,conjugation,します (to do) → dictionary-form,conjugation,「します (to do)」の dictionary-form は どれですか。,Which is the dictionary-form of します (to do)?,する|しる|さる|そる,する,Group 3 irregular: する.,Check verb group / adjective type conjugation rules.
+181,conjugation,たべます (to eat) → た-form (plain past),conjugation,「たべます (to eat)」の た-form (plain past) は どれですか。,Which is the た-form (plain past) of たべます (to eat)?,たべた|たべった|たべんだ|たべいた,たべた,"Same sound rule as て-form, replacing て/で with た/だ.",Check verb group / adjective type conjugation rules.
+182,conjugation,いきます (to go) → た-form (plain past),conjugation,「いきます (to go)」の た-form (plain past) は どれですか。,Which is the た-form (plain past) of いきます (to go)?,いった|いいた|いきた|いんだ,いった,Group 1 irregular: 行く → 行った.,Check verb group / adjective type conjugation rules.
+183,conjugation,のみます (to drink) → た-form (plain past),conjugation,「のみます (to drink)」の た-form (plain past) は どれですか。,Which is the た-form (plain past) of のみます (to drink)?,のんだ|のみた|のった|のいた,のんだ,Group 1 (ぬ/ぶ/む → んだ).,Check verb group / adjective type conjugation rules.
+184,conjugation,かきます (to write) → た-form (plain past),conjugation,「かきます (to write)」の た-form (plain past) は どれですか。,Which is the た-form (plain past) of かきます (to write)?,かいた|かきた|かった|かいだ,かいた,Group 1 (く → いた).,Check verb group / adjective type conjugation rules.
+185,conjugation,およぎます (to swim) → た-form (plain past),conjugation,「およぎます (to swim)」の た-form (plain past) は どれですか。,Which is the た-form (plain past) of およぎます (to swim)?,およいだ|およぎた|およいた|およった,およいだ,Group 1 (ぐ → いだ).,Check verb group / adjective type conjugation rules.
+186,conjugation,はなします (to speak) → た-form (plain past),conjugation,「はなします (to speak)」の た-form (plain past) は どれですか。,Which is the た-form (plain past) of はなします (to speak)?,はなした|はなきた|はないた|はなった,はなした,Group 1 (す → した).,Check verb group / adjective type conjugation rules.
+187,conjugation,きます (to come) → た-form (plain past),conjugation,「きます (to come)」の た-form (plain past) は どれですか。,Which is the た-form (plain past) of きます (to come)?,きた|くた|かった|こた,きた,Group 3 irregular: 来る → 来た (きた).,Check verb group / adjective type conjugation rules.
+188,conjugation,します (to do) → た-form (plain past),conjugation,「します (to do)」の た-form (plain past) は どれですか。,Which is the た-form (plain past) of します (to do)?,した|すた|さった|しった,した,Group 3 irregular: する → した.,Check verb group / adjective type conjugation rules.
+189,conjugation,あついです (hot) → negative plain,conjugation,「あついです (hot)」の negative plain は どれですか。,Which is the negative plain of あついです (hot)?,あつくない|あつじゃない|あついじゃない|あつかない,あつくない,i-adj: い → くない.,Check verb group / adjective type conjugation rules.
+190,conjugation,さむいです (cold) → past affirmative,conjugation,「さむいです (cold)」の past affirmative は どれですか。,Which is the past affirmative of さむいです (cold)?,さむかった|さむいかった|さむでした|さむだ,さむかった,i-adj: い → かった.,Check verb group / adjective type conjugation rules.
+191,conjugation,おおきいです (big) → past negative,conjugation,「おおきいです (big)」の past negative は どれですか。,Which is the past negative of おおきいです (big)?,おおきくなかった|おおきくないだった|おおきじゃなかった|おおきかったない,おおきくなかった,i-adj: い → くなかった.,Check verb group / adjective type conjugation rules.
+192,conjugation,おいしいです (delicious) → て-form,conjugation,「おいしいです (delicious)」の て-form は どれですか。,Which is the て-form of おいしいです (delicious)?,おいしくて|おいしいで|おいしで|おいしって,おいしくて,i-adj: い → くて.,Check verb group / adjective type conjugation rules.
+193,conjugation,いいです (good) → past affirmative,conjugation,「いいです (good)」の past affirmative は どれですか。,Which is the past affirmative of いいです (good)?,よかった|いいかった|いかった|よいかった,よかった,Irregular: いい conjugates from よい.,Check verb group / adjective type conjugation rules.
+194,conjugation,いいです (good) → negative plain,conjugation,「いいです (good)」の negative plain は どれですか。,Which is the negative plain of いいです (good)?,よくない|いいくない|いくない|よくじゃない,よくない,Irregular: いい → よくない.,Check verb group / adjective type conjugation rules.
+195,conjugation,しずかです (quiet) → noun modifier,conjugation,「しずかです (quiet)」の noun modifier は どれですか。,Which is the noun modifier of しずかです (quiet)?,しずかな|しずかい|しずかに|しずか,しずかな,na-adj modifies nouns with な.,Check verb group / adjective type conjugation rules.
+196,conjugation,げんきです (healthy) → negative polite,conjugation,「げんきです (healthy)」の negative polite は どれですか。,Which is the negative polite of げんきです (healthy)?,げんきじゃありません|げんきくありません|げんきくないです|げんきじゃないありません,げんきじゃありません,na-adj negates like nouns.,Check verb group / adjective type conjugation rules.
+197,conjugation,きれいです (pretty/clean) → past polite,conjugation,「きれいです (pretty/clean)」の past polite は どれですか。,Which is the past polite of きれいです (pretty/clean)?,きれいでした|きれいかった|きれかった|きれいだ,きれいでした,きれい is a na-adjective despite ending in い.,Check verb group / adjective type conjugation rules.
+198,conjugation,ゆうめいです (famous) → て-form,conjugation,「ゆうめいです (famous)」の て-form は どれですか。,Which is the て-form of ゆうめいです (famous)?,ゆうめいで|ゆうめいくて|ゆうめいって|ゆうめいな,ゆうめいで,ゆうめい is a na-adjective → で.,Check verb group / adjective type conjugation rules.
+199,particles,に vs で (existence vs action),minimal_pair,へや（　） てがみが あります。,There is a letter in the room.,に|で|を|へ,に,Use に for location of existence (あります/います).,で marks location of action.
+200,particles,に vs で (action vs existence),minimal_pair,へや（　） てがみを かきます。,I write a letter in the room.,で|に|を|へ,で,Use で for location where an action takes place.,に is for existence/destination.
+201,particles,に vs を (board vs get off),minimal_pair,でんしゃ（　） のります。,I get on the train.,に|を|で|から,に,乗る (to board) takes に.,降りる (to get off) takes を.
+202,particles,を vs に (get off vs board),minimal_pair,でんしゃ（　） おります。,I get off the train.,を|に|へ|で,を,降りる (to get off) takes を.,乗る (to board) takes に.
+203,particles,に vs を (enter vs exit),minimal_pair,きょうしつ（　） はいります。,I enter the classroom.,に|を|で|から,に,入る (to enter) takes に.,出る (to exit) takes を.
+204,particles,を vs に (exit vs enter),minimal_pair,きょうしつ（　） でます。,I leave the classroom.,を|に|へ|で,を,出る (to leave) takes を.,入る (to enter) takes に.
+205,particles,は vs が (known vs new/Q-word),minimal_pair,だれ（　） この ケーキを つくりましたか。,Who made this cake?,が|は|を|に,が,Interrogative subjects (だれ/なに/どれ) take が.,は cannot mark interrogative subjects.
+206,particles,に (specific time) vs no particle,minimal_pair,きのう（　） えいがを みました。,I watched a movie yesterday.,（なし）|に|で|を,（なし）,Relative times (きのう/きょう/あした/まいにち) take NO に.,Clock times and dates take に.
+207,particles,に (specific time),minimal_pair,げつようび（　） テストが あります。,There is a test on Monday.,に|（なし）|で|を,に,Days of the week typically take に.,Relative times omit に.
+208,particles,で (means) vs と (companion),minimal_pair,ひとり（　） いきました。,I went alone.,で|と|に|を,で,ひとりで means 'by oneself/alone'.,と requires another person.
+209,particles,と (companion) vs で (means),minimal_pair,ともだち（　） いきました。,I went with a friend.,と|で|に|を,と,Use と with a person for 'together with'.,で is for means/groups like ひとりで.
+210,particles,から (origin) vs に (giver),minimal_pair,これは はは（　） もらった とけいです。,This is a watch I received from my mother.,から|を|で|へ,から,から (or に) marks the source of receiving.,を marks the item received.
+211,particles,に (turn left/right),minimal_pair,あの かどを みぎ（　） まがってください。,Please turn right at that corner.,に|で|を|から,に,Direction of turning uses に (or へ).,を marks the corner being turned.
+212,particles,を (turn at corner),minimal_pair,あの かど（　） みぎへ まがってください。,Please turn right at that corner.,を|に|で|から,を,Use を for the corner/intersection you turn at.,に/へ marks the resulting direction.
+213,particles,を (walk along/through),minimal_pair,みち（　） まっすぐ いってください。,Please go straight along this road.,を|に|で|から,を,Motion verbs take を for the path traversed.,に marks destination.
+214,particles,まで (until) vs までに (by),minimal_pair,5じ（　） レポートを だしてください。,Please submit the report by 5 o'clock.,までに|まで|から|に,までに,までに marks a deadline ('by').,まで marks continuous duration ('until').
+215,particles,まで (until) vs までに (by),minimal_pair,5じ（　） ここで まっています。,I will wait here until 5 o'clock.,まで|までに|から|を,まで,まで marks an action continuing until a point.,までに is a single-action deadline.
+216,particles,より (than) vs ほど (not as),minimal_pair,わたしは あなた（　） せが たかいです。,I am taller than you.,より|ほど|と|に,より,A は B より Adj = A is more Adj than B.,ほど is used with negative predicates.
+217,particles,ほど (not as) vs より (than),minimal_pair,わたしは あなた（　） せが たかくないです。,I am not as tall as you.,ほど|より|と|に,ほど,A は B ほど Neg = A is not as Adj as B.,より is affirmative comparison.
+218,particles,だけ (affirmative) vs しか (negative),minimal_pair,100えん（　） あります。,I only have 100 yen.,だけ|しか|も|を,だけ,だけ pairs with affirmative verbs.,しか requires a negative verb.
+219,particles,しか (negative) vs だけ (affirmative),minimal_pair,100えん（　） ありません。,I only have 100 yen (nothing more).,しか|だけ|も|を,しか,しか requires a negative predicate.,だけ is used with affirmative.
+220,particles,と (exhaustive) vs や (non-exhaustive),minimal_pair,つくえの うえに ぺん（　） えんぴつ（　） ふたつ あります。,On the desk there are two items: a pen and a pencil.,と・と|や・や|か・か|も・も,と・と,と lists all items exhaustively.,や implies other unlisted items.
+221,particles,や (non-exhaustive) vs と (exhaustive),minimal_pair,ほんや（　） カフェ（　） など、いろいろ あります。,"There are bookstores, cafes, etc.",や・や|と・と|か・か|の・の,や・や,や pairs naturally with など ('etc.').,と is exhaustive.
+222,particles,か (alternative) vs と (and),minimal_pair,コーヒー（　） こうちゃ（　）、どちらが いいですか。,"Coffee or black tea, which do you prefer?",か・か|と・と|も・も|に・に,か・か,A か B か asks to choose between options.,と combines items together.
+223,particles,が (but) vs から (because),minimal_pair,たかい（　）、とても べんりです。,"It's expensive, but very convenient.",ですが|ですから|なので|のに,ですが,が connects contrasting clauses.,から expresses cause/reason.
+224,verbs_tense,ている (ongoing) vs てある (prepared),minimal_pair,まどが あい（　）。,The window is open (state).,ています|てあります|てみます|てきます,ています,Intransitive verb (開く) + ている describes a state.,てある requires transitive verb (開ける).
+225,verbs_tense,てある (prepared) vs ている (ongoing),minimal_pair,まどが あけ（　）。,The window has been opened (intentionally).,てあります|ています|てみます|てきます,てあります,Transitive verb (開ける) + てある marks intentional result.,ている on transitive verb means ongoing action.
+226,verbs_tense,ていく (away/future) vs てくる (toward/past),minimal_pair,これから にほんごが じょうずに なって（　）。,Your Japanese will keep getting better from now on.,いきます|きます|います|あります,いきます,ていく projects change into the future.,てくる describes change up to the present.
+227,verbs_tense,てくる (toward/past) vs ていく (away/future),minimal_pair,だんだん さむくなって（　）。,It has gradually gotten cold (up to now).,きます|いきます|います|あります,きます,てくる describes change leading up to the present.,ていく projects into the future.
+228,verbs_tense,あげる vs くれる (to speaker),minimal_pair,わたしは さくらさんに はなを （　）。,I gave flowers to Sakura.,あげました|くれました|もらいました|いました,あげました,Speaker giving to someone else uses あげる.,くれる is someone giving to speaker.
+229,verbs_tense,くれる vs あげる (to speaker),minimal_pair,さくらさんが わたしに はなを （　）。,Sakura gave flowers to me.,くれました|あげました|もらいました|いました,くれました,Someone giving to speaker uses くれる.,あげる is speaker giving outward.
+230,verbs_tense,もらう vs くれる (subject focus),minimal_pair,わたしは さくらさんに はなを （　）。,I received flowers from Sakura.,もらいました|くれました|あげました|いました,もらいました,"When 'I' is the topic/receiver, use もらう.","When the giver is subject, use くれる."
+231,verbs_tense,まえに (dict) vs あとで (ta-form),minimal_pair,たべる（　）、てを あらいます。,"Before eating, I wash my hands.",まえに|あとで|ながら|ときに,まえに,V-dictionary + まえに = before doing.,V-た + あとで = after doing.
+232,verbs_tense,あとで (ta-form) vs まえに (dict),minimal_pair,たべた（　）、てを あらいます。,"After eating, I wash my hands.",あとで|まえに|ながら|ときに,あとで,V-た + あとで = after doing.,V-dict + まえに = before doing.
+233,verbs_tense,なくてもいい vs なければならない,minimal_pair,あしたは やすみですから、はやく おき（　）。,"Tomorrow is a day off, so you don't have to wake up early.",なくてもいいです|なければなりません|てはいけません|てもいいです,なくてもいいです,なくていい = no obligation.,なければならない = obligation.
+234,verbs_tense,なければならない vs なくてもいい,minimal_pair,しけんが ありますから、べんきょうし（　）。,"There is an exam, so I must study.",なければなりません|なくてもいいです|てもいいです|てみます,なければなりません,なければならない = must/obligation.,なくてもいい = optional.
+235,verbs_tense,てもいい vs てはいけません,minimal_pair,ここは きんえんです。たばこを すっ（　）。,This is non-smoking. You must not smoke.,てはいけません|てもいいです|てみます|てあります,てはいけません,Prohibition = てはいけません.,Permission = てもいいです.
+236,verbs_tense,たい (1st) vs たがる (3rd),minimal_pair,いもうとは にほんへ いき（　）。,My younger sister wants to go to Japan.,たがっています|たいです|ます|ました,たがっています,3rd-person desire uses たがる/たがっています.,たい is for 1st person.
+237,verbs_tense,やすい vs にくい,minimal_pair,この じしょは とても つかい（　）。,This dictionary is very easy to use.,やすいです|にくいです|たいです|すぎます,やすいです,V-stem + やすい = easy to.,にくい = hard to.
+238,verbs_tense,にくい vs やすい,minimal_pair,ちいさい じは よみ（　）。,Small letters are hard to read.,にくいです|やすいです|たいです|すぎます,にくいです,V-stem + にくい = hard to.,やすい = easy to.
+239,copula_noun,★ word order: の possession,star_ordering,これは ___ ___ ★ ___ です。,This is my mother's umbrella. (Order: 1.の 2.わたし 3.はは 4.かさ),1.の 2.わたし 3.はは 4.かさ,はは,わたしの ははの かさ → ★ is 3 (はは).,Build noun chains from broad possessor to head noun.
+240,copula_noun,★ word order: こそあど,star_ordering,___ ___ ★ ___ ですか。,Whose bag is that over there? (Order: 1.かばん 2.あの 3.だれの 4.は),1.かばん 2.あの 3.だれの 4.は,は,あの かばんは だれの ですか → ★ is 4 (は).,Demonstrative + noun precedes topic marker は.
+241,particles,★ word order: time + place + object,star_ordering,わたしは ___ ___ ★ ___ みます。,I watch a movie at the cinema at 7. (Order: 1.7じに 2.えいがを 3.えいがかんで 4.で),1.7じに 2.えいがを 3.えいがかんで 4.で,えいがかんで,7じに えいがかんで えいがを → ★ is 3.,Standard order: Time → Place → Object → Verb.
+242,particles,★ word order: companion + transport,star_ordering,きのう ___ ___ ★ ___ いきました。,Yesterday I went to Kyoto by train with a friend. (Order: 1.でんしゃで 2.ともだちと 3.きょうとへ 4.へ),1.でんしゃで 2.ともだちと 3.きょうとへ 4.へ,きょうとへ,ともだちと でんしゃで きょうとへ いきました.,Companion/means precede destination.
+243,particles,★ word order: から〜まで,star_ordering,がっこうは ___ ___ ★ ___ です。,School is from 9 to 3. (Order: 1.9じ 2.3じ 3.まで 4.から),1.9じ 2.3じ 3.まで 4.から,3じ,9じ から 3じ まで.,から always attaches to the starting time.
+244,existence,★ word order: location,star_ordering,つくえの ___ ___ ★ ___ あります。,There is a pen on the desk. (Order: 1.に 2.うえ 3.が 4.ペン),1.に 2.うえ 3.が 4.ペン,が,うえ に ペン が あります.,Location + に + Object + が + あります.
+245,adjectives,★ word order: noun modifier,star_ordering,きのう ___ ___ ★ ___ かいました。,Yesterday I bought a cute white bag. (Order: 1.しろい 2.かわいい 3.を 4.かばん),1.しろい 2.かわいい 3.を 4.かばん,を,かわいい しろい かばん を かいました.,Adjectives precede the noun and を.
+246,verbs_tense,★ word order: purpose of motion,star_ordering,デパートへ ___ ___ ★ ___ いきます。,I go to the department store to buy shoes. (Order: 1.に 2.くつを 3.かい 4.へ),1.に 2.くつを 3.かい 4.へ,かい,くつを かい に いきます.,Object + を + V-stem + に + motion verb.
+247,verbs_tense,★ word order: te-form request,star_ordering,すみません、___ ___ ★ ___ ください。,"Excuse me, please open the window. (Order: 1.あけて 2.を 3.まど 4.ちょっと)",1.あけて 2.を 3.まど 4.ちょっと,あけて,ちょっと まど を あけて ください.,ちょっと softens polite requests.
+248,verbs_tense,★ word order: experience,star_ordering,わたしは ___ ___ ★ ___ あります。,I have eaten sushi before. (Order: 1.が 2.たべた 3.すしを 4.こと),1.が 2.たべた 3.すしを 4.こと,こと,すしを たべた こと が あります.,V-た + こと + が + あります.
+249,verbs_tense,★ word order: ability,star_ordering,にほんごを ___ ___ ★ ___ できます。,I can read Japanese. (Order: 1.が 2.よむ 3.こと 4.は),1.が 2.よむ 3.こと 4.は,が,よむ こと が できます.,V-dict + こと + が + できます.
+250,verbs_tense,★ word order: intention,star_ordering,あした ___ ___ ★ ___ です。,I plan to study tomorrow. (Order: 1.つもり 2.する 3.べんきょう 4.を),1.つもり 2.する 3.べんきょう 4.を,つもり,べんきょう を する つもり です.,V-dict + つもり + です.
+251,verbs_tense,★ word order: advice,star_ordering,はやく ___ ___ ★ ___ です。,You had better sleep early. (Order: 1.ねた 2.いい 3.ほうが 4.の),1.ねた 2.いい 3.ほうが 4.の,いい,ねた ほうが いい です.,V-た + ほうが + いい + です.
+252,clauses,★ word order: noun modification,star_ordering,これは ___ ___ ★ ___ ほん です。,This is the book I read yesterday. (Order: 1.よんだ 2.わたしが 3.きのう 4.の),1.よんだ 2.わたしが 3.きのう 4.の,よんだ,きのう わたしが よんだ ほん.,Relative clause ends in plain verb before noun.
+253,clauses,★ word order: と思う,star_ordering,あしたは ___ ___ ★ ___ おもいます。,I think it will rain tomorrow. (Order: 1.と 2.ふる 3.あめが 4.に),1.と 2.ふる 3.あめが 4.に,と,あめが ふる と おもいます.,Plain clause + と + おもいます.
+254,clauses,★ word order: まえに,star_ordering,ごはんを ___ ___ ★ ___ あらいます。,"Before eating, I wash my hands. (Order: 1.てを 2.たべる 3.まえに 4.に)",1.てを 2.たべる 3.まえに 4.に,てを,たべる まえに てを あらいます.,V-dict + まえに + main clause.
+255,clauses,★ word order: あとで,star_ordering,しごとが ___ ___ ★ ___ かえります。,"After work finishes, I go home. (Order: 1.あとで 2.おわった 3.うちへ 4.に)",1.あとで 2.おわった 3.うちへ 4.に,うちへ,おわった あとで うちへ かえります.,V-た + あとで + main clause.
+256,adjectives,★ word order: comparison,star_ordering,バス ___ ___ ★ ___ はやいです。,Trains are faster than buses. (Order: 1.より 2.ほうが 3.でんしゃの 4.が),1.より 2.ほうが 3.でんしゃの 4.が,ほうが,バス より でんしゃの ほうが はやいです.,B より A のほうが Adj.
+257,counters_time,★ word order: counter position,star_ordering,りんごを ___ ___ ★ ___ かいました。,I bought 3 apples. (Order: 1.みっつ 2.スーパーで 3.きのう 4.を),1.みっつ 2.スーパーで 3.きのう 4.を,みっつ,きのう スーパーで (りんごを) みっつ かいました.,Counters typically float right before the verb.
+258,clauses,★ word order: たり〜たり,star_ordering,やすみのひは ___ ___ ★ ___ します。,On days off I watch movies and read books. (Order: 1.よんだり 2.えいがを 3.ほんを 4.みたり),1.よんだり 2.えいがを 3.ほんを 4.みたり,よんだり,えいがを みたり ほんを よんだり します.,Each verb phrase ends in たり before する.
+259,copula_noun,〜じゃありません (casual/polite),fill_in_blank,これは わたしの ペン（　）。,This is not my pen.,じゃありません|ありません|いません|でした,じゃありません,Noun negation uses じゃありません / ではありません.,ありません is for non-existence.
+260,copula_noun,〜でした (noun past),fill_in_blank,せんしゅうの テストは やすみ（　）。,Last week's test was canceled/off.,でした|です|ます|だ,でした,Past polite copula for nouns.,です is non-past.
+261,particles,に (target of meeting),fill_in_blank,えきで ともだち（　） あいます。,I meet a friend at the station.,に|を|で|から,に,会う (to meet) takes に.,を is incorrect for 会う.
+262,particles,に (phone call),fill_in_blank,ちちに でんわ（　） かけます。,I make a phone call to my father.,を|に|で|が,を,電話をかける takes を for 'phone'.,に marks the recipient (ちちに).
+263,particles,に (ask/listen to person),fill_in_blank,せんせい（　） ききました。,I asked the teacher.,に|を|で|へ,に,聞く (to ask someone) takes に.,を marks the question asked.
+264,particles,から (starting place),fill_in_blank,いえ（　） えきまで あるきます。,I walk from home to the station.,から|まで|に|で,から,から marks starting location.,まで marks endpoint.
+265,particles,まで (ending place),fill_in_blank,くうこう（　） タクシーで いきます。,I go to the airport by taxi.,まで|から|を|が,まで,まで marks destination limit.,から is origin.
+266,particles,で (group/unit),fill_in_blank,みんなで しゅくだいを しました。,We did homework together (everyone).,で|に|を|が,で,みんなで means 'all together'.,に is incorrect.
+267,particles,を (take a photo),fill_in_blank,ここで しゃしん（　） とります。,I take a photo here.,を|に|で|が,を,撮る takes を for the photo.,で marks location.
+268,particles,に (put into),fill_in_blank,かばん（　） ほんを いれます。,I put the book into the bag.,に|で|を|から,に,入れる takes に for the destination container.,を marks the book.
+269,particles,から (take out of),fill_in_blank,ポケット（　） かぎを だします。,I take the key out of my pocket.,から|に|で|へ,から,出す takes から for origin.,に is destination.
+270,verbs_tense,て-form (permission),fill_in_blank,まどを あけて（　）。,May I open the window?,もいいですか|はいけません|ください|います,もいいですか,Permission question: 〜てもいいですか.,てはいけません is prohibition.
+271,verbs_tense,て-form (prohibition),fill_in_blank,ここに くるまを とめて（　）。,You must not park here.,はいけません|もいいです|ください|みます,はいけません,Prohibition: 〜てはいけません.,てもいい is permission.
+272,verbs_tense,て-form (ongoing),fill_in_blank,あめが ふっ（　）。,It is raining.,ています|てあります|てみます|てきます,ています,Ongoing weather action uses 〜ています.,てあります is intentional result.
+273,verbs_tense,て-form (knowing),fill_in_blank,たなかさんの じゅうしょを しっ（　）。,I know Tanaka's address.,ています|ます|ました|ません,ています,Knowing a fact uses 知っています.,知ります means 'to come to know'.
+274,verbs_tense,negative of 知っています,fill_in_blank,いいえ、（　）。,"No, I don't know.",しりません|しっていません|しりませんでした|しらなくない,しりません,The natural negative of 知っています is 知りません.,知っていません is generally unnatural.
+275,verbs_tense,ている (living),fill_in_blank,おおさかに すん（　）。,I live in Osaka.,でいます|ます|ました|ています,でいます,住む takes でいます (住んでいます) for current residence.,すます is incorrect.
+276,verbs_tense,たい (want to buy),fill_in_blank,あたらしい とけいを か（　）。,I want to buy a new watch.,いたいです|います|いません|いました,いたいです,買い + たいです = want to buy.,います is present.
+277,verbs_tense,ましょうか (offer),fill_in_blank,かさを かし（　）。,Shall I lend you an umbrella?,ましょうか|ませんか|ますか|ました,ましょうか,〜ましょうか offers help.,〜ませんか invites the listener.
+278,adjectives,好き (polite negative),fill_in_blank,わたしは なっとうが すき（　）。,I don't like natto.,じゃありません|くありません|くないです|いです,じゃありません,好き is a na-adjective → じゃありません.,くありません is for i-adjectives.
+279,adjectives,上手 (polite past),fill_in_blank,やまださんは テニスが じょうず（　）。,Yamada was good at tennis.,でした|かった|かったで|だ,でした,上手 is a na-adjective → でした.,かった is for i-adjectives.
+280,adjectives,寒い (past polite),fill_in_blank,きのうは とても さむ（　）。,Yesterday was very cold.,かったです|でした|くなかった|です,かったです,i-adj past polite: い → かったです.,でした is for na-adj/nouns.
+281,adjectives,暑い (past negative),fill_in_blank,きょうは あまり あつく（　）。,Today wasn't very hot.,ありませんでした|じゃありませんでした|かったです|です,ありませんでした,i-adj past negative: 〜くありませんでした.,じゃありませんでした is for na-adj.
+282,adjectives,静か (adverb),fill_in_blank,（　） してください。,Please be quiet.,しずかに|しずかな|しずかく|しずかで,しずかに,na-adj + に + する.,な modifies nouns.
+283,adjectives,早く (adverb),fill_in_blank,（　） あるいてください。,Please walk quickly.,はやく|はやい|はやな|はやに,はやく,i-adj -い → -く modifies verbs.,に is for na-adj.
+284,counters_time,1分 reading,fill_in_blank,あと 1（　） まってください。,Please wait 1 more minute.,ぷん|ふん|ぶん|じゅん,ぷん,1分 is いっぷん (sound change).,ふん is base form.
+285,counters_time,3分 reading,fill_in_blank,3（　） かかります。,It takes 3 minutes.,ぷん|ふん|ぶん|じゅん,ぷん,3分 is さんぷん.,ふん is uninflected.
+286,counters_time,10分 reading,fill_in_blank,10（　） ごに でます。,I'll leave in 10 minutes.,ぷん|ふん|ぶん|じゅん,ぷん,10分 is じゅっぷん / じっぷん.,ふん is uninflected.
+287,counters_time,1階 reading,fill_in_blank,レストランは 1（　） です。,The restaurant is on the 1st floor.,かい|がい|だい|まい,かい,1階 is いっかい.,がい is used for 3階 (さんがい).
+288,counters_time,3階 reading,fill_in_blank,トイレは 3（　） です。,The restroom is on the 3rd floor.,がい|かい|だい|まい,がい,3階 is さんがい (rendaku).,かい is base form.
+289,counters_time,何階 reading,fill_in_blank,えいがかんは なん（　） ですか。,What floor is the cinema on?,がい|かい|ばん|だい,がい,何階 is なんがい.,かい is base form.
+290,counters_time,1杯 reading,fill_in_blank,ビールを 1（　） ください。,One glass of beer please.,ぱい|はい|ばい|まい,ぱい,1杯 is いっぱい.,はい is base form.
+291,counters_time,3杯 reading,fill_in_blank,おちゃを 3（　） のみました。,I drank 3 cups of tea.,ばい|はい|ぱい|こ,ばい,3杯 is さんばい.,はい is base form.
+292,counters_time,4人 reading,fill_in_blank,かぞくは 4（　） です。,There are 4 people in my family.,にん|じん|しん|つ,にん,4人 is よにん (NOT よんにん).,じん is nationality.
+293,counters_time,1日 (date) reading,fill_in_blank,きょうは 4がつ 1（　） です。,Today is April 1st.,ついたち|いちにち|いっか|ひとつ,ついたち,1st of the month is ついたち.,いちにち means 'one day' duration.
+294,counters_time,20日 reading,fill_in_blank,たんじょうびは 5がつ （　） です。,My birthday is May 20th.,はつか|にじゅうにち|はたち|ふつか,はつか,20th of the month is はつか.,はたち is 20 years old.
+295,counters_time,20歳 reading,fill_in_blank,あねは （　） です。,My older sister is 20 years old.,はたち|はつか|にじゅっさい|ふつか,はたち,20 years old is はたち.,はつか is 20th day of the month.
+296,clauses,から (polite reason),fill_in_blank,あついです（　）、まどを あけましょう。,"It's hot, so let's open the window.",から|ので|が|と,から,Polite 〜です/〜ます + から.,ので typically follows plain/な forms.
+297,clauses,ながら (simultaneous),fill_in_blank,テレビを み（　）、ごはんを たべます。,I eat while watching TV.,ながら|てから|まえに|あとで,ながら,V-stem + ながら = while doing.,てから is sequential.
+298,clauses,こと (hobby),fill_in_blank,わたしの しゅみは おんがくを きく（　） です。,My hobby is listening to music.,こと|もの|ところ|ほう,こと,趣味は〜ことです uses こと to nominalize.,ところ is time/place.
+299,clauses,とき (i-adj),fill_in_blank,（　） とき、コーヒーを のみます。,"When I am sleepy, I drink coffee.",ねむい|ねむいな|ねむく|ねむ,ねむい,i-adj modifies とき directly.,な is for na-adj.
+300,clauses,とき (na-adj),fill_in_blank,（　） とき、ほんを よみます。,"When I have free time, I read books.",ひまな|ひまい|ひまに|ひまの,ひまな,na-adj + な + とき.,い is wrong.
+301,clauses,と (conditional natural),fill_in_blank,みぎへ まがる（　）、えきが あります。,"If you turn right, there is a station.",と|から|ので|が,と,V-dict + と expresses natural/inevitable result.,から is reason.
+302,clauses,と思う (negative),fill_in_blank,かれは こない（　） おもいます。,I don't think he'll come.,と|が|を|に,と,Plain negative + と おもいます.,が/を/に do not mark thoughts.
+303,clauses,と言う (name),fill_in_blank,これは にほんごで 「かさ」（　） いいます。,This is called 'kasa' in Japanese.,と|が|を|に,と,Quotative と marks the word/name.,が/を/に are wrong.
+304,verbs_tense,〜てください (request),fill_in_blank,すみません、ほんを （　）。,"Excuse me, please read the book.",よんでください|よまないください|よんだください|よみますください,よんでください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+305,verbs_tense,〜てください (request),fill_in_blank,すみません、みずを （　）。,"Excuse me, please drink the water.",のんでください|のまないください|のんだください|のみますください,のんでください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+306,verbs_tense,〜てください (request),fill_in_blank,すみません、りんごを （　）。,"Excuse me, please eat the apple.",たべてください|たべないください|たべたください|たべますください,たべてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+307,verbs_tense,〜てください (request),fill_in_blank,すみません、てがみを （　）。,"Excuse me, please write the letter.",かいてください|かかないください|かいたください|かきますください,かいてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+308,verbs_tense,〜てください (request),fill_in_blank,すみません、うたを （　）。,"Excuse me, please sing the song.",うたってください|うたわないください|うたったください|うたいますください,うたってください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+309,verbs_tense,〜てください (request),fill_in_blank,すみません、しゃしんを （　）。,"Excuse me, please take the photo.",とってください|とらないください|とったください|とりますください,とってください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+310,verbs_tense,〜てください (request),fill_in_blank,すみません、えいがを （　）。,"Excuse me, please watch the movie.",みてください|みないください|みたください|みますください,みてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+311,verbs_tense,〜てください (request),fill_in_blank,すみません、しごとを （　）。,"Excuse me, please do the work.",してください|しないください|したください|しますください,してください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+312,verbs_tense,〜てください (request),fill_in_blank,すみません、にほんを （　）。,"Excuse me, please go the Japan.",いってください|いかないください|いったください|いきますください,いってください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+313,verbs_tense,〜てください (request),fill_in_blank,すみません、うちを （　）。,"Excuse me, please return the home.",かえってください|かえらないください|かえったください|かえりますください,かえってください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+314,verbs_tense,〜てください (request),fill_in_blank,すみません、くつを （　）。,"Excuse me, please buy the shoes.",かってください|かわないください|かったください|かいますください,かってください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+315,verbs_tense,〜てください (request),fill_in_blank,すみません、おんがくを （　）。,"Excuse me, please listen the music.",きいてください|きかないください|きいたください|ききますください,きいてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+316,verbs_tense,〜てください (request),fill_in_blank,すみません、バスを （　）。,"Excuse me, please wait the bus.",まってください|またないください|まったください|まちますください,まってください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+317,verbs_tense,〜てください (request),fill_in_blank,すみません、でんしゃを （　）。,"Excuse me, please ride the train.",のってください|のらないください|のったください|のりますください,のってください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+318,verbs_tense,〜てください (request),fill_in_blank,すみません、ドアを （　）。,"Excuse me, please open the door.",あけてください|あけないください|あけたください|あけますください,あけてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+319,verbs_tense,〜てください (request),fill_in_blank,すみません、まどを （　）。,"Excuse me, please close the window.",しめてください|しめないください|しめたください|しめますください,しめてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+320,verbs_tense,〜てください (request),fill_in_blank,すみません、はなを （　）。,"Excuse me, please give the flowers.",あげてください|あげないください|あげたください|あげますください,あげてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+321,verbs_tense,〜てください (request),fill_in_blank,すみません、おちゃを （　）。,"Excuse me, please make the tea.",つくってください|つくらないください|つくったください|つくりますください,つくってください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+322,verbs_tense,〜てください (request),fill_in_blank,すみません、にほんごを （　）。,"Excuse me, please speak the Japanese.",はなしてください|はなさないください|はなしたください|はなしますください,はなしてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+323,verbs_tense,〜てください (request),fill_in_blank,すみません、かんじを （　）。,"Excuse me, please memorize the kanji.",おぼえてください|おぼえないください|おぼえたください|おぼえますください,おぼえてください,Polite request uses V-て + ください.,Other forms cannot precede ください.
+324,verbs_tense,〜てもいいですか (permission),fill_in_blank,ほんを （　）。,May I read the book?,よんでもいいですか|よんではいけません|よまないでください|よんだことがあります,よんでもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+325,verbs_tense,〜てもいいですか (permission),fill_in_blank,みずを （　）。,May I drink the water?,のんでもいいですか|のんではいけません|のまないでください|のんだことがあります,のんでもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+326,verbs_tense,〜てもいいですか (permission),fill_in_blank,りんごを （　）。,May I eat the apple?,たべてもいいですか|たべてはいけません|たべないでください|たべたことがあります,たべてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+327,verbs_tense,〜てもいいですか (permission),fill_in_blank,てがみを （　）。,May I write the letter?,かいてもいいですか|かいてはいけません|かかないでください|かいたことがあります,かいてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+328,verbs_tense,〜てもいいですか (permission),fill_in_blank,うたを （　）。,May I sing the song?,うたってもいいですか|うたってはいけません|うたわないでください|うたったことがあります,うたってもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+329,verbs_tense,〜てもいいですか (permission),fill_in_blank,しゃしんを （　）。,May I take the photo?,とってもいいですか|とってはいけません|とらないでください|とったことがあります,とってもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+330,verbs_tense,〜てもいいですか (permission),fill_in_blank,えいがを （　）。,May I watch the movie?,みてもいいですか|みてはいけません|みないでください|みたことがあります,みてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+331,verbs_tense,〜てもいいですか (permission),fill_in_blank,しごとを （　）。,May I do the work?,してもいいですか|してはいけません|しないでください|したことがあります,してもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+332,verbs_tense,〜てもいいですか (permission),fill_in_blank,にほんを （　）。,May I go the Japan?,いってもいいですか|いってはいけません|いかないでください|いったことがあります,いってもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+333,verbs_tense,〜てもいいですか (permission),fill_in_blank,うちを （　）。,May I return the home?,かえってもいいですか|かえってはいけません|かえらないでください|かえったことがあります,かえってもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+334,verbs_tense,〜てもいいですか (permission),fill_in_blank,くつを （　）。,May I buy the shoes?,かってもいいですか|かってはいけません|かわないでください|かったことがあります,かってもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+335,verbs_tense,〜てもいいですか (permission),fill_in_blank,おんがくを （　）。,May I listen the music?,きいてもいいですか|きいてはいけません|きかないでください|きいたことがあります,きいてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+336,verbs_tense,〜てもいいですか (permission),fill_in_blank,バスを （　）。,May I wait the bus?,まってもいいですか|まってはいけません|またないでください|まったことがあります,まってもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+337,verbs_tense,〜てもいいですか (permission),fill_in_blank,でんしゃを （　）。,May I ride the train?,のってもいいですか|のってはいけません|のらないでください|のったことがあります,のってもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+338,verbs_tense,〜てもいいですか (permission),fill_in_blank,ドアを （　）。,May I open the door?,あけてもいいですか|あけてはいけません|あけないでください|あけたことがあります,あけてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+339,verbs_tense,〜てもいいですか (permission),fill_in_blank,まどを （　）。,May I close the window?,しめてもいいですか|しめてはいけません|しめないでください|しめたことがあります,しめてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+340,verbs_tense,〜てもいいですか (permission),fill_in_blank,はなを （　）。,May I give the flowers?,あげてもいいですか|あげてはいけません|あげないでください|あげたことがあります,あげてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+341,verbs_tense,〜てもいいですか (permission),fill_in_blank,おちゃを （　）。,May I make the tea?,つくってもいいですか|つくってはいけません|つくらないでください|つくったことがあります,つくってもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+342,verbs_tense,〜てもいいですか (permission),fill_in_blank,にほんごを （　）。,May I speak the Japanese?,はなしてもいいですか|はなしてはいけません|はなさないでください|はなしたことがあります,はなしてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+343,verbs_tense,〜てもいいですか (permission),fill_in_blank,かんじを （　）。,May I memorize the kanji?,おぼえてもいいですか|おぼえてはいけません|おぼえないでください|おぼえたことがあります,おぼえてもいいですか,Permission uses V-て + もいいですか.,てはいけません is prohibition.
+344,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで ほんを （　）。,You must not read the book here.,よんではいけません|よんでもいいです|よんでみてください|よまないほうがいい,よんではいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+345,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで みずを （　）。,You must not drink the water here.,のんではいけません|のんでもいいです|のんでみてください|のまないほうがいい,のんではいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+346,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで りんごを （　）。,You must not eat the apple here.,たべてはいけません|たべてもいいです|たべてみてください|たべないほうがいい,たべてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+347,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで てがみを （　）。,You must not write the letter here.,かいてはいけません|かいてもいいです|かいてみてください|かかないほうがいい,かいてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+348,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで うたを （　）。,You must not sing the song here.,うたってはいけません|うたってもいいです|うたってみてください|うたわないほうがいい,うたってはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+349,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで しゃしんを （　）。,You must not take the photo here.,とってはいけません|とってもいいです|とってみてください|とらないほうがいい,とってはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+350,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで えいがを （　）。,You must not watch the movie here.,みてはいけません|みてもいいです|みてみてください|みないほうがいい,みてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+351,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで しごとを （　）。,You must not do the work here.,してはいけません|してもいいです|してみてください|しないほうがいい,してはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+352,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで にほんを （　）。,You must not go the Japan here.,いってはいけません|いってもいいです|いってみてください|いかないほうがいい,いってはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+353,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで うちを （　）。,You must not return the home here.,かえってはいけません|かえってもいいです|かえってみてください|かえらないほうがいい,かえってはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+354,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで くつを （　）。,You must not buy the shoes here.,かってはいけません|かってもいいです|かってみてください|かわないほうがいい,かってはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+355,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで おんがくを （　）。,You must not listen the music here.,きいてはいけません|きいてもいいです|きいてみてください|きかないほうがいい,きいてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+356,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで バスを （　）。,You must not wait the bus here.,まってはいけません|まってもいいです|まってみてください|またないほうがいい,まってはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+357,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで でんしゃを （　）。,You must not ride the train here.,のってはいけません|のってもいいです|のってみてください|のらないほうがいい,のってはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+358,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで ドアを （　）。,You must not open the door here.,あけてはいけません|あけてもいいです|あけてみてください|あけないほうがいい,あけてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+359,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで まどを （　）。,You must not close the window here.,しめてはいけません|しめてもいいです|しめてみてください|しめないほうがいい,しめてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+360,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで はなを （　）。,You must not give the flowers here.,あげてはいけません|あげてもいいです|あげてみてください|あげないほうがいい,あげてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+361,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで おちゃを （　）。,You must not make the tea here.,つくってはいけません|つくってもいいです|つくってみてください|つくらないほうがいい,つくってはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+362,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで にほんごを （　）。,You must not speak the Japanese here.,はなしてはいけません|はなしてもいいです|はなしてみてください|はなさないほうがいい,はなしてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+363,verbs_tense,〜てはいけません (prohibition),fill_in_blank,ここで かんじを （　）。,You must not memorize the kanji here.,おぼえてはいけません|おぼえてもいいです|おぼえてみてください|おぼえないほうがいい,おぼえてはいけません,Prohibition uses V-て + はいけません.,てもいいです is permission.
+364,verbs_tense,〜ないでください (neg request),fill_in_blank,ほんを （　）。,Please do not read the book.,よまないでください|よんでください|よんだほうがいい|よみますましょう,よまないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+365,verbs_tense,〜ないでください (neg request),fill_in_blank,みずを （　）。,Please do not drink the water.,のまないでください|のんでください|のんだほうがいい|のみますましょう,のまないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+366,verbs_tense,〜ないでください (neg request),fill_in_blank,りんごを （　）。,Please do not eat the apple.,たべないでください|たべてください|たべたほうがいい|たべますましょう,たべないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+367,verbs_tense,〜ないでください (neg request),fill_in_blank,てがみを （　）。,Please do not write the letter.,かかないでください|かいてください|かいたほうがいい|かきますましょう,かかないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+368,verbs_tense,〜ないでください (neg request),fill_in_blank,うたを （　）。,Please do not sing the song.,うたわないでください|うたってください|うたったほうがいい|うたいますましょう,うたわないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+369,verbs_tense,〜ないでください (neg request),fill_in_blank,しゃしんを （　）。,Please do not take the photo.,とらないでください|とってください|とったほうがいい|とりますましょう,とらないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+370,verbs_tense,〜ないでください (neg request),fill_in_blank,えいがを （　）。,Please do not watch the movie.,みないでください|みてください|みたほうがいい|みますましょう,みないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+371,verbs_tense,〜ないでください (neg request),fill_in_blank,しごとを （　）。,Please do not do the work.,しないでください|してください|したほうがいい|しますましょう,しないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+372,verbs_tense,〜ないでください (neg request),fill_in_blank,にほんを （　）。,Please do not go the Japan.,いかないでください|いってください|いったほうがいい|いきますましょう,いかないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+373,verbs_tense,〜ないでください (neg request),fill_in_blank,うちを （　）。,Please do not return the home.,かえらないでください|かえってください|かえったほうがいい|かえりますましょう,かえらないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+374,verbs_tense,〜ないでください (neg request),fill_in_blank,くつを （　）。,Please do not buy the shoes.,かわないでください|かってください|かったほうがいい|かいますましょう,かわないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+375,verbs_tense,〜ないでください (neg request),fill_in_blank,おんがくを （　）。,Please do not listen the music.,きかないでください|きいてください|きいたほうがいい|ききますましょう,きかないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+376,verbs_tense,〜ないでください (neg request),fill_in_blank,バスを （　）。,Please do not wait the bus.,またないでください|まってください|まったほうがいい|まちますましょう,またないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+377,verbs_tense,〜ないでください (neg request),fill_in_blank,でんしゃを （　）。,Please do not ride the train.,のらないでください|のってください|のったほうがいい|のりますましょう,のらないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+378,verbs_tense,〜ないでください (neg request),fill_in_blank,ドアを （　）。,Please do not open the door.,あけないでください|あけてください|あけたほうがいい|あけますましょう,あけないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+379,verbs_tense,〜ないでください (neg request),fill_in_blank,まどを （　）。,Please do not close the window.,しめないでください|しめてください|しめたほうがいい|しめますましょう,しめないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+380,verbs_tense,〜ないでください (neg request),fill_in_blank,はなを （　）。,Please do not give the flowers.,あげないでください|あげてください|あげたほうがいい|あげますましょう,あげないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+381,verbs_tense,〜ないでください (neg request),fill_in_blank,おちゃを （　）。,Please do not make the tea.,つくらないでください|つくってください|つくったほうがいい|つくりますましょう,つくらないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+382,verbs_tense,〜ないでください (neg request),fill_in_blank,にほんごを （　）。,Please do not speak the Japanese.,はなさないでください|はなしてください|はなしたほうがいい|はなしますましょう,はなさないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+383,verbs_tense,〜ないでください (neg request),fill_in_blank,かんじを （　）。,Please do not memorize the kanji.,おぼえないでください|おぼえてください|おぼえたほうがいい|おぼえますましょう,おぼえないでください,Negative request uses V-ない + でください.,て-form + ください is affirmative.
+384,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは ほんを （　）。,I have readed book before.,よんだことがあります|よんでいます|よまないつもりです|よんであります,よんだことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+385,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは みずを （　）。,I have drinked water before.,のんだことがあります|のんでいます|のまないつもりです|のんであります,のんだことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+386,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは りんごを （　）。,I have eated apple before.,たべたことがあります|たべています|たべないつもりです|たべてあります,たべたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+387,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは てがみを （　）。,I have writeed letter before.,かいたことがあります|かいています|かかないつもりです|かいてあります,かいたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+388,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは うたを （　）。,I have singed song before.,うたったことがあります|うたっています|うたわないつもりです|うたってあります,うたったことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+389,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは しゃしんを （　）。,I have takeed photo before.,とったことがあります|とっています|とらないつもりです|とってあります,とったことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+390,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは えいがを （　）。,I have watched movie before.,みたことがあります|みています|みないつもりです|みてあります,みたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+391,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは しごとを （　）。,I have doed work before.,したことがあります|しています|しないつもりです|してあります,したことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+392,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは にほんを （　）。,I have goed Japan before.,いったことがあります|いっています|いかないつもりです|いってあります,いったことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+393,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは うちを （　）。,I have returned home before.,かえったことがあります|かえっています|かえらないつもりです|かえってあります,かえったことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+394,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは くつを （　）。,I have buyed shoes before.,かったことがあります|かっています|かわないつもりです|かってあります,かったことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+395,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは おんがくを （　）。,I have listened music before.,きいたことがあります|きいています|きかないつもりです|きいてあります,きいたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+396,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは バスを （　）。,I have waited bus before.,まったことがあります|まっています|またないつもりです|まってあります,まったことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+397,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは でんしゃを （　）。,I have rideed train before.,のったことがあります|のっています|のらないつもりです|のってあります,のったことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+398,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは ドアを （　）。,I have opened door before.,あけたことがあります|あけています|あけないつもりです|あけてあります,あけたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+399,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは まどを （　）。,I have closeed window before.,しめたことがあります|しめています|しめないつもりです|しめてあります,しめたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+400,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは はなを （　）。,I have giveed flowers before.,あげたことがあります|あげています|あげないつもりです|あげてあります,あげたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+401,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは おちゃを （　）。,I have makeed tea before.,つくったことがあります|つくっています|つくらないつもりです|つくってあります,つくったことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+402,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは にほんごを （　）。,I have speaked Japanese before.,はなしたことがあります|はなしています|はなさないつもりです|はなしてあります,はなしたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+403,verbs_tense,〜たことがあります (experience),fill_in_blank,わたしは かんじを （　）。,I have memorizeed kanji before.,おぼえたことがあります|おぼえています|おぼえないつもりです|おぼえてあります,おぼえたことがあります,Past experience uses V-た + ことがあります.,ている is ongoing action.
+404,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく ほんを （　）。,You had better read the book soon.,よんだほうがいいです|よまないでください|よんではいけません|よんでいません,よんだほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+405,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく みずを （　）。,You had better drink the water soon.,のんだほうがいいです|のまないでください|のんではいけません|のんでいません,のんだほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+406,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく りんごを （　）。,You had better eat the apple soon.,たべたほうがいいです|たべないでください|たべてはいけません|たべていません,たべたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+407,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく てがみを （　）。,You had better write the letter soon.,かいたほうがいいです|かかないでください|かいてはいけません|かいていません,かいたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+408,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく うたを （　）。,You had better sing the song soon.,うたったほうがいいです|うたわないでください|うたってはいけません|うたっていません,うたったほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+409,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく しゃしんを （　）。,You had better take the photo soon.,とったほうがいいです|とらないでください|とってはいけません|とっていません,とったほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+410,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく えいがを （　）。,You had better watch the movie soon.,みたほうがいいです|みないでください|みてはいけません|みていません,みたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+411,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく しごとを （　）。,You had better do the work soon.,したほうがいいです|しないでください|してはいけません|していません,したほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+412,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく にほんを （　）。,You had better go the Japan soon.,いったほうがいいです|いかないでください|いってはいけません|いっていません,いったほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+413,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく うちを （　）。,You had better return the home soon.,かえったほうがいいです|かえらないでください|かえってはいけません|かえっていません,かえったほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+414,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく くつを （　）。,You had better buy the shoes soon.,かったほうがいいです|かわないでください|かってはいけません|かっていません,かったほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+415,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく おんがくを （　）。,You had better listen the music soon.,きいたほうがいいです|きかないでください|きいてはいけません|きいていません,きいたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+416,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく バスを （　）。,You had better wait the bus soon.,まったほうがいいです|またないでください|まってはいけません|まっていません,まったほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+417,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく でんしゃを （　）。,You had better ride the train soon.,のったほうがいいです|のらないでください|のってはいけません|のっていません,のったほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+418,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく ドアを （　）。,You had better open the door soon.,あけたほうがいいです|あけないでください|あけてはいけません|あけていません,あけたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+419,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく まどを （　）。,You had better close the window soon.,しめたほうがいいです|しめないでください|しめてはいけません|しめていません,しめたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+420,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく はなを （　）。,You had better give the flowers soon.,あげたほうがいいです|あげないでください|あげてはいけません|あげていません,あげたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+421,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく おちゃを （　）。,You had better make the tea soon.,つくったほうがいいです|つくらないでください|つくってはいけません|つくっていません,つくったほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+422,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく にほんごを （　）。,You had better speak the Japanese soon.,はなしたほうがいいです|はなさないでください|はなしてはいけません|はなしていません,はなしたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+423,verbs_tense,〜たほうがいいです (advice),fill_in_blank,はやく かんじを （　）。,You had better memorize the kanji soon.,おぼえたほうがいいです|おぼえないでください|おぼえてはいけません|おぼえていません,おぼえたほうがいいです,Advice uses V-た + ほうがいいです.,ないでください is negative request.
+424,verbs_tense,〜ています (progressive),fill_in_blank,いま ほんを （　）。,I am reading the book right now.,よんでいます|よんだことがあります|よみますました|よみますません,よんでいます,Ongoing action uses V-て + います.,ました is completed past.
+425,verbs_tense,〜ています (progressive),fill_in_blank,いま みずを （　）。,I am drinking the water right now.,のんでいます|のんだことがあります|のみますました|のみますません,のんでいます,Ongoing action uses V-て + います.,ました is completed past.
+426,verbs_tense,〜ています (progressive),fill_in_blank,いま りんごを （　）。,I am eating the apple right now.,たべています|たべたことがあります|たべますました|たべますません,たべています,Ongoing action uses V-て + います.,ました is completed past.
+427,verbs_tense,〜ています (progressive),fill_in_blank,いま てがみを （　）。,I am writeing the letter right now.,かいています|かいたことがあります|かきますました|かきますません,かいています,Ongoing action uses V-て + います.,ました is completed past.
+428,verbs_tense,〜ています (progressive),fill_in_blank,いま うたを （　）。,I am singing the song right now.,うたっています|うたったことがあります|うたいますました|うたいますません,うたっています,Ongoing action uses V-て + います.,ました is completed past.
+429,verbs_tense,〜ています (progressive),fill_in_blank,いま しゃしんを （　）。,I am takeing the photo right now.,とっています|とったことがあります|とりますました|とりますません,とっています,Ongoing action uses V-て + います.,ました is completed past.
+430,verbs_tense,〜ています (progressive),fill_in_blank,いま えいがを （　）。,I am watching the movie right now.,みています|みたことがあります|みますました|みますません,みています,Ongoing action uses V-て + います.,ました is completed past.
+431,verbs_tense,〜ています (progressive),fill_in_blank,いま しごとを （　）。,I am doing the work right now.,しています|したことがあります|しますました|しますません,しています,Ongoing action uses V-て + います.,ました is completed past.
+432,verbs_tense,〜ています (progressive),fill_in_blank,いま にほんを （　）。,I am going the Japan right now.,いっています|いったことがあります|いきますました|いきますません,いっています,Ongoing action uses V-て + います.,ました is completed past.
+433,verbs_tense,〜ています (progressive),fill_in_blank,いま うちを （　）。,I am returning the home right now.,かえっています|かえったことがあります|かえりますました|かえりますません,かえっています,Ongoing action uses V-て + います.,ました is completed past.
+434,verbs_tense,〜ています (progressive),fill_in_blank,いま くつを （　）。,I am buying the shoes right now.,かっています|かったことがあります|かいますました|かいますません,かっています,Ongoing action uses V-て + います.,ました is completed past.
+435,verbs_tense,〜ています (progressive),fill_in_blank,いま おんがくを （　）。,I am listening the music right now.,きいています|きいたことがあります|ききますました|ききますません,きいています,Ongoing action uses V-て + います.,ました is completed past.
+436,verbs_tense,〜ています (progressive),fill_in_blank,いま バスを （　）。,I am waiting the bus right now.,まっています|まったことがあります|まちますました|まちますません,まっています,Ongoing action uses V-て + います.,ました is completed past.
+437,verbs_tense,〜ています (progressive),fill_in_blank,いま でんしゃを （　）。,I am rideing the train right now.,のっています|のったことがあります|のりますました|のりますません,のっています,Ongoing action uses V-て + います.,ました is completed past.
+438,verbs_tense,〜ています (progressive),fill_in_blank,いま ドアを （　）。,I am opening the door right now.,あけています|あけたことがあります|あけますました|あけますません,あけています,Ongoing action uses V-て + います.,ました is completed past.
+439,verbs_tense,〜ています (progressive),fill_in_blank,いま まどを （　）。,I am closeing the window right now.,しめています|しめたことがあります|しめますました|しめますません,しめています,Ongoing action uses V-て + います.,ました is completed past.
+440,verbs_tense,〜ています (progressive),fill_in_blank,いま はなを （　）。,I am giveing the flowers right now.,あげています|あげたことがあります|あげますました|あげますません,あげています,Ongoing action uses V-て + います.,ました is completed past.
+441,verbs_tense,〜ています (progressive),fill_in_blank,いま おちゃを （　）。,I am makeing the tea right now.,つくっています|つくったことがあります|つくりますました|つくりますません,つくっています,Ongoing action uses V-て + います.,ました is completed past.
+442,verbs_tense,〜ています (progressive),fill_in_blank,いま にほんごを （　）。,I am speaking the Japanese right now.,はなしています|はなしたことがあります|はなしますました|はなしますません,はなしています,Ongoing action uses V-て + います.,ました is completed past.
+443,verbs_tense,〜ています (progressive),fill_in_blank,いま かんじを （　）。,I am memorizeing the kanji right now.,おぼえています|おぼえたことがあります|おぼえますました|おぼえますません,おぼえています,Ongoing action uses V-て + います.,ました is completed past.
+444,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう ほんを （　）。,Today I must read the book.,よまなければなりません|よまなくてもいいです|よんでもいいです|よんでみます,よまなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+445,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう みずを （　）。,Today I must drink the water.,のまなければなりません|のまなくてもいいです|のんでもいいです|のんでみます,のまなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+446,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう りんごを （　）。,Today I must eat the apple.,たべなければなりません|たべなくてもいいです|たべてもいいです|たべてみます,たべなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+447,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう てがみを （　）。,Today I must write the letter.,かかなければなりません|かかなくてもいいです|かいてもいいです|かいてみます,かかなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+448,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう うたを （　）。,Today I must sing the song.,うたわなければなりません|うたわなくてもいいです|うたってもいいです|うたってみます,うたわなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+449,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう しゃしんを （　）。,Today I must take the photo.,とらなければなりません|とらなくてもいいです|とってもいいです|とってみます,とらなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+450,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう えいがを （　）。,Today I must watch the movie.,みなければなりません|みなくてもいいです|みてもいいです|みてみます,みなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+451,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう しごとを （　）。,Today I must do the work.,しなければなりません|しなくてもいいです|してもいいです|してみます,しなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+452,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう にほんを （　）。,Today I must go the Japan.,いかなければなりません|いかなくてもいいです|いってもいいです|いってみます,いかなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+453,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう うちを （　）。,Today I must return the home.,かえらなければなりません|かえらなくてもいいです|かえってもいいです|かえってみます,かえらなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+454,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう くつを （　）。,Today I must buy the shoes.,かわなければなりません|かわなくてもいいです|かってもいいです|かってみます,かわなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+455,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう おんがくを （　）。,Today I must listen the music.,きかなければなりません|きかなくてもいいです|きいてもいいです|きいてみます,きかなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+456,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう バスを （　）。,Today I must wait the bus.,またなければなりません|またなくてもいいです|まってもいいです|まってみます,またなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+457,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう でんしゃを （　）。,Today I must ride the train.,のらなければなりません|のらなくてもいいです|のってもいいです|のってみます,のらなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+458,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう ドアを （　）。,Today I must open the door.,あけなければなりません|あけなくてもいいです|あけてもいいです|あけてみます,あけなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+459,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう まどを （　）。,Today I must close the window.,しめなければなりません|しめなくてもいいです|しめてもいいです|しめてみます,しめなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+460,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう はなを （　）。,Today I must give the flowers.,あげなければなりません|あげなくてもいいです|あげてもいいです|あげてみます,あげなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+461,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう おちゃを （　）。,Today I must make the tea.,つくらなければなりません|つくらなくてもいいです|つくってもいいです|つくってみます,つくらなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+462,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう にほんごを （　）。,Today I must speak the Japanese.,はなさなければなりません|はなさなくてもいいです|はなしてもいいです|はなしてみます,はなさなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+463,verbs_tense,〜なければなりません (obligation),fill_in_blank,きょう かんじを （　）。,Today I must memorize the kanji.,おぼえなければなりません|おぼえなくてもいいです|おぼえてもいいです|おぼえてみます,おぼえなければなりません,Obligation uses V-ない (-い→ければなりません).,なくてもいい means optional.
+464,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは ほんを （　）。,Today you don't have to read the book.,よまなくてもいいです|よまなければなりません|よんではいけません|よんだほうがいい,よまなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+465,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは みずを （　）。,Today you don't have to drink the water.,のまなくてもいいです|のまなければなりません|のんではいけません|のんだほうがいい,のまなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+466,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは りんごを （　）。,Today you don't have to eat the apple.,たべなくてもいいです|たべなければなりません|たべてはいけません|たべたほうがいい,たべなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+467,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは てがみを （　）。,Today you don't have to write the letter.,かかなくてもいいです|かかなければなりません|かいてはいけません|かいたほうがいい,かかなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+468,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは うたを （　）。,Today you don't have to sing the song.,うたわなくてもいいです|うたわなければなりません|うたってはいけません|うたったほうがいい,うたわなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+469,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは しゃしんを （　）。,Today you don't have to take the photo.,とらなくてもいいです|とらなければなりません|とってはいけません|とったほうがいい,とらなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+470,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは えいがを （　）。,Today you don't have to watch the movie.,みなくてもいいです|みなければなりません|みてはいけません|みたほうがいい,みなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+471,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは しごとを （　）。,Today you don't have to do the work.,しなくてもいいです|しなければなりません|してはいけません|したほうがいい,しなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+472,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは にほんを （　）。,Today you don't have to go the Japan.,いかなくてもいいです|いかなければなりません|いってはいけません|いったほうがいい,いかなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+473,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは うちを （　）。,Today you don't have to return the home.,かえらなくてもいいです|かえらなければなりません|かえってはいけません|かえったほうがいい,かえらなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+474,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは くつを （　）。,Today you don't have to buy the shoes.,かわなくてもいいです|かわなければなりません|かってはいけません|かったほうがいい,かわなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+475,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは おんがくを （　）。,Today you don't have to listen the music.,きかなくてもいいです|きかなければなりません|きいてはいけません|きいたほうがいい,きかなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+476,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは バスを （　）。,Today you don't have to wait the bus.,またなくてもいいです|またなければなりません|まってはいけません|まったほうがいい,またなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+477,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは でんしゃを （　）。,Today you don't have to ride the train.,のらなくてもいいです|のらなければなりません|のってはいけません|のったほうがいい,のらなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+478,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは ドアを （　）。,Today you don't have to open the door.,あけなくてもいいです|あけなければなりません|あけてはいけません|あけたほうがいい,あけなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+479,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは まどを （　）。,Today you don't have to close the window.,しめなくてもいいです|しめなければなりません|しめてはいけません|しめたほうがいい,しめなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+480,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは はなを （　）。,Today you don't have to give the flowers.,あげなくてもいいです|あげなければなりません|あげてはいけません|あげたほうがいい,あげなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+481,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは おちゃを （　）。,Today you don't have to make the tea.,つくらなくてもいいです|つくらなければなりません|つくってはいけません|つくったほうがいい,つくらなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+482,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは にほんごを （　）。,Today you don't have to speak the Japanese.,はなさなくてもいいです|はなさなければなりません|はなしてはいけません|はなしたほうがいい,はなさなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+483,verbs_tense,〜なくてもいいです (no need),fill_in_blank,きょうは かんじを （　）。,Today you don't have to memorize the kanji.,おぼえなくてもいいです|おぼえなければなりません|おぼえてはいけません|おぼえたほうがいい,おぼえなくてもいいです,No obligation uses V-ない (-い→くてもいいです).,なければならない is required.
+484,verbs_tense,〜てみます (try doing),fill_in_blank,この ほんを （　）。,Please try to read this book.,よんでみてください|よんではいけません|よまないでください|よんだあとで,よんでみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+485,verbs_tense,〜てみます (try doing),fill_in_blank,この みずを （　）。,Please try to drink this water.,のんでみてください|のんではいけません|のまないでください|のんだあとで,のんでみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+486,verbs_tense,〜てみます (try doing),fill_in_blank,この りんごを （　）。,Please try to eat this apple.,たべてみてください|たべてはいけません|たべないでください|たべたあとで,たべてみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+487,verbs_tense,〜てみます (try doing),fill_in_blank,この てがみを （　）。,Please try to write this letter.,かいてみてください|かいてはいけません|かかないでください|かいたあとで,かいてみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+488,verbs_tense,〜てみます (try doing),fill_in_blank,この うたを （　）。,Please try to sing this song.,うたってみてください|うたってはいけません|うたわないでください|うたったあとで,うたってみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+489,verbs_tense,〜てみます (try doing),fill_in_blank,この しゃしんを （　）。,Please try to take this photo.,とってみてください|とってはいけません|とらないでください|とったあとで,とってみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+490,verbs_tense,〜てみます (try doing),fill_in_blank,この えいがを （　）。,Please try to watch this movie.,みてみてください|みてはいけません|みないでください|みたあとで,みてみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+491,verbs_tense,〜てみます (try doing),fill_in_blank,この しごとを （　）。,Please try to do this work.,してみてください|してはいけません|しないでください|したあとで,してみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+492,verbs_tense,〜てみます (try doing),fill_in_blank,この にほんを （　）。,Please try to go this Japan.,いってみてください|いってはいけません|いかないでください|いったあとで,いってみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+493,verbs_tense,〜てみます (try doing),fill_in_blank,この うちを （　）。,Please try to return this home.,かえってみてください|かえってはいけません|かえらないでください|かえったあとで,かえってみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+494,verbs_tense,〜てみます (try doing),fill_in_blank,この くつを （　）。,Please try to buy this shoes.,かってみてください|かってはいけません|かわないでください|かったあとで,かってみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+495,verbs_tense,〜てみます (try doing),fill_in_blank,この おんがくを （　）。,Please try to listen this music.,きいてみてください|きいてはいけません|きかないでください|きいたあとで,きいてみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+496,verbs_tense,〜てみます (try doing),fill_in_blank,この バスを （　）。,Please try to wait this bus.,まってみてください|まってはいけません|またないでください|まったあとで,まってみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+497,verbs_tense,〜てみます (try doing),fill_in_blank,この でんしゃを （　）。,Please try to ride this train.,のってみてください|のってはいけません|のらないでください|のったあとで,のってみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+498,verbs_tense,〜てみます (try doing),fill_in_blank,この ドアを （　）。,Please try to open this door.,あけてみてください|あけてはいけません|あけないでください|あけたあとで,あけてみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+499,verbs_tense,〜てみます (try doing),fill_in_blank,この まどを （　）。,Please try to close this window.,しめてみてください|しめてはいけません|しめないでください|しめたあとで,しめてみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.
+500,verbs_tense,〜てみます (try doing),fill_in_blank,この はなを （　）。,Please try to give this flowers.,あげてみてください|あげてはいけません|あげないでください|あげたあとで,あげてみてください,Trying an action uses V-て + みる.,てはいけません is prohibition.

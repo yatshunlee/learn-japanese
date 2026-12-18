@@ -1,0 +1,501 @@
+﻿id,type,category,question,answer,option_2,option_3,option_4,explanation
+N5-001,4 Vocab fill-in (context),Vocab in context: Adjectives,この ラーメンは とても ( )です。,おいしい,ながい,ひろい,ふるい,おいしい = delicious. / 美味しい
+N5-002,4 Vocab fill-in (context),Vocab in context: Adjectives,ふゆは ( )です。,さむい,あつい,おそい,ひろい,ふゆ(winter) is cold. / 寒い
+N5-003,4 Vocab fill-in (context),Vocab in context: Adjectives,あの ビルは ( )です。,たかい,からい,あまい,いたい,たかい = tall / expensive. / 高い
+N5-004,4 Vocab fill-in (context),Vocab in context: Adjectives,かんじは ( )です。,むずかしい,からい,あつい,さむい,むずかしい = difficult. / 難しい
+N5-005,4 Vocab fill-in (context),Vocab in context: Adjectives,このくるまは 一万円です。( )です。,やすい,おもい,ながい,ふるい,やすい = cheap. / 安い
+N5-006,4 Vocab fill-in (context),Vocab in context: Adjectives,まいにち しごとが おおいです。( )です。,いそがしい,しずか,ひろい,しろい,いそがしい = busy. / 忙しい
+N5-007,4 Vocab fill-in (context),Vocab in context: Adjectives,この かばんは にもつが たくさん はいって ( )です。,おもい,しろい,あおい,みじかい,おもい = heavy. / 重い
+N5-008,4 Vocab fill-in (context),Vocab in context: Adjectives,この まちは よるも ( )です。(quiet),しずか,いそがしい,おそい,ながい,しずか = quiet. / 静か
+N5-009,4 Vocab fill-in (context),Vocab in context: Adjectives,わたしは ねこが ( )です。(like),すき,おもい,ながい,ひろい,すき = like. / 好き
+N5-010,4 Vocab fill-in (context),Vocab in context: Counters,この かばんは さんぜん( )です。,えん,まい,ほん,さつ,Prices use 円 (えん). / 値段は「円」。
+N5-011,4 Vocab fill-in (context),Vocab in context: Counters,ほんを 二( )かいました。,さつ,まい,ほん,だい,Books: ～さつ. / 本は「冊」。
+N5-012,4 Vocab fill-in (context),Vocab in context: Counters,かみを 三( )ください。,まい,さつ,ほん,だい,Flat things: ～まい. / 紙は「枚」。
+N5-013,4 Vocab fill-in (context),Vocab in context: Counters,くるまが 四( )あります。,だい,まい,ひき,さつ,Vehicles/machines: ～だい. / 車は「台」。
+N5-014,4 Vocab fill-in (context),Vocab in context: Counters,ねこが 二( )います。,ひき,だい,ほん,まい,Small animals: ～ひき. / 猫は「匹」。
+N5-015,4 Vocab fill-in (context),Vocab in context: Counters,ともだちが 五( )います。,にん,まい,ひき,だい,"People: ～にん (1=ひとり, 2=ふたり). / 人は「人」。"
+N5-016,4 Vocab fill-in (context),Vocab in context: Counters,えんぴつを 三( )ください。,ほん,まい,さつ,ひき,Long thin things: ～ほん. / 鉛筆は「本」。
+N5-017,4 Vocab fill-in (context),Vocab in context: Counters,ジュースを 二( )のみました。(cups),はい,さつ,まい,だい,Cupfuls: ～はい. / 杯
+N5-018,4 Vocab fill-in (context),Vocab in context: Nouns,びょうきです。( )へ いきます。,びょういん,ぎんこう,こうえん,えいがかん,びょういん = hospital. / 病院
+N5-019,4 Vocab fill-in (context),Vocab in context: Nouns,( )で ほんを かります。,としょかん,びょういん,ぎんこう,えき,としょかん = library. / 図書館
+N5-020,4 Vocab fill-in (context),Vocab in context: Nouns,( )で おかねを おろします。,ぎんこう,としょかん,こうえん,きっさてん,ぎんこう = bank. / 銀行
+N5-021,4 Vocab fill-in (context),Vocab in context: Nouns,あめですから ( )を さします。,かさ,くつ,とけい,てがみ,かさを さす = hold up an umbrella. / 傘
+N5-022,4 Vocab fill-in (context),Vocab in context: Nouns,でんしゃの ( )を かいます。,きっぷ,さかな,やま,かわ,きっぷ = ticket. / 切符
+N5-023,4 Vocab fill-in (context),Vocab in context: Nouns,あついですから ( )を のみます。,みず,ほん,くつ,いす,みず = water. / 水
+N5-024,4 Vocab fill-in (context),Vocab in context: Nouns,しゅうまつ、えいがかんで ( )を みます。,えいが,さけ,くつ,たまご,えいがを みる = watch a movie. / 映画
+N5-025,4 Vocab fill-in (context),Vocab in context: Nouns,あに、あね、( )、いもうとの 四人きょうだいです。,おとうと,おとこ,ちち,まち,おとうと = younger brother. / 弟
+N5-026,4 Vocab fill-in (context),Vocab in context: Nouns,ともだちに ( )を かきます。,てがみ,やま,さかな,ひる,てがみ = letter. / 手紙
+N5-027,4 Vocab fill-in (context),Vocab in context: Nouns,げつようびの つぎは ( )です。,かようび,どようび,にちようび,きんようび,Mon → Tue. / 月曜日の次は火曜日
+N5-028,4 Vocab fill-in (context),Vocab in context: Nouns,きょうは ３月１日です。きのうの つぎの ひは ( )です。,きょう,あした,あさって,おととい,The day after yesterday is today. / 今日
+N5-029,4 Vocab fill-in (context),Vocab in context: Nouns,もう じゅうにじです。( )を たべます。,ひるごはん,あさごはん,ばんごはん,のみもの,12:00 = lunch. / 昼ご飯
+N5-030,4 Vocab fill-in (context),Vocab in context: Nouns,(でんきが わるい) ( )を つけます。,でんき,いす,まど,さけ,でんきを つける = turn on the light. / 電気
+N5-031,4 Vocab fill-in (context),Vocab in context: Question words,いま ( )ですか。ごごさんじです。,なんじ,なんにち,なんにん,なんさい,なんじ = what time. / 何時
+N5-032,4 Vocab fill-in (context),Vocab in context: Question words,あなたは ( )ですか。にじゅうごさいです。,なんさい,いくら,どこ,だれ,なんさい = how old. / 何歳
+N5-033,4 Vocab fill-in (context),Vocab in context: Question words,この ほんは ( )ですか。せんえんです。,いくら,いくつ,なんじ,どこ,いくら = how much. / いくら
+N5-034,4 Vocab fill-in (context),Vocab in context: Question words,トイレは ( )ですか。あちらです。,どこ,いつ,だれ,なに,どこ = where. / どこ
+N5-035,4 Vocab fill-in (context),Vocab in context: Question words,あの ひとは ( )ですか。たなかさんです。,だれ,どこ,いつ,なに,だれ = who. / 誰
+N5-036,4 Vocab fill-in (context),Vocab in context: Question words,たんじょうびは ( )ですか。三月五日です。,いつ,どこ,だれ,いくら,いつ = when. / いつ
+N5-037,4 Vocab fill-in (context),Vocab in context: Verbs,まいあさ しんぶんを ( )ます。,よみ,のみ,あらい,はしり,しんぶんを よむ = read a newspaper. / 読む
+N5-038,4 Vocab fill-in (context),Vocab in context: Verbs,みずを ( )ます。,のみ,たべ,よみ,きき,みずを のむ = drink water. / 飲む
+N5-039,4 Vocab fill-in (context),Vocab in context: Verbs,つかれました。いえで ( )ます。,やすみ,あるき,およぎ,うり,やすむ = rest. / 休む
+N5-040,4 Vocab fill-in (context),Vocab in context: Verbs,でんしゃに ( )ます。,のり,あけ,うたい,あらい,でんしゃに のる = ride a train. / 乗る
+N5-041,4 Vocab fill-in (context),Vocab in context: Verbs,ドアを ( )ます。,あけ,のり,のみ,およぎ,ドアを あける = open the door. / 開ける
+N5-042,4 Vocab fill-in (context),Vocab in context: Verbs,ともだちに でんわを ( )ます。,かけ,たべ,のり,あらい,でんわを かける = make a phone call. / 電話をかける
+N5-043,4 Vocab fill-in (context),Vocab in context: Verbs,プールで ( )ます。,およぎ,あけ,うり,たべ,およぐ = swim. / 泳ぐ
+N5-044,4 Vocab fill-in (context),Vocab in context: Verbs,うちに かえって、てを ( )ます。,あらい,のり,うたい,はしり,てを あらう = wash hands. / 洗う
+N5-045,4 Vocab fill-in (context),Vocab in context: Verbs,カラオケで にほんの うたを ( )ます。,うたい,あらい,のり,あけ,うたを うたう = sing a song. / 歌う
+N5-046,4 Vocab fill-in (context),Vocab in context: Verbs,ほんやで ほんを ( )ます。,かい,うり,かし,よび,ほんを かう = buy a book. / 買う
+N5-047,4 Vocab fill-in (context),Vocab in context: Verbs,ともだちに ペンを ( )ます。(lend),かし,かり,かい,うり,かす = lend; かりる = borrow. / 貸す・借りる
+N5-048,4 Vocab fill-in (context),Vocab in context: Verbs,としょかんで ほんを ( )ます。(borrow),かり,かし,うり,おり,かりる = borrow. / 借りる
+N5-049,4 Vocab fill-in (context),Vocab in context: Verbs,バスを ( )ます。(get off),おり,のり,あけ,しめ,バスを おりる = get off. / 降りる
+N5-050,4 Vocab fill-in (context),Vocab in context: Verbs,まどを ( )ます。(close),しめ,あけ,あらい,うり,しめる = close. / 閉める
+N5-051,4 Vocab fill-in (context),Vocab in context: Verbs,せんせいは がっこうで えいごを ( )ます。,おしえ,ならい,およぎ,おり,おしえる = teach. / 教える
+N5-052,4 Vocab fill-in (context),Vocab in context: Verbs,わたしは かいしゃで ( )ます。,はたらき,およぎ,うたい,ねむり,はたらく = work. / 働く
+N5-053,4 Vocab fill-in (context),Vocab in context: Verbs,まいにち 一じかん ( )ます。(walk),あるき,のみ,かき,あけ,あるく = walk. / 歩く
+N5-054,4 Vocab fill-in (context),Vocab in context: Verbs,おおさかに ( )います。(live),すんで,つくって,もって,よんで,すむ → すんでいます. / 住む
+N5-055,1 English→Japanese,Vocab: Adjectives,"""difficult"" / 困難 は にほんごで どれですか。",むずかしい,はやい,やすい,あかい,むずかしい (難しい) = difficult / 困難
+N5-056,1 English→Japanese,Vocab: Adjectives,"""convenient"" / 方便 は にほんごで どれですか。",べんり,きらい,みじかい,おおい,べんり (便利) = convenient / 方便
+N5-057,1 English→Japanese,Vocab: Adjectives,"""a lot"" / 很多 は にほんごで どれですか。",たくさん,おそい,ひろい,たのしい,たくさん = a lot / 很多
+N5-058,1 English→Japanese,Vocab: Adjectives,"""big"" / 大 は にほんごで どれですか。",おおきい,くろい,たのしい,あおい,おおきい (大きい) = big / 大
+N5-059,1 English→Japanese,Vocab: Adjectives,"""near"" / 近 は にほんごで どれですか。",ちかい,ゆうめい,むずかしい,とても,ちかい (近い) = near / 近
+N5-060,1 English→Japanese,Vocab: Adjectives,"""white"" / 白色的 は にほんごで どれですか。",しろい,たのしい,ちかい,ゆうめい,しろい (白い) = white / 白色的
+N5-061,1 English→Japanese,Vocab: Adjectives,"""early"" / 早 は にほんごで どれですか。",はやい,たのしい,ひろい,おいしい,はやい (早い) = early / 早
+N5-062,1 English→Japanese,Vocab: Adjectives,"""a little"" / 一點點 は にほんごで どれですか。",ちょっと,おもい,あつい,たくさん,ちょっと = a little / 一點點
+N5-063,1 English→Japanese,Vocab: Adjectives,"""cheap"" / 便宜 は にほんごで どれですか。",やすい,べんり,みじかい,あかい,やすい (安い) = cheap / 便宜
+N5-064,1 English→Japanese,Vocab: Adjectives,"""red"" / 紅色的 は にほんごで どれですか。",あかい,ちいさい,くろい,あたらしい,あかい (赤い) = red / 紅色的
+N5-065,1 English→Japanese,Vocab: Adjectives,"""hot (weather)"" / 熱(天氣) は にほんごで どれですか。",あつい,おそい,たかい,しろい,あつい (暑い) = hot (weather) / 熱(天氣)
+N5-066,1 English→Japanese,Vocab: Adjectives,"""fun"" / 開心 は にほんごで どれですか。",たのしい,みじかい,あたらしい,ちいさい,たのしい (楽しい) = fun / 開心
+N5-067,1 English→Japanese,Vocab: Adjectives,"""cold (weather)"" / 冷 は にほんごで どれですか。",さむい,おもい,あたらしい,あおい,さむい (寒い) = cold (weather) / 冷
+N5-068,1 English→Japanese,Vocab: Adjectives,"""short"" / 短 は にほんごで どれですか。",みじかい,ちいさい,おおい,あおい,みじかい (短い) = short / 短
+N5-069,1 English→Japanese,Vocab: Adjectives,"""sometimes"" / 有時 は にほんごで どれですか。",ときどき,ながい,たくさん,おもい,ときどき = sometimes / 有時
+N5-070,1 English→Japanese,Vocab: Adjectives,"""always"" / 總是 は にほんごで どれですか。",いつも,しずか,ふるい,つよい,いつも = always / 總是
+N5-071,1 English→Japanese,Vocab: Adjectives,"""dislike"" / 討厭 は にほんごで どれですか。",きらい,あたらしい,ふるい,いつも,きらい (嫌い) = dislike / 討厭
+N5-072,1 English→Japanese,Vocab: Adjectives,"""healthy / energetic"" / 有精神 は にほんごで どれですか。",げんき,やすい,たかい,むずかしい,げんき (元気) = healthy / energetic / 有精神
+N5-073,1 English→Japanese,Vocab: Adjectives,"""pretty / clean"" / 漂亮 / 乾淨 は にほんごで どれですか。",きれい,さむい,おいしい,しんせつ,きれい = pretty / clean / 漂亮 / 乾淨
+N5-074,1 English→Japanese,Vocab: Adjectives,"""strong"" / 強 は にほんごで どれですか。",つよい,はやい,ゆうめい,しろい,つよい (強い) = strong / 強
+N5-075,1 English→Japanese,Vocab: Adjectives,"""like / fond of"" / 喜歡 は にほんごで どれですか。",すき,はやい,ながい,むずかしい,すき (好き) = like / fond of / 喜歡
+N5-076,1 English→Japanese,Vocab: Adjectives,"""very"" / 非常 は にほんごで どれですか。",とても,おそい,つよい,やすい,とても = very / 非常
+N5-077,1 English→Japanese,Vocab: Adjectives,"""new"" / 新 は にほんごで どれですか。",あたらしい,やすい,みじかい,とおい,あたらしい (新しい) = new / 新
+N5-078,2 Kanji→Reading,Vocab: Adjectives,「新しい」の よみかたは どれですか。,あたらしい,あたらっしい,あったらしい,あだらしい,"新しい = あたらしい (new / 新). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-079,2 Kanji→Reading,Vocab: Adjectives,「大きい」の よみかたは どれですか。,おおきい,おおっきい,おおうきい,おきい,"大きい = おおきい (big / 大). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-080,2 Kanji→Reading,Vocab: Adjectives,「少ない」の よみかたは どれですか。,すくない,すぐない,すっくない,ずくない,"少ない = すくない (few / 少). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-081,2 Kanji→Reading,Vocab: Adjectives,「寒い」の よみかたは どれですか。,さむい,ざむい,さいむ,むさい,"寒い = さむい (cold (weather) / 冷). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-082,2 Kanji→Reading,Vocab: Adjectives,「黒い」の よみかたは どれですか。,くろい,ぐろい,くろうい,くいろ,"黒い = くろい (black / 黑色的). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-083,2 Kanji→Reading,Vocab: Adjectives,「有名」の よみかたは どれですか。,ゆうめい,ゆめい,ゆうめ,うゆめい,"有名 = ゆうめい (famous / 有名). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-084,2 Kanji→Reading,Vocab: Adjectives,「多い」の よみかたは どれですか。,おおい,おおうい,おうおい,おい,"多い = おおい (many / 多). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-085,2 Kanji→Reading,Vocab: Adjectives,「暑い」の よみかたは どれですか。,あつい,あっつい,あいつ,つあい,"暑い = あつい (hot (weather) / 熱(天氣)). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-086,2 Kanji→Reading,Vocab: Adjectives,「高い」の よみかたは どれですか。,たかい,だかい,たっかい,たがい,"高い = たかい (high / expensive / 高 / 貴). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-087,2 Kanji→Reading,Vocab: Adjectives,「静か」の よみかたは どれですか。,しずか,じずか,しずが,しすか,"静か = しずか (quiet / 安靜). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-088,2 Kanji→Reading,Vocab: Adjectives,「遠い」の よみかたは どれですか。,とおい,とおうい,とうおい,とい,"遠い = とおい (far / 遠). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-089,2 Kanji→Reading,Vocab: Adjectives,「遅い」の よみかたは どれですか。,おそい,おうそい,おっそい,おそうい,"遅い = おそい (slow / late / 慢 / 遲). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-090,2 Kanji→Reading,Vocab: Adjectives,「強い」の よみかたは どれですか。,つよい,つようい,ついよ,よつい,"強い = つよい (strong / 強). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-091,2 Kanji→Reading,Vocab: Adjectives,「短い」の よみかたは どれですか。,みじかい,みじっかい,みじがい,みしかい,"短い = みじかい (short / 短). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-092,2 Kanji→Reading,Vocab: Adjectives,「古い」の よみかたは どれですか。,ふるい,ぶるい,ぷるい,るふい,"古い = ふるい (old (thing) / 舊). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-093,2 Kanji→Reading,Vocab: Adjectives,「小さい」の よみかたは どれですか。,ちいさい,ちいっさい,ちいざい,ぢいさい,"小さい = ちいさい (small / 小). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-094,2 Kanji→Reading,Vocab: Adjectives,「嫌い」の よみかたは どれですか。,きらい,ぎらい,らきい,きいら,"嫌い = きらい (dislike / 討厭). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-095,2 Kanji→Reading,Vocab: Adjectives,「美味しい」の よみかたは どれですか。,おいしい,おういしい,おいじい,おいっしい,"美味しい = おいしい (delicious / 好吃). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-096,2 Kanji→Reading,Vocab: Adjectives,「重い」の よみかたは どれですか。,おもい,おもうい,おうもい,もおい,"重い = おもい (heavy / 重). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-097,2 Kanji→Reading,Vocab: Adjectives,「元気」の よみかたは どれですか。,げんき,げいんき,げんぎ,けんき,"元気 = げんき (healthy / energetic / 有精神). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-098,2 Kanji→Reading,Vocab: Adjectives,「安い」の よみかたは どれですか。,やすい,やっすい,やずい,すやい,"安い = やすい (cheap / 便宜). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-099,2 Kanji→Reading,Vocab: Adjectives,「忙しい」の よみかたは どれですか。,いそがしい,いぞがしい,いそかしい,いそがじい,"忙しい = いそがしい (busy / 忙). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-100,2 Kanji→Reading,Vocab: Adjectives,「親切」の よみかたは どれですか。,しんせつ,しんっせつ,しんぜつ,しんせいつ,"親切 = しんせつ (kind / 親切). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-101,2 Kanji→Reading,Vocab: Adjectives,「楽しい」の よみかたは どれですか。,たのしい,たのっしい,たのじい,だのしい,"楽しい = たのしい (fun / 開心). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-102,2 Kanji→Reading,Vocab: Adjectives,「広い」の よみかたは どれですか。,ひろい,ぴろい,びろい,ひろうい,"広い = ひろい (spacious / 寬闊). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-103,2 Kanji→Reading,Vocab: Adjectives,「便利」の よみかたは どれですか。,べんり,べいんり,んべり,べりん,"便利 = べんり (convenient / 方便). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-104,2 Kanji→Reading,Vocab: Adjectives,「青い」の よみかたは どれですか。,あおい,あおうい,あいお,おあい,"青い = あおい (blue / 藍色的). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-105,2 Kanji→Reading,Vocab: Adjectives,「白い」の よみかたは どれですか。,しろい,じろい,しろうい,しいろ,"白い = しろい (white / 白色的). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-106,2 Kanji→Reading,Vocab: Adjectives,「赤い」の よみかたは どれですか。,あかい,あっかい,あがい,あいか,"赤い = あかい (red / 紅色的). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-107,3 Hiragana→Kanji,Vocab: Adjectives,「むずかしい」の かんじは どれですか。,難しい,美味しい,少ない,好き,むずかしい = 難しい (difficult / 困難)
+N5-108,3 Hiragana→Kanji,Vocab: Adjectives,「ちかい」の かんじは どれですか。,近い,古い,忙しい,親切,ちかい = 近い (near / 近)
+N5-109,3 Hiragana→Kanji,Vocab: Adjectives,「ながい」の かんじは どれですか。,長い,多い,美味しい,親切,ながい = 長い (long / 長)
+N5-110,3 Hiragana→Kanji,Vocab: Adjectives,「すき」の かんじは どれですか。,好き,起きる,大きい,親切,すき = 好き (like / fond of / 喜歡)
+N5-111,3 Hiragana→Kanji,Vocab: Adjectives,「わるい」の かんじは どれですか。,悪い,楽しい,安い,静か,わるい = 悪い (bad / 壞)
+N5-112,1 English→Japanese,Vocab: Body,"""eye"" / 眼睛 は にほんごで どれですか。",め,は,あたま,みみ,め (目) = eye / 眼睛
+N5-113,1 English→Japanese,Vocab: Body,"""face"" / 臉 は にほんごで どれですか。",かお,め,くち,あたま,かお (顔) = face / 臉
+N5-114,1 English→Japanese,Vocab: Body,"""foot / leg"" / 腳 は にほんごで どれですか。",あし,くち,は,みみ,あし (足) = foot / leg / 腳
+N5-115,1 English→Japanese,Vocab: Body,"""mouth"" / 嘴 は にほんごで どれですか。",くち,みみ,あたま,は,くち (口) = mouth / 嘴
+N5-116,1 English→Japanese,Vocab: Body,"""body"" / 身體 は にほんごで どれですか。",からだ,め,あたま,て,からだ (体) = body / 身體
+N5-117,1 English→Japanese,Vocab: Body,"""head"" / 頭 は にほんごで どれですか。",あたま,みみ,め,くち,あたま (頭) = head / 頭
+N5-118,2 Kanji→Reading,Vocab: Body,「頭」の よみかたは どれですか。,あたま,あだま,あったま,あまた,"頭 = あたま (head / 頭). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-119,2 Kanji→Reading,Vocab: Body,「体」の よみかたは どれですか。,からだ,からた,がらだ,かだら,"体 = からだ (body / 身體). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-120,3 Hiragana→Kanji,Vocab: Body,「て」の かんじは どれですか。,手,手紙,耳,足,て = 手 (hand / 手)
+N5-121,3 Hiragana→Kanji,Vocab: Body,「め」の かんじは どれですか。,目,手,体,顔,め = 目 (eye / 眼睛)
+N5-122,3 Hiragana→Kanji,Vocab: Body,「くち」の かんじは どれですか。,口,足,頭,顔,くち = 口 (mouth / 嘴)
+N5-123,3 Hiragana→Kanji,Vocab: Body,「は」の かんじは どれですか。,歯,耳,口,顔,は = 歯 (tooth / 牙齒)
+N5-124,3 Hiragana→Kanji,Vocab: Body,「あし」の かんじは どれですか。,足,口,目,体,あし = 足 (foot / leg / 腳)
+N5-125,3 Hiragana→Kanji,Vocab: Body,「みみ」の かんじは どれですか。,耳,頭,足,目,みみ = 耳 (ear / 耳朵)
+N5-126,3 Hiragana→Kanji,Vocab: Body,「かお」の かんじは どれですか。,顔,足,手,口,かお = 顔 (face / 臉)
+N5-127,1 English→Japanese,Vocab: Food,"""tea"" / 茶 は にほんごで どれですか。",おちゃ,ぎゅうにゅう,ごはん,ケーキ,おちゃ (お茶) = tea / 茶
+N5-128,1 English→Japanese,Vocab: Food,"""mandarin orange"" / 橘子 は にほんごで どれですか。",みかん,ケーキ,たべもの,やさい,みかん = mandarin orange / 橘子
+N5-129,1 English→Japanese,Vocab: Food,"""beer"" / 啤酒 は にほんごで どれですか。",ビール,ごはん,みかん,ばんごはん,ビール = beer / 啤酒
+N5-130,1 English→Japanese,Vocab: Food,"""apple"" / 蘋果 は にほんごで どれですか。",りんご,ビール,にく,コーヒー,りんご = apple / 蘋果
+N5-131,1 English→Japanese,Vocab: Food,"""vegetables"" / 蔬菜 は にほんごで どれですか。",やさい,りんご,パン,あさごはん,やさい (野菜) = vegetables / 蔬菜
+N5-132,1 English→Japanese,Vocab: Food,"""egg"" / 蛋 は にほんごで どれですか。",たまご,ばんごはん,にく,やさい,たまご (卵) = egg / 蛋
+N5-133,1 English→Japanese,Vocab: Food,"""meat"" / 肉 は にほんごで どれですか。",にく,コーヒー,あさごはん,ぎゅうにゅう,にく (肉) = meat / 肉
+N5-134,1 English→Japanese,Vocab: Food,"""fruit"" / 水果 は にほんごで どれですか。",くだもの,ビール,たまご,ごはん,くだもの (果物) = fruit / 水果
+N5-135,1 English→Japanese,Vocab: Food,"""cake"" / 蛋糕 は にほんごで どれですか。",ケーキ,ビール,あさごはん,たまご,ケーキ = cake / 蛋糕
+N5-136,1 English→Japanese,Vocab: Food,"""rice / meal"" / 飯 は にほんごで どれですか。",ごはん,パン,ひるごはん,ケーキ,ごはん (ご飯) = rice / meal / 飯
+N5-137,1 English→Japanese,Vocab: Food,"""dinner"" / 晚餐 は にほんごで どれですか。",ばんごはん,やさい,ひるごはん,たまご,ばんごはん (晩ご飯) = dinner / 晚餐
+N5-138,2 Kanji→Reading,Vocab: Food,「お茶」の よみかたは どれですか。,おちゃ,おっちゃ,おぢゃ,おうちゃ,"お茶 = おちゃ (tea / 茶). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-139,2 Kanji→Reading,Vocab: Food,「果物」の よみかたは どれですか。,くだもの,くたもの,ぐだもの,くだもうの,"果物 = くだもの (fruit / 水果). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-140,2 Kanji→Reading,Vocab: Food,「飲み物」の よみかたは どれですか。,のみもの,のみもうの,のうみもの,のみのも,"飲み物 = のみもの (drink / 飲料). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-141,2 Kanji→Reading,Vocab: Food,「晩ご飯」の よみかたは どれですか。,ばんごはん,ばんごぱん,ばんこはん,ばんごばん,"晩ご飯 = ばんごはん (dinner / 晚餐). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-142,2 Kanji→Reading,Vocab: Food,「野菜」の よみかたは どれですか。,やさい,やっさい,やざい,やいさ,"野菜 = やさい (vegetables / 蔬菜). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-143,2 Kanji→Reading,Vocab: Food,「食べ物」の よみかたは どれですか。,たべもの,たべもうの,たべいもの,だべもの,"食べ物 = たべもの (food / 食物). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-144,2 Kanji→Reading,Vocab: Food,「ご飯」の よみかたは どれですか。,ごはん,こはん,ごうはん,ごぱん,"ご飯 = ごはん (rice / meal / 飯). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-145,2 Kanji→Reading,Vocab: Food,「朝ご飯」の よみかたは どれですか。,あさごはん,あざごはん,あさごばん,あさこはん,"朝ご飯 = あさごはん (breakfast / 早餐). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-146,2 Kanji→Reading,Vocab: Food,「卵」の よみかたは どれですか。,たまご,だまご,たまこ,たごま,"卵 = たまご (egg / 蛋). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-147,3 Hiragana→Kanji,Vocab: Food,「にく」の かんじは どれですか。,肉,昼ご飯,飲み物,晩ご飯,にく = 肉 (meat / 肉)
+N5-148,3 Hiragana→Kanji,Vocab: Food,「さけ」の かんじは どれですか。,酒,飲み物,果物,野菜,さけ = 酒 (alcohol / sake / 酒)
+N5-149,3 Hiragana→Kanji,Vocab: Food,「ぎゅうにゅう」の かんじは どれですか。,牛乳,昼ご飯,ご飯,野菜,ぎゅうにゅう = 牛乳 (milk / 牛奶)
+N5-150,3 Hiragana→Kanji,Vocab: Food,「ひるごはん」の かんじは どれですか。,昼ご飯,晩ご飯,ご飯,酒,ひるごはん = 昼ご飯 (lunch / 午餐)
+N5-151,1 English→Japanese,Vocab: Misc,"""question"" / 問題 は にほんごで どれですか。",しつもん,せん,しごと,かいもの,しつもん (質問) = question / 問題
+N5-152,1 English→Japanese,Vocab: Misc,"""homework"" / 功課 は にほんごで どれですか。",しゅくだい,いろ,なまえ,しごと,しゅくだい (宿題) = homework / 功課
+N5-153,1 English→Japanese,Vocab: Misc,"""word / language"" / 詞語 は にほんごで どれですか。",ことば,なに,りょこう,にほんご,ことば (言葉) = word / language / 詞語
+N5-154,1 English→Japanese,Vocab: Misc,"""job / work"" / 工作 は にほんごで どれですか。",しごと,えん,しゅくだい,しけん,しごと (仕事) = job / work / 工作
+N5-155,1 English→Japanese,Vocab: Misc,"""English language"" / 英語 は にほんごで どれですか。",えいご,いろ,しごと,しけん,えいご (英語) = English language / 英語
+N5-156,1 English→Japanese,Vocab: Misc,"""colour"" / 顏色 は にほんごで どれですか。",いろ,せん,えいご,えん,いろ (色) = colour / 顏色
+N5-157,1 English→Japanese,Vocab: Misc,"""ten thousand"" / 萬 は にほんごで どれですか。",まん,えいご,しけん,せん,まん (万) = ten thousand / 萬
+N5-158,1 English→Japanese,Vocab: Misc,"""what"" / 什麼 は にほんごで どれですか。",なに,かいもの,えいご,まん,なに (何) = what / 什麼
+N5-159,1 English→Japanese,Vocab: Misc,"""exam"" / 考試 は にほんごで どれですか。",しけん,りょこう,にほんご,かいもの,しけん (試験) = exam / 考試
+N5-160,2 Kanji→Reading,Vocab: Misc,「英語」の よみかたは どれですか。,えいご,えいこ,えご,えごい,"英語 = えいご (English language / 英語). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-161,2 Kanji→Reading,Vocab: Misc,「旅行」の よみかたは どれですか。,りょこう,りょごう,りょこ,りょっこう,"旅行 = りょこう (travel / 旅行). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-162,2 Kanji→Reading,Vocab: Misc,「日本語」の よみかたは どれですか。,にほんご,にほんこ,にぽんご,にほうんご,"日本語 = にほんご (Japanese language / 日語). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-163,2 Kanji→Reading,Vocab: Misc,「言葉」の よみかたは どれですか。,ことば,こっとば,ことうば,ごとば,"言葉 = ことば (word / language / 詞語). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-164,2 Kanji→Reading,Vocab: Misc,「買い物」の よみかたは どれですか。,かいもの,かいもうの,がいもの,かいのも,"買い物 = かいもの (shopping / 購物). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-165,2 Kanji→Reading,Vocab: Misc,「試験」の よみかたは どれですか。,しけん,しっけん,しけいん,じけん,"試験 = しけん (exam / 考試). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-166,2 Kanji→Reading,Vocab: Misc,「仕事」の よみかたは どれですか。,しごと,しこと,しごうと,じごと,"仕事 = しごと (job / work / 工作). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-167,2 Kanji→Reading,Vocab: Misc,「宿題」の よみかたは どれですか。,しゅくだい,じゅくだい,しゅぐだい,しゅっくだい,"宿題 = しゅくだい (homework / 功課). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-168,3 Hiragana→Kanji,Vocab: Misc,「なに」の かんじは どれですか。,何,万,千,色,なに = 何 (what / 什麼)
+N5-169,3 Hiragana→Kanji,Vocab: Misc,「いろ」の かんじは どれですか。,色,旅行,言葉,日本語,いろ = 色 (colour / 顏色)
+N5-170,3 Hiragana→Kanji,Vocab: Misc,「せん」の かんじは どれですか。,千,何,言葉,買い物,せん = 千 (thousand / 千)
+N5-171,3 Hiragana→Kanji,Vocab: Misc,「なまえ」の かんじは どれですか。,名前,有名,前,円,なまえ = 名前 (name / 名字)
+N5-172,3 Hiragana→Kanji,Vocab: Misc,「まん」の かんじは どれですか。,万,仕事,何,千,まん = 万 (ten thousand / 萬)
+N5-173,3 Hiragana→Kanji,Vocab: Misc,「しつもん」の かんじは どれですか。,質問,日本語,名前,千,しつもん = 質問 (question / 問題)
+N5-174,3 Hiragana→Kanji,Vocab: Misc,「ひゃく」の かんじは どれですか。,百,試験,万,英語,ひゃく = 百 (hundred / 百)
+N5-175,3 Hiragana→Kanji,Vocab: Misc,「えん」の かんじは どれですか。,円,百,宿題,千,えん = 円 (yen / 日圓)
+N5-176,1 English→Japanese,Vocab: Nature,"""weather"" / 天氣 は にほんごで どれですか。",てんき,ねこ,き,ゆき,てんき (天気) = weather / 天氣
+N5-177,1 English→Japanese,Vocab: Nature,"""snow"" / 雪 は にほんごで どれですか。",ゆき,そら,みず,とり,ゆき (雪) = snow / 雪
+N5-178,1 English→Japanese,Vocab: Nature,"""cat"" / 貓 は にほんごで どれですか。",ねこ,そら,みず,き,ねこ (猫) = cat / 貓
+N5-179,1 English→Japanese,Vocab: Nature,"""water"" / 水 は にほんごで どれですか。",みず,はな,うみ,やま,みず (水) = water / 水
+N5-180,1 English→Japanese,Vocab: Nature,"""fish"" / 魚 は にほんごで どれですか。",さかな,とり,ひ,き,さかな (魚) = fish / 魚
+N5-181,1 English→Japanese,Vocab: Nature,"""mountain"" / 山 は にほんごで どれですか。",やま,みず,ひ,あめ,やま (山) = mountain / 山
+N5-182,1 English→Japanese,Vocab: Nature,"""fire"" / 火 は にほんごで どれですか。",ひ,かわ,ねこ,とり,ひ (火) = fire / 火
+N5-183,1 English→Japanese,Vocab: Nature,"""rain"" / 雨 は にほんごで どれですか。",あめ,やま,かわ,ひ,あめ (雨) = rain / 雨
+N5-184,1 English→Japanese,Vocab: Nature,"""sea"" / 海 は にほんごで どれですか。",うみ,あめ,ねこ,ひ,うみ (海) = sea / 海
+N5-185,1 English→Japanese,Vocab: Nature,"""bird"" / 鳥 は にほんごで どれですか。",とり,ひ,さかな,みず,とり (鳥) = bird / 鳥
+N5-186,1 English→Japanese,Vocab: Nature,"""flower"" / 花 は にほんごで どれですか。",はな,みず,ゆき,いぬ,はな (花) = flower / 花
+N5-187,2 Kanji→Reading,Vocab: Nature,「天気」の よみかたは どれですか。,てんき,てんぎ,でんき,ていんき,"天気 = てんき (weather / 天氣). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-188,2 Kanji→Reading,Vocab: Nature,「魚」の よみかたは どれですか。,さかな,ざかな,さがな,さっかな,"魚 = さかな (fish / 魚). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-189,3 Hiragana→Kanji,Vocab: Nature,「みず」の かんじは どれですか。,水,水曜日,天気,空,みず = 水 (water / 水)
+N5-190,3 Hiragana→Kanji,Vocab: Nature,「はな」の かんじは どれですか。,花,鳥,水,川,はな = 花 (flower / 花)
+N5-191,3 Hiragana→Kanji,Vocab: Nature,「ねこ」の かんじは どれですか。,猫,水,川,鳥,ねこ = 猫 (cat / 貓)
+N5-192,3 Hiragana→Kanji,Vocab: Nature,「うみ」の かんじは どれですか。,海,雨,花,雪,うみ = 海 (sea / 海)
+N5-193,3 Hiragana→Kanji,Vocab: Nature,「ひ」の かんじは どれですか。,火,火曜日,川,天気,ひ = 火 (fire / 火)
+N5-194,3 Hiragana→Kanji,Vocab: Nature,「あめ」の かんじは どれですか。,雨,木,山,空,あめ = 雨 (rain / 雨)
+N5-195,3 Hiragana→Kanji,Vocab: Nature,「ゆき」の かんじは どれですか。,雪,火,空,花,ゆき = 雪 (snow / 雪)
+N5-196,3 Hiragana→Kanji,Vocab: Nature,「かわ」の かんじは どれですか。,川,魚,木,猫,かわ = 川 (river / 河)
+N5-197,3 Hiragana→Kanji,Vocab: Nature,「いぬ」の かんじは どれですか。,犬,海,鳥,花,いぬ = 犬 (dog / 狗)
+N5-198,3 Hiragana→Kanji,Vocab: Nature,「そら」の かんじは どれですか。,空,空港,雪,天気,そら = 空 (sky / 天空)
+N5-199,3 Hiragana→Kanji,Vocab: Nature,「き」の かんじは どれですか。,木,木曜日,火,魚,き = 木 (tree / 樹)
+N5-200,3 Hiragana→Kanji,Vocab: Nature,「やま」の かんじは どれですか。,山,木,空,花,やま = 山 (mountain / 山)
+N5-201,3 Hiragana→Kanji,Vocab: Nature,「とり」の かんじは どれですか。,鳥,水,猫,雨,とり = 鳥 (bird / 鳥)
+N5-202,1 English→Japanese,Vocab: People,"""younger sister"" / 妹妹 は にほんごで どれですか。",いもうと,おとこ,あね,ともだち,いもうと (妹) = younger sister / 妹妹
+N5-203,1 English→Japanese,Vocab: People,"""my father"" / 爸爸(自家) は にほんごで どれですか。",ちち,あに,はは,がいこくじん,ちち (父) = my father / 爸爸(自家)
+N5-204,1 English→Japanese,Vocab: People,"""family"" / 家人 は にほんごで どれですか。",かぞく,こども,あね,がくせい,かぞく (家族) = family / 家人
+N5-205,1 English→Japanese,Vocab: People,"""person"" / 人 は にほんごで どれですか。",ひと,かぞく,ともだち,がくせい,ひと (人) = person / 人
+N5-206,1 English→Japanese,Vocab: People,"""my older brother"" / 哥哥(自家) は にほんごで どれですか。",あに,いもうと,がくせい,あね,あに (兄) = my older brother / 哥哥(自家)
+N5-207,1 English→Japanese,Vocab: People,"""teacher"" / 老師 は にほんごで どれですか。",せんせい,こども,ひと,あね,せんせい (先生) = teacher / 老師
+N5-208,2 Kanji→Reading,Vocab: People,「友達」の よみかたは どれですか。,ともだち,ともだぢ,どもだち,ともうだち,"友達 = ともだち (friend / 朋友). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-209,2 Kanji→Reading,Vocab: People,「学生」の よみかたは どれですか。,がくせい,がっくせい,がくせ,がくっせい,"学生 = がくせい (student / 學生). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-210,2 Kanji→Reading,Vocab: People,「男」の よみかたは どれですか。,おとこ,おっとこ,おとご,おうとこ,"男 = おとこ (man / 男人). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-211,2 Kanji→Reading,Vocab: People,「外国人」の よみかたは どれですか。,がいこくじん,がいこうくじん,がいこぐじん,がいごくじん,"外国人 = がいこくじん (foreigner / 外國人). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-212,2 Kanji→Reading,Vocab: People,「家族」の よみかたは どれですか。,かぞく,かぞぐ,かぞうく,かそく,"家族 = かぞく (family / 家人). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-213,2 Kanji→Reading,Vocab: People,「先生」の よみかたは どれですか。,せんせい,ぜんせい,せんぜい,せんせ,"先生 = せんせい (teacher / 老師). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-214,2 Kanji→Reading,Vocab: People,「弟」の よみかたは どれですか。,おとうと,おっとうと,おうとうと,おどうと,"弟 = おとうと (younger brother / 弟弟). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-215,3 Hiragana→Kanji,Vocab: People,「はは」の かんじは どれですか。,母,学生,男,妹,はは = 母 (my mother / 媽媽(自家))
+N5-216,3 Hiragana→Kanji,Vocab: People,「こども」の かんじは どれですか。,子供,弟,先生,女,こども = 子供 (child / 小孩)
+N5-217,3 Hiragana→Kanji,Vocab: People,「いもうと」の かんじは どれですか。,妹,弟,先生,女,いもうと = 妹 (younger sister / 妹妹)
+N5-218,3 Hiragana→Kanji,Vocab: People,「ちち」の かんじは どれですか。,父,友達,女,男,ちち = 父 (my father / 爸爸(自家))
+N5-219,3 Hiragana→Kanji,Vocab: People,「あに」の かんじは どれですか。,兄,妹,女,外国人,あに = 兄 (my older brother / 哥哥(自家))
+N5-220,3 Hiragana→Kanji,Vocab: People,「ひと」の かんじは どれですか。,人,外国人,先生,友達,ひと = 人 (person / 人)
+N5-221,3 Hiragana→Kanji,Vocab: People,「おんな」の かんじは どれですか。,女,妹,兄,家族,おんな = 女 (woman / 女人)
+N5-222,3 Hiragana→Kanji,Vocab: People,「あね」の かんじは どれですか。,姉,友達,兄,外国人,あね = 姉 (my older sister / 姐姐(自家))
+N5-223,1 English→Japanese,Vocab: Places,"""country"" / 國家 は にほんごで どれですか。",くに,いえ,スーパー,まち,くに (国) = country / 國家
+N5-224,1 English→Japanese,Vocab: Places,"""hospital"" / 醫院 は にほんごで どれですか。",びょういん,ゆうびんきょく,レストラン,えいがかん,びょういん (病院) = hospital / 醫院
+N5-225,1 English→Japanese,Vocab: Places,"""bank"" / 銀行 は にほんごで どれですか。",ぎんこう,レストラン,みせ,くうこう,ぎんこう (銀行) = bank / 銀行
+N5-226,1 English→Japanese,Vocab: Places,"""cinema"" / 電影院 は にほんごで どれですか。",えいがかん,がっこう,ぎんこう,レストラン,えいがかん (映画館) = cinema / 電影院
+N5-227,1 English→Japanese,Vocab: Places,"""town"" / 城鎮 は にほんごで どれですか。",まち,としょかん,きょうしつ,みち,まち (町) = town / 城鎮
+N5-228,1 English→Japanese,Vocab: Places,"""airport"" / 機場 は にほんごで どれですか。",くうこう,ホテル,トイレ,みせ,くうこう (空港) = airport / 機場
+N5-229,1 English→Japanese,Vocab: Places,"""park"" / 公園 は にほんごで どれですか。",こうえん,ぎんこう,みち,えいがかん,こうえん (公園) = park / 公園
+N5-230,1 English→Japanese,Vocab: Places,"""restaurant"" / 餐廳 は にほんごで どれですか。",レストラン,くうこう,きっさてん,みち,レストラン = restaurant / 餐廳
+N5-231,1 English→Japanese,Vocab: Places,"""university"" / 大學 は にほんごで どれですか。",だいがく,えき,トイレ,えいがかん,だいがく (大学) = university / 大學
+N5-232,1 English→Japanese,Vocab: Places,"""hotel"" / 酒店 は にほんごで どれですか。",ホテル,えき,くうこう,きっさてん,ホテル = hotel / 酒店
+N5-233,1 English→Japanese,Vocab: Places,"""supermarket"" / 超級市場 は にほんごで どれですか。",スーパー,がっこう,まち,くうこう,スーパー = supermarket / 超級市場
+N5-234,1 English→Japanese,Vocab: Places,"""school"" / 學校 は にほんごで どれですか。",がっこう,きっさてん,ぎんこう,スーパー,がっこう (学校) = school / 學校
+N5-235,1 English→Japanese,Vocab: Places,"""station"" / 車站 は にほんごで どれですか。",えき,としょかん,ぎんこう,ホテル,えき (駅) = station / 車站
+N5-236,2 Kanji→Reading,Vocab: Places,「教室」の よみかたは どれですか。,きょうしつ,きょうっしつ,きょうじつ,ぎょうしつ,"教室 = きょうしつ (classroom / 教室). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-237,2 Kanji→Reading,Vocab: Places,「会社」の よみかたは どれですか。,かいしゃ,がいしゃ,かいじゃ,かいっしゃ,"会社 = かいしゃ (company / 公司). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-238,2 Kanji→Reading,Vocab: Places,「学校」の よみかたは どれですか。,がっこう,がこう,がっこ,かっこう,"学校 = がっこう (school / 學校). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-239,2 Kanji→Reading,Vocab: Places,「喫茶店」の よみかたは どれですか。,きっさてん,ぎっさてん,きっさていん,きっさってん,"喫茶店 = きっさてん (coffee shop / 咖啡店). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-240,2 Kanji→Reading,Vocab: Places,「空港」の よみかたは どれですか。,くうこう,くこう,くうっこう,くうごう,"空港 = くうこう (airport / 機場). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-241,2 Kanji→Reading,Vocab: Places,「銀行」の よみかたは どれですか。,ぎんこう,ぎんこ,ぎんっこう,きんこう,"銀行 = ぎんこう (bank / 銀行). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-242,2 Kanji→Reading,Vocab: Places,「映画館」の よみかたは どれですか。,えいがかん,えいががん,えいがっかん,えいかかん,"映画館 = えいがかん (cinema / 電影院). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-243,2 Kanji→Reading,Vocab: Places,「大学」の よみかたは どれですか。,だいがく,だいがぐ,だいかく,たいがく,"大学 = だいがく (university / 大學). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-244,2 Kanji→Reading,Vocab: Places,「郵便局」の よみかたは どれですか。,ゆうびんきょく,ゆうびんっきょく,ゆうびんぎょく,ゆびんきょく,"郵便局 = ゆうびんきょく (post office / 郵局). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-245,2 Kanji→Reading,Vocab: Places,「図書館」の よみかたは どれですか。,としょかん,としょがん,とっしょかん,とうしょかん,"図書館 = としょかん (library / 圖書館). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-246,3 Hiragana→Kanji,Vocab: Places,「まち」の かんじは どれですか。,町,道,銀行,喫茶店,まち = 町 (town / 城鎮)
+N5-247,3 Hiragana→Kanji,Vocab: Places,「へや」の かんじは どれですか。,部屋,学校,国,郵便局,へや = 部屋 (room / 房間)
+N5-248,3 Hiragana→Kanji,Vocab: Places,「いえ」の かんじは どれですか。,家,家族,道,会社,いえ = 家 (house / home / 家)
+N5-249,3 Hiragana→Kanji,Vocab: Places,「びょういん」の かんじは どれですか。,病院,学校,家,図書館,びょういん = 病院 (hospital / 醫院)
+N5-250,3 Hiragana→Kanji,Vocab: Places,「くに」の かんじは どれですか。,国,外国人,銀行,公園,くに = 国 (country / 國家)
+N5-251,3 Hiragana→Kanji,Vocab: Places,「みち」の かんじは どれですか。,道,学校,銀行,病院,みち = 道 (road / 路)
+N5-252,3 Hiragana→Kanji,Vocab: Places,「みせ」の かんじは どれですか。,店,喫茶店,図書館,銀行,みせ = 店 (shop / 商店)
+N5-253,3 Hiragana→Kanji,Vocab: Places,「えき」の かんじは どれですか。,駅,部屋,店,家,えき = 駅 (station / 車站)
+N5-254,3 Hiragana→Kanji,Vocab: Places,「こうえん」の かんじは どれですか。,公園,町,大学,国,こうえん = 公園 (park / 公園)
+N5-255,1 English→Japanese,Vocab: Position,"""above / on"" / 上面 は にほんごで どれですか。",うえ,した,まえ,にし,うえ (上) = above / on / 上面
+N5-256,1 English→Japanese,Vocab: Position,"""south"" / 南 は にほんごで どれですか。",みなみ,みぎ,まえ,きた,みなみ (南) = south / 南
+N5-257,1 English→Japanese,Vocab: Position,"""outside"" / 外面 は にほんごで どれですか。",そと,きた,ひだり,なか,そと (外) = outside / 外面
+N5-258,1 English→Japanese,Vocab: Position,"""right"" / 右 は にほんごで どれですか。",みぎ,うえ,にし,ひがし,みぎ (右) = right / 右
+N5-259,1 English→Japanese,Vocab: Position,"""inside"" / 裡面 は にほんごで どれですか。",なか,みなみ,にし,うえ,なか (中) = inside / 裡面
+N5-260,1 English→Japanese,Vocab: Position,"""north"" / 北 は にほんごで どれですか。",きた,うえ,にし,みぎ,きた (北) = north / 北
+N5-261,1 English→Japanese,Vocab: Position,"""west"" / 西 は にほんごで どれですか。",にし,みなみ,きた,そと,にし (西) = west / 西
+N5-262,2 Kanji→Reading,Vocab: Position,「東」の よみかたは どれですか。,ひがし,びがし,ひかし,ひがじ,"東 = ひがし (east / 東). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-263,3 Hiragana→Kanji,Vocab: Position,「なか」の かんじは どれですか。,中,南,西,前,なか = 中 (inside / 裡面)
+N5-264,3 Hiragana→Kanji,Vocab: Position,「うえ」の かんじは どれですか。,上,南,西,中,うえ = 上 (above / on / 上面)
+N5-265,3 Hiragana→Kanji,Vocab: Position,「みなみ」の かんじは どれですか。,南,下,中,西,みなみ = 南 (south / 南)
+N5-266,3 Hiragana→Kanji,Vocab: Position,「ひだり」の かんじは どれですか。,左,前,西,右,ひだり = 左 (left / 左)
+N5-267,3 Hiragana→Kanji,Vocab: Position,「にし」の かんじは どれですか。,西,外,南,中,にし = 西 (west / 西)
+N5-268,3 Hiragana→Kanji,Vocab: Position,「まえ」の かんじは どれですか。,前,午前,名前,北,まえ = 前 (front / before / 前面)
+N5-269,3 Hiragana→Kanji,Vocab: Position,「みぎ」の かんじは どれですか。,右,中,左,北,みぎ = 右 (right / 右)
+N5-270,3 Hiragana→Kanji,Vocab: Position,「した」の かんじは どれですか。,下,外,北,前,した = 下 (below / under / 下面)
+N5-271,3 Hiragana→Kanji,Vocab: Position,「そと」の かんじは どれですか。,外,外国人,西,上,そと = 外 (outside / 外面)
+N5-272,3 Hiragana→Kanji,Vocab: Position,「きた」の かんじは どれですか。,北,下,中,南,きた = 北 (north / 北)
+N5-273,1 English→Japanese,Vocab: Things,"""train"" / 電車 は にほんごで どれですか。",でんしゃ,くつ,じてんしゃ,ほん,でんしゃ (電車) = train / 電車
+N5-274,1 English→Japanese,Vocab: Things,"""telephone"" / 電話 は にほんごで どれですか。",でんわ,つくえ,ノート,てがみ,でんわ (電話) = telephone / 電話
+N5-275,1 English→Japanese,Vocab: Things,"""dictionary"" / 字典 は にほんごで どれですか。",じしょ,でんしゃ,かばん,バス,じしょ (辞書) = dictionary / 字典
+N5-276,1 English→Japanese,Vocab: Things,"""door"" / 門 は にほんごで どれですか。",ドア,シャツ,まど,つくえ,ドア = door / 門
+N5-277,1 English→Japanese,Vocab: Things,"""letter"" / 信 は にほんごで どれですか。",てがみ,でんわ,じしょ,くつ,てがみ (手紙) = letter / 信
+N5-278,1 English→Japanese,Vocab: Things,"""pen"" / 筆 は にほんごで どれですか。",ペン,きっぷ,かさ,ラジオ,ペン = pen / 筆
+N5-279,1 English→Japanese,Vocab: Things,"""radio"" / 收音機 は にほんごで どれですか。",ラジオ,ドア,でんき,ノート,ラジオ = radio / 收音機
+N5-280,1 English→Japanese,Vocab: Things,"""car"" / 汽車 は にほんごで どれですか。",くるま,かばん,まど,てがみ,くるま (車) = car / 汽車
+N5-281,1 English→Japanese,Vocab: Things,"""bicycle"" / 單車 は にほんごで どれですか。",じてんしゃ,おんがく,でんわ,ペン,じてんしゃ (自転車) = bicycle / 單車
+N5-282,1 English→Japanese,Vocab: Things,"""bus"" / 巴士 は にほんごで どれですか。",バス,でんき,しゃしん,まど,バス = bus / 巴士
+N5-283,1 English→Japanese,Vocab: Things,"""ticket"" / 車票 は にほんごで どれですか。",きっぷ,ノート,くつ,くるま,きっぷ (切符) = ticket / 車票
+N5-284,1 English→Japanese,Vocab: Things,"""umbrella"" / 雨傘 は にほんごで どれですか。",かさ,おんがく,えいが,おかね,かさ (傘) = umbrella / 雨傘
+N5-285,1 English→Japanese,Vocab: Things,"""shoes"" / 鞋 は にほんごで どれですか。",くつ,きっぷ,ほん,シャツ,くつ (靴) = shoes / 鞋
+N5-286,1 English→Japanese,Vocab: Things,"""desk"" / 書桌 は にほんごで どれですか。",つくえ,ノート,カメラ,タクシー,つくえ (机) = desk / 書桌
+N5-287,1 English→Japanese,Vocab: Things,"""newspaper"" / 報紙 は にほんごで どれですか。",しんぶん,まど,でんき,でんわ,しんぶん (新聞) = newspaper / 報紙
+N5-288,1 English→Japanese,Vocab: Things,"""shirt"" / 襯衫 は にほんごで どれですか。",シャツ,じてんしゃ,ドア,バス,シャツ = shirt / 襯衫
+N5-289,2 Kanji→Reading,Vocab: Things,「時計」の よみかたは どれですか。,とけい,とげい,どけい,とけ,"時計 = とけい (clock / watch / 鐘錶). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-290,2 Kanji→Reading,Vocab: Things,「机」の よみかたは どれですか。,つくえ,つぐえ,つっくえ,つえく,"机 = つくえ (desk / 書桌). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-291,2 Kanji→Reading,Vocab: Things,「電話」の よみかたは どれですか。,でんわ,でいんわ,てんわ,でわん,"電話 = でんわ (telephone / 電話). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-292,2 Kanji→Reading,Vocab: Things,「新聞」の よみかたは どれですか。,しんぶん,じんぶん,んしぶん,しぶんん,"新聞 = しんぶん (newspaper / 報紙). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-293,2 Kanji→Reading,Vocab: Things,「写真」の よみかたは どれですか。,しゃしん,じゃしん,しゃっしん,しゃじん,"写真 = しゃしん (photograph / 相片). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-294,2 Kanji→Reading,Vocab: Things,「自転車」の よみかたは どれですか。,じてんしゃ,じてんっしゃ,じってんしゃ,じでんしゃ,"自転車 = じてんしゃ (bicycle / 單車). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-295,2 Kanji→Reading,Vocab: Things,「車」の よみかたは どれですか。,くるま,ぐるま,るくま,くまる,"車 = くるま (car / 汽車). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-296,2 Kanji→Reading,Vocab: Things,「電車」の よみかたは どれですか。,でんしゃ,でんじゃ,てんしゃ,でんっしゃ,"電車 = でんしゃ (train / 電車). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-297,2 Kanji→Reading,Vocab: Things,「辞書」の よみかたは どれですか。,じしょ,じっしょ,じじょ,ししょ,"辞書 = じしょ (dictionary / 字典). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-298,2 Kanji→Reading,Vocab: Things,「手紙」の よみかたは どれですか。,てがみ,でがみ,てかみ,ていがみ,"手紙 = てがみ (letter / 信). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-299,2 Kanji→Reading,Vocab: Things,「映画」の よみかたは どれですか。,えいが,えいか,えが,いえが,"映画 = えいが (movie / 電影). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-300,2 Kanji→Reading,Vocab: Things,「お金」の よみかたは どれですか。,おかね,おがね,おっかね,おうかね,"お金 = おかね (money / 錢). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-301,3 Hiragana→Kanji,Vocab: Things,「きっぷ」の かんじは どれですか。,切符,親切,傘,お金,きっぷ = 切符 (ticket / 車票)
+N5-302,3 Hiragana→Kanji,Vocab: Things,「くつ」の かんじは どれですか。,靴,音楽,映画,写真,くつ = 靴 (shoes / 鞋)
+N5-303,3 Hiragana→Kanji,Vocab: Things,「おんがく」の かんじは どれですか。,音楽,楽しい,お金,切符,おんがく = 音楽 (music / 音樂)
+N5-304,3 Hiragana→Kanji,Vocab: Things,「でんき」の かんじは どれですか。,電気,元気,電話,手紙,でんき = 電気 (electricity / light / 電燈)
+N5-305,3 Hiragana→Kanji,Vocab: Things,「かさ」の かんじは どれですか。,傘,窓,電話,切符,かさ = 傘 (umbrella / 雨傘)
+N5-306,3 Hiragana→Kanji,Vocab: Things,「ほん」の かんじは どれですか。,本,日本語,窓,辞書,ほん = 本 (book / 書)
+N5-307,1 English→Japanese,Vocab: Time,"""this week"" / 本週 は にほんごで どれですか。",こんしゅう,よる,ごご,こんげつ,こんしゅう (今週) = this week / 本週
+N5-308,1 English→Japanese,Vocab: Time,"""noon"" / 中午 は にほんごで どれですか。",ひる,きのう,しゅうまつ,すいようび,ひる (昼) = noon / 中午
+N5-309,1 English→Japanese,Vocab: Time,"""next year"" / 明年 は にほんごで どれですか。",らいねん,ごご,かようび,ことし,らいねん (来年) = next year / 明年
+N5-310,1 English→Japanese,Vocab: Time,"""yesterday"" / 昨天 は にほんごで どれですか。",きのう,げつようび,きんようび,もくようび,きのう (昨日) = yesterday / 昨天
+N5-311,1 English→Japanese,Vocab: Time,"""Tuesday"" / 星期二 は にほんごで どれですか。",かようび,こんしゅう,きのう,らいしゅう,かようび (火曜日) = Tuesday / 星期二
+N5-312,1 English→Japanese,Vocab: Time,"""p.m."" / 下午 は にほんごで どれですか。",ごご,きょう,よる,かようび,ごご (午後) = p.m. / 下午
+N5-313,1 English→Japanese,Vocab: Time,"""last year"" / 去年 は にほんごで どれですか。",きょねん,じかん,きんようび,もくようび,きょねん (去年) = last year / 去年
+N5-314,1 English→Japanese,Vocab: Time,"""Sunday"" / 星期日 は にほんごで どれですか。",にちようび,かようび,ごご,きんようび,にちようび (日曜日) = Sunday / 星期日
+N5-315,1 English→Japanese,Vocab: Time,"""time / hour"" / 時間 は にほんごで どれですか。",じかん,よる,あさ,けさ,じかん (時間) = time / hour / 時間
+N5-316,1 English→Japanese,Vocab: Time,"""now"" / 現在 は にほんごで どれですか。",いま,らいねん,ひる,にちようび,いま (今) = now / 現在
+N5-317,1 English→Japanese,Vocab: Time,"""Saturday"" / 星期六 は にほんごで どれですか。",どようび,ことし,たんじょうび,まいあさ,どようび (土曜日) = Saturday / 星期六
+N5-318,1 English→Japanese,Vocab: Time,"""this year"" / 今年 は にほんごで どれですか。",ことし,しゅうまつ,こんげつ,すいようび,ことし (今年) = this year / 今年
+N5-319,1 English→Japanese,Vocab: Time,"""night"" / 晚上 は にほんごで どれですか。",よる,ひる,あさ,あした,よる (夜) = night / 晚上
+N5-320,1 English→Japanese,Vocab: Time,"""Thursday"" / 星期四 は にほんごで どれですか。",もくようび,せんしゅう,しゅうまつ,まいにち,もくようび (木曜日) = Thursday / 星期四
+N5-321,1 English→Japanese,Vocab: Time,"""last week"" / 上週 は にほんごで どれですか。",せんしゅう,もくようび,じかん,よる,せんしゅう (先週) = last week / 上週
+N5-322,1 English→Japanese,Vocab: Time,"""this month"" / 這個月 は にほんごで どれですか。",こんげつ,けさ,ごご,あした,こんげつ (今月) = this month / 這個月
+N5-323,1 English→Japanese,Vocab: Time,"""Wednesday"" / 星期三 は にほんごで どれですか。",すいようび,あさ,こんしゅう,きょう,すいようび (水曜日) = Wednesday / 星期三
+N5-324,1 English→Japanese,Vocab: Time,"""a.m."" / 上午 は にほんごで どれですか。",ごぜん,こんげつ,きんようび,せんしゅう,ごぜん (午前) = a.m. / 上午
+N5-325,1 English→Japanese,Vocab: Time,"""tomorrow"" / 明天 は にほんごで どれですか。",あした,ごぜん,あさ,まいあさ,あした (明日) = tomorrow / 明天
+N5-326,1 English→Japanese,Vocab: Time,"""every day"" / 每天 は にほんごで どれですか。",まいにち,けさ,らいしゅう,しゅうまつ,まいにち (毎日) = every day / 每天
+N5-327,2 Kanji→Reading,Vocab: Time,「月曜日」の よみかたは どれですか。,げつようび,げいつようび,げつよび,けつようび,"月曜日 = げつようび (Monday / 星期一). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-328,2 Kanji→Reading,Vocab: Time,「明日」の よみかたは どれですか。,あした,あじた,あっした,あしだ,"明日 = あした (tomorrow / 明天). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-329,2 Kanji→Reading,Vocab: Time,「木曜日」の よみかたは どれですか。,もくようび,もくよび,もっくようび,もうくようび,"木曜日 = もくようび (Thursday / 星期四). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-330,2 Kanji→Reading,Vocab: Time,「毎日」の よみかたは どれですか。,まいにち,まいにぢ,いまにち,まにいち,"毎日 = まいにち (every day / 每天). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-331,2 Kanji→Reading,Vocab: Time,「金曜日」の よみかたは どれですか。,きんようび,きんよび,ぎんようび,んきようび,"金曜日 = きんようび (Friday / 星期五). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-332,2 Kanji→Reading,Vocab: Time,「毎朝」の よみかたは どれですか。,まいあさ,まいあざ,まいさあ,いまあさ,"毎朝 = まいあさ (every morning / 每天早上). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-333,2 Kanji→Reading,Vocab: Time,「昨日」の よみかたは どれですか。,きのう,きの,ぎのう,きうの,"昨日 = きのう (yesterday / 昨天). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-334,2 Kanji→Reading,Vocab: Time,「土曜日」の よみかたは どれですか。,どようび,どうようび,どよび,とようび,"土曜日 = どようび (Saturday / 星期六). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-335,2 Kanji→Reading,Vocab: Time,「来年」の よみかたは どれですか。,らいねん,らいねいん,らねいん,らいんね,"来年 = らいねん (next year / 明年). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-336,2 Kanji→Reading,Vocab: Time,「今年」の よみかたは どれですか。,ことし,こっとし,こうとし,ことじ,"今年 = ことし (this year / 今年). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-337,2 Kanji→Reading,Vocab: Time,「時間」の よみかたは どれですか。,じかん,しかん,じがん,じっかん,"時間 = じかん (time / hour / 時間). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-338,2 Kanji→Reading,Vocab: Time,「今週」の よみかたは どれですか。,こんしゅう,こんっしゅう,ごんしゅう,こうんしゅう,"今週 = こんしゅう (this week / 本週). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-339,2 Kanji→Reading,Vocab: Time,「来週」の よみかたは どれですか。,らいしゅう,らいっしゅう,らいじゅう,いらしゅう,"来週 = らいしゅう (next week / 下週). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-340,3 Hiragana→Kanji,Vocab: Time,「たんじょうび」の かんじは どれですか。,誕生日,火曜日,明日,毎朝,たんじょうび = 誕生日 (birthday / 生日)
+N5-341,3 Hiragana→Kanji,Vocab: Time,「きょねん」の かんじは どれですか。,去年,来年,今年,今週,きょねん = 去年 (last year / 去年)
+N5-342,3 Hiragana→Kanji,Vocab: Time,「せんしゅう」の かんじは どれですか。,先週,週末,先生,昨日,せんしゅう = 先週 (last week / 上週)
+N5-343,3 Hiragana→Kanji,Vocab: Time,「しゅうまつ」の かんじは どれですか。,週末,今週,来週,月曜日,しゅうまつ = 週末 (weekend / 週末)
+N5-344,3 Hiragana→Kanji,Vocab: Time,「にちようび」の かんじは どれですか。,日曜日,今日,金曜日,先週,にちようび = 日曜日 (Sunday / 星期日)
+N5-345,3 Hiragana→Kanji,Vocab: Time,「ごぜん」の かんじは どれですか。,午前,午後,前,誕生日,ごぜん = 午前 (a.m. / 上午)
+N5-346,3 Hiragana→Kanji,Vocab: Time,「こんげつ」の かんじは どれですか。,今月,今朝,今日,水曜日,こんげつ = 今月 (this month / 這個月)
+N5-347,3 Hiragana→Kanji,Vocab: Time,「よる」の かんじは どれですか。,夜,火曜日,毎朝,明日,よる = 夜 (night / 晚上)
+N5-348,3 Hiragana→Kanji,Vocab: Time,「すいようび」の かんじは どれですか。,水曜日,火曜日,月曜日,夜,すいようび = 水曜日 (Wednesday / 星期三)
+N5-349,3 Hiragana→Kanji,Vocab: Time,「ひる」の かんじは どれですか。,昼,昼ご飯,今朝,午前,ひる = 昼 (noon / 中午)
+N5-350,3 Hiragana→Kanji,Vocab: Time,「あさ」の かんじは どれですか。,朝,今朝,朝ご飯,水曜日,あさ = 朝 (morning / 早上)
+N5-351,3 Hiragana→Kanji,Vocab: Time,「かようび」の かんじは どれですか。,火曜日,昨日,今日,午後,かようび = 火曜日 (Tuesday / 星期二)
+N5-352,3 Hiragana→Kanji,Vocab: Time,「ごご」の かんじは どれですか。,午後,午前,今月,月曜日,ごご = 午後 (p.m. / 下午)
+N5-353,3 Hiragana→Kanji,Vocab: Time,「きょう」の かんじは どれですか。,今日,今,明日,午前,きょう = 今日 (today / 今天)
+N5-354,3 Hiragana→Kanji,Vocab: Time,「けさ」の かんじは どれですか。,今朝,今,今日,火曜日,けさ = 今朝 (this morning / 今早)
+N5-355,3 Hiragana→Kanji,Vocab: Time,「いま」の かんじは どれですか。,今,今週,今年,金曜日,いま = 今 (now / 現在)
+N5-356,1 English→Japanese,Vocab: Verbs,"""to live (reside)"" / 居住 は にほんごで どれですか。",すむ,たつ,しる,まつ,すむ (住む) = to live (reside) / 居住
+N5-357,1 English→Japanese,Vocab: Verbs,"""to sleep"" / 睡覺 は にほんごで どれですか。",ねる,まつ,はたらく,もつ,ねる (寝る) = to sleep / 睡覺
+N5-358,1 English→Japanese,Vocab: Verbs,"""to see / watch"" / 看 は にほんごで どれですか。",みる,よぶ,おしえる,いく,みる (見る) = to see / watch / 看
+N5-359,1 English→Japanese,Vocab: Verbs,"""to sell"" / 賣 は にほんごで どれですか。",うる,かりる,しる,まつ,うる (売る) = to sell / 賣
+N5-360,1 English→Japanese,Vocab: Verbs,"""to read"" / 讀 は にほんごで どれですか。",よむ,すむ,あるく,おしえる,よむ (読む) = to read / 讀
+N5-361,1 English→Japanese,Vocab: Verbs,"""to come"" / 來 は にほんごで どれですか。",くる,いう,おきる,しめる,くる (来る) = to come / 來
+N5-362,1 English→Japanese,Vocab: Verbs,"""to call"" / 叫 は にほんごで どれですか。",よぶ,くる,おきる,いく,よぶ (呼ぶ) = to call / 叫
+N5-363,1 English→Japanese,Vocab: Verbs,"""to know"" / 知道 は にほんごで どれですか。",しる,うたう,たつ,かえる,しる (知る) = to know / 知道
+N5-364,1 English→Japanese,Vocab: Verbs,"""to work"" / 工作 は にほんごで どれですか。",はたらく,のる,つかう,ねる,はたらく (働く) = to work / 工作
+N5-365,1 English→Japanese,Vocab: Verbs,"""to eat"" / 吃 は にほんごで どれですか。",たべる,あける,のる,よむ,たべる (食べる) = to eat / 吃
+N5-366,1 English→Japanese,Vocab: Verbs,"""to drink"" / 喝 は にほんごで どれですか。",のむ,いく,よむ,うる,のむ (飲む) = to drink / 喝
+N5-367,1 English→Japanese,Vocab: Verbs,"""to return home"" / 回家 は にほんごで どれですか。",かえる,すむ,かす,かりる,かえる (帰る) = to return home / 回家
+N5-368,1 English→Japanese,Vocab: Verbs,"""to make"" / 做 は にほんごで どれですか。",つくる,かく,もつ,あるく,つくる (作る) = to make / 做
+N5-369,1 English→Japanese,Vocab: Verbs,"""to hold / have"" / 拿 / 持有 は にほんごで どれですか。",もつ,みる,ねる,たつ,もつ (持つ) = to hold / have / 拿 / 持有
+N5-370,1 English→Japanese,Vocab: Verbs,"""to listen / ask"" / 聽 / 問 は にほんごで どれですか。",きく,まつ,ねる,いく,きく (聞く) = to listen / ask / 聽 / 問
+N5-371,1 English→Japanese,Vocab: Verbs,"""to teach / tell"" / 教 は にほんごで どれですか。",おしえる,よぶ,いう,かす,おしえる (教える) = to teach / tell / 教
+N5-372,1 English→Japanese,Vocab: Verbs,"""to run"" / 跑 は にほんごで どれですか。",はしる,かう,はたらく,うる,はしる (走る) = to run / 跑
+N5-373,1 English→Japanese,Vocab: Verbs,"""to stand"" / 站 は にほんごで どれですか。",たつ,あける,はしる,たべる,たつ (立つ) = to stand / 站
+N5-374,1 English→Japanese,Vocab: Verbs,"""to write"" / 寫 は にほんごで どれですか。",かく,しる,はしる,かう,かく (書く) = to write / 寫
+N5-375,1 English→Japanese,Vocab: Verbs,"""to say"" / 說 は にほんごで どれですか。",いう,かえる,およぐ,しめる,いう (言う) = to say / 說
+N5-376,1 English→Japanese,Vocab: Verbs,"""to get off"" / 下車 は にほんごで どれですか。",おりる,やすむ,はなす,かく,おりる (降りる) = to get off / 下車
+N5-377,1 English→Japanese,Vocab: Verbs,"""to sing"" / 唱歌 は にほんごで どれですか。",うたう,たべる,およぐ,つくる,うたう (歌う) = to sing / 唱歌
+N5-378,1 English→Japanese,Vocab: Verbs,"""to speak"" / 說話 は にほんごで どれですか。",はなす,あらう,いう,あるく,はなす (話す) = to speak / 說話
+N5-379,1 English→Japanese,Vocab: Verbs,"""to borrow"" / 借入 は にほんごで どれですか。",かりる,しる,よむ,あるく,かりる (借りる) = to borrow / 借入
+N5-380,2 Kanji→Reading,Vocab: Verbs,「閉める」の よみかたは どれですか。,しめる,じめる,しめいる,めしる,"閉める = しめる (to close / 關上). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-381,2 Kanji→Reading,Vocab: Verbs,「歩く」の よみかたは どれですか。,あるく,あるぐ,るあく,あくる,"歩く = あるく (to walk / 走路). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-382,2 Kanji→Reading,Vocab: Verbs,「開ける」の よみかたは どれですか。,あける,あっける,あげる,あけいる,"開ける = あける (to open / 打開). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-383,2 Kanji→Reading,Vocab: Verbs,「作る」の よみかたは どれですか。,つくる,つっくる,つぐる,くつる,"作る = つくる (to make / 做). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-384,2 Kanji→Reading,Vocab: Verbs,「帰る」の よみかたは どれですか。,かえる,がえる,かえいる,えかる,"帰る = かえる (to return home / 回家). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-385,2 Kanji→Reading,Vocab: Verbs,「入る」の よみかたは どれですか。,はいる,ばいる,ぱいる,いはる,"入る = はいる (to enter / 進入). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-386,2 Kanji→Reading,Vocab: Verbs,「食べる」の よみかたは どれですか。,たべる,たべいる,だべる,べたる,"食べる = たべる (to eat / 吃). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-387,2 Kanji→Reading,Vocab: Verbs,「降りる」の よみかたは どれですか。,おりる,おうりる,おるり,りおる,"降りる = おりる (to get off / 下車). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-388,2 Kanji→Reading,Vocab: Verbs,「歌う」の よみかたは どれですか。,うたう,うったう,うだう,たうう,"歌う = うたう (to sing / 唱歌). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-389,2 Kanji→Reading,Vocab: Verbs,「教える」の よみかたは どれですか。,おしえる,おしえいる,おっしえる,おうしえる,"教える = おしえる (to teach / tell / 教). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-390,2 Kanji→Reading,Vocab: Verbs,「使う」の よみかたは どれですか。,つかう,つがう,つっかう,つうか,"使う = つかう (to use / 使用). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-391,2 Kanji→Reading,Vocab: Verbs,「話す」の よみかたは どれですか。,はなす,はなず,ばなす,ぱなす,"話す = はなす (to speak / 說話). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-392,2 Kanji→Reading,Vocab: Verbs,「借りる」の よみかたは どれですか。,かりる,がりる,かるり,りかる,"借りる = かりる (to borrow / 借入). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-393,2 Kanji→Reading,Vocab: Verbs,「走る」の よみかたは どれですか。,はしる,はっしる,ぱしる,ばしる,"走る = はしる (to run / 跑). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-394,2 Kanji→Reading,Vocab: Verbs,「働く」の よみかたは どれですか。,はたらく,はだらく,はったらく,ばたらく,"働く = はたらく (to work / 工作). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-395,2 Kanji→Reading,Vocab: Verbs,「泳ぐ」の よみかたは どれですか。,およぐ,およく,おようぐ,おうよぐ,"泳ぐ = およぐ (to swim / 游泳). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-396,2 Kanji→Reading,Vocab: Verbs,「起きる」の よみかたは どれですか。,おきる,おぎる,おうきる,おっきる,"起きる = おきる (to get up / 起床). Watch long vowels (おう/えい), small っ and voicing. / 長音・促音・濁音に注意。"
+N5-397,3 Hiragana→Kanji,Vocab: Verbs,「のむ」の かんじは どれですか。,飲む,住む,飲み物,働く,のむ = 飲む (to drink / 喝)
+N5-398,3 Hiragana→Kanji,Vocab: Verbs,「もつ」の かんじは どれですか。,持つ,立つ,待つ,降りる,もつ = 持つ (to hold / have / 拿 / 持有)
+N5-399,3 Hiragana→Kanji,Vocab: Verbs,「よむ」の かんじは どれですか。,読む,飲む,休む,帰る,よむ = 読む (to read / 讀)
+N5-400,3 Hiragana→Kanji,Vocab: Verbs,「あらう」の かんじは どれですか。,洗う,歌う,買う,閉める,あらう = 洗う (to wash / 洗)
+N5-401,3 Hiragana→Kanji,Vocab: Verbs,「うる」の かんじは どれですか。,売る,寝る,入る,洗う,うる = 売る (to sell / 賣)
+N5-402,3 Hiragana→Kanji,Vocab: Verbs,「まつ」の かんじは どれですか。,待つ,立つ,持つ,閉める,まつ = 待つ (to wait / 等)
+N5-403,3 Hiragana→Kanji,Vocab: Verbs,「いく」の かんじは どれですか。,行く,銀行,旅行,起きる,いく = 行く (to go / 去)
+N5-404,3 Hiragana→Kanji,Vocab: Verbs,「しる」の かんじは どれですか。,知る,借りる,出る,持つ,しる = 知る (to know / 知道)
+N5-405,3 Hiragana→Kanji,Vocab: Verbs,「みる」の かんじは どれですか。,見る,教える,食べる,持つ,みる = 見る (to see / watch / 看)
+N5-406,3 Hiragana→Kanji,Vocab: Verbs,「かす」の かんじは どれですか。,貸す,話す,開ける,歩く,かす = 貸す (to lend / 借出)
+N5-407,3 Hiragana→Kanji,Vocab: Verbs,「かく」の かんじは どれですか。,書く,辞書,図書館,閉める,かく = 書く (to write / 寫)
+N5-408,3 Hiragana→Kanji,Vocab: Verbs,「たつ」の かんじは どれですか。,立つ,持つ,待つ,来る,たつ = 立つ (to stand / 站)
+N5-409,3 Hiragana→Kanji,Vocab: Verbs,「すむ」の かんじは どれですか。,住む,飲む,読む,知る,すむ = 住む (to live (reside) / 居住)
+N5-410,3 Hiragana→Kanji,Vocab: Verbs,「やすむ」の かんじは どれですか。,休む,飲む,読む,売る,やすむ = 休む (to rest / be absent / 休息)
+N5-411,3 Hiragana→Kanji,Vocab: Verbs,「ならう」の かんじは どれですか。,習う,洗う,買う,持つ,ならう = 習う (to learn / 學習)
+N5-412,3 Hiragana→Kanji,Vocab: Verbs,「かう」の かんじは どれですか。,買う,洗う,言う,売る,かう = 買う (to buy / 買)
+N5-413,3 Hiragana→Kanji,Vocab: Verbs,「のる」の かんじは どれですか。,乗る,降りる,来る,習う,のる = 乗る (to ride / 乘坐)
+N5-414,3 Hiragana→Kanji,Vocab: Verbs,「くる」の かんじは どれですか。,来る,寝る,閉める,言う,くる = 来る (to come / 來)
+N5-415,3 Hiragana→Kanji,Vocab: Verbs,「あう」の かんじは どれですか。,会う,洗う,使う,来る,あう = 会う (to meet / 見面)
+N5-416,3 Hiragana→Kanji,Vocab: Verbs,「でる」の かんじは どれですか。,出る,起きる,来る,使う,でる = 出る (to go out / 出去)
+N5-417,3 Hiragana→Kanji,Vocab: Verbs,「きく」の かんじは どれですか。,聞く,働く,行く,泳ぐ,きく = 聞く (to listen / ask / 聽 / 問)
+N5-418,3 Hiragana→Kanji,Vocab: Verbs,「ねる」の かんじは どれですか。,寝る,閉める,降りる,働く,ねる = 寝る (to sleep / 睡覺)
+N5-419,3 Hiragana→Kanji,Vocab: Verbs,「いう」の かんじは どれですか。,言う,洗う,習う,住む,いう = 言う (to say / 說)
+N5-420,3 Hiragana→Kanji,Vocab: Verbs,「よぶ」の かんじは どれですか。,呼ぶ,行く,泳ぐ,歌う,よぶ = 呼ぶ (to call / 叫)
+N5-421,5 Grammar fill-in (particle/form),Grammar: Comparison (より / いちばん),バスは でんしゃ( ) おそいです。,より,から,まで,を,AはBより～ = A is more ~ than B. / 比較「～より」。
+N5-422,5 Grammar fill-in (particle/form),Grammar: Comparison (より / いちばん),りんごと みかんと( )が すきですか。,どちら,どれ,なに,どこ,Choosing between two: どちら. / 二つの比較は「どちら」。
+N5-423,5 Grammar fill-in (particle/form),Grammar: Comparison (より / いちばん),くだものの なかで りんごが ( ) すきです。,いちばん,ちょっと,よく,もう,いちばん = the most. / 「一番」＝最上級。
+N5-424,5 Grammar fill-in (particle/form),Grammar: あります / います,つくえの うえに ほんが ( )。,あります,います,ます,です,あります for inanimate things. / 物は「あります」。
+N5-425,5 Grammar fill-in (particle/form),Grammar: あります / います,へやに ねこが ( )。,います,あります,です,ます,います for living things (people/animals). / 生き物は「います」。
+N5-426,5 Grammar fill-in (particle/form),Grammar: あります / います,いま おかねが ぜんぜん ( )。,ありません,いません,ません,あります,Negative of あります is ありません. / 「あります」の否定。
+N5-427,5 Grammar fill-in (particle/form),Grammar: あります / います,ほんは つくえの ( ) に あります。,うえ,いつ,なに,だれ,Position words (うえ/した/なか) go before に. / 位置を表す名詞＋に。
+N5-428,5 Grammar fill-in (particle/form),Grammar: い-adjectives,これは ( ) ほんです。,あたらしい,あたらしな,あたらしだ,あたらしの,い-adjectives go directly before a noun. / い形容詞はそのまま名詞を修飾。
+N5-429,5 Grammar fill-in (particle/form),Grammar: い-adjectives,この へやは あまり ( )ありません。,ひろく,ひろい,ひろくて,ひろだ,Negative: い→くありません. / 否定「～くありません」。
+N5-430,5 Grammar fill-in (particle/form),Grammar: い-adjectives,きのうは とても さむ( )。,かったです,いです,くないです,くて,Past: い→かったです. / 過去「～かったです」。
+N5-431,5 Grammar fill-in (particle/form),Grammar: い-adjectives,あまり おいし( )ありません。,く,い,くて,かった,い→く + ありません. / 「～くありません」。
+N5-432,5 Grammar fill-in (particle/form),Grammar: か (question),おなまえは なんです( )。,か,を,に,が,Add か at the end of a sentence to make a question. / 文末に「か」で疑問文。
+N5-433,5 Grammar fill-in (particle/form),Grammar: から / まで,うちから えき( ) あるきます。,まで,から,を,が,Aから Bまで = from A to B. / 「AからBまで」。
+N5-434,5 Grammar fill-in (particle/form),Grammar: から / まで,にほん( ) きました。,から,まで,を,が,から marks the origin. / 出発点・出身は「から」。
+N5-435,5 Grammar fill-in (particle/form),Grammar: から / まで,まいにち くじ( ) ごじまで はたらきます。,から,に,で,を,くじから ごじまで = 9 to 5. / 「～から～まで」。
+N5-436,5 Grammar fill-in (particle/form),Grammar: が (subject / like / can),わたしは すし( ) すきです。,が,を,に,で,すき takes が for the thing liked. / 「～が好き」。
+N5-437,5 Grammar fill-in (particle/form),Grammar: が (subject / like / can),わたしは にほんご( ) わかります。,が,を,に,で,わかります takes が. / 「～がわかる」。
+N5-438,5 Grammar fill-in (particle/form),Grammar: が (subject / like / can),へやに ねこ( ) います。,が,を,で,へ,が introduces new information with あります/います. / 存在文の主語は「が」。
+N5-439,5 Grammar fill-in (particle/form),Grammar: が (subject / like / can),つくえの うえに ほん( ) あります。,が,を,で,と,What exists is marked by が. / 存在するものは「が」。
+N5-440,5 Grammar fill-in (particle/form),Grammar: が (subject / like / can),だれ( ) きましたか。,が,を,に,で,Question word as subject takes が. / 疑問詞が主語のとき「が」。
+N5-441,5 Grammar fill-in (particle/form),Grammar: が (subject / like / can),いもうとは うた( ) じょうずです。,が,を,に,の,じょうず takes が for the skill. / 「～が上手」。
+N5-442,5 Grammar fill-in (particle/form),Grammar: が / から (but / because),この くつは すてきです( )、たかいです。,が,から,を,に,が (clause end) = but. / 逆接の「が」。
+N5-443,5 Grammar fill-in (particle/form),Grammar: が / から (but / because),ねつが あります( )、がっこうを やすみます。,から,が,でも,のに,から (clause end) = because. / 理由の「から」。
+N5-444,5 Grammar fill-in (particle/form),Grammar: が / から (but / because),にほんごは むずかしいです( )、おもしろいです。,が,から,を,で,"Contrast: むずかしいですが = difficult, but... / 逆接。"
+N5-445,5 Grammar fill-in (particle/form),Grammar: これ / それ / あれ,(てに もって)( )は わたしの かばんです。,これ,それ,あれ,どれ,これ = this (near me). / 「これ」＝話し手の近く。
+N5-446,5 Grammar fill-in (particle/form),Grammar: これ / それ / あれ,(ともだちの ちかくの ペンを さして)( )は あなたの ペンですか。,それ,これ,あれ,どれ,それ = that (near you). / 「それ」＝相手の近く。
+N5-447,5 Grammar fill-in (particle/form),Grammar: これ / それ / あれ,( ) ほんが あなたのですか。,どの,この,その,あの,どの + noun = which. / 「どの＋名詞」。
+N5-448,5 Grammar fill-in (particle/form),Grammar: で (place / means),レストラン( ) ごはんを たべます。,で,に,を,が,で marks where an action takes place. / 動作の場所は「で」。
+N5-449,5 Grammar fill-in (particle/form),Grammar: で (place / means),でんしゃ( ) かいしゃへ いきます。,で,に,を,が,で marks means of transport. / 手段・交通は「で」。
+N5-450,5 Grammar fill-in (particle/form),Grammar: で (place / means),はし( ) ごはんを たべます。,で,に,を,が,で marks the tool used. / 道具の「で」。
+N5-451,5 Grammar fill-in (particle/form),Grammar: で (place / means),にほんご( ) はなします。,で,に,を,が,で marks the language used. / 言語の「で」。
+N5-452,5 Grammar fill-in (particle/form),Grammar: で (place / means),としょかん( ) ほんを よみます。,で,に,を,へ,Action (read) happens at a place: で. / 動作の場所は「で」。
+N5-453,5 Grammar fill-in (particle/form),Grammar: です past and negative,きのうは にちようび( )。,でした,です,ました,ません,Past of です is でした. / 「です」の過去形は「でした」。
+N5-454,5 Grammar fill-in (particle/form),Grammar: です past and negative,わたしは いしゃ( )ありません。,じゃ,を,に,と,Negative of です is じゃありません (では ありません). / 否定は「じゃありません」。
+N5-455,5 Grammar fill-in (particle/form),Grammar: です past and negative,きのうは あめ( )ありませんでした。,じゃ,を,に,と,Past negative: じゃありませんでした. / 過去の否定。
+N5-456,5 Grammar fill-in (particle/form),Grammar: と (with / and),ともだち( ) えいがを みます。,と,を,で,が,と = 'with' a companion. / 一緒にする相手は「と」。
+N5-457,5 Grammar fill-in (particle/form),Grammar: と (with / and),パン( ) ミルクを かいました。,と,で,が,へ,と connects nouns: 'A and B'. / 名詞を並べる「と」。
+N5-458,5 Grammar fill-in (particle/form),Grammar: な-adjectives,ここは しずか( )まちです。,な,の,に,い,な-adjectives take な before a noun. / な形容詞は「な」＋名詞。
+N5-459,5 Grammar fill-in (particle/form),Grammar: な-adjectives,この まちは しずか( )ありません。,じゃ,な,い,く,な-adj negative: じゃありません. / な形容詞の否定。
+N5-460,5 Grammar fill-in (particle/form),Grammar: な-adjectives,たなかさんは ゆうめい( )ひとです。,な,の,い,に,ゆうめいな ひと = famous person. / 「有名な人」。
+N5-461,5 Grammar fill-in (particle/form),Grammar: に (time / target / existence),しちじ( ) おきます。,に,で,を,が,に marks a specific clock time. / 具体的な時刻には「に」。
+N5-462,5 Grammar fill-in (particle/form),Grammar: に (time / target / existence),にちようび( ) えいがを みます。,に,で,を,が,に marks days/dates. / 曜日・日付には「に」。
+N5-463,5 Grammar fill-in (particle/form),Grammar: に (time / target / existence),つくえの うえ( ) ほんが あります。,に,で,を,と,に marks where something exists (あります/います). / 存在の場所は「に」。
+N5-464,5 Grammar fill-in (particle/form),Grammar: に (time / target / existence),ともだち( ) あいます。,に,を,で,が,あう takes に for the person met. / 「～に会う」。
+N5-465,5 Grammar fill-in (particle/form),Grammar: に (time / target / existence),ともだち( ) でんわを かけます。,に,を,で,が,The receiver of a call is marked with に. / 電話をかける相手は「に」。
+N5-466,5 Grammar fill-in (particle/form),Grammar: に (time / target / existence),バス( ) のります。,に,で,を,が,のります takes に for the vehicle. / 「～に乗る」。
+N5-467,5 Grammar fill-in (particle/form),Grammar: の (possession),これは わたし( ) ほんです。,の,は,を,に,AのB = B belonging to / related to A. / 所有を表す「の」。
+N5-468,5 Grammar fill-in (particle/form),Grammar: の (possession),あれは にほんご( ) ほんです。,の,を,が,で,の links two nouns: 'a Japanese-language book'. / 名詞と名詞をつなぐ「の」。
+N5-469,5 Grammar fill-in (particle/form),Grammar: の (possession),この かさは だれ( )ですか。,の,を,に,で,だれの = whose. / 「だれの」＝誰の。
+N5-470,5 Grammar fill-in (particle/form),Grammar: は (topic) and です,わたしは がくせい( )。,です,ます,あります,います,Nouns/na-adjectives end a polite sentence with です. / 名詞句の文末は「です」。
+N5-471,5 Grammar fill-in (particle/form),Grammar: は (topic) and です,わたし( ) がくせいです。,は,を,に,へ,"は marks the topic: 'As for me, I am a student.' / 「は」は話題を示す。"
+N5-472,5 Grammar fill-in (particle/form),Grammar: は (topic) and です,これ( ) えんぴつです。,は,を,に,で,A is B: AはBです。 / 「AはBです」の文型。
+N5-473,5 Grammar fill-in (particle/form),Grammar: へ (direction),らいしゅう にほん( ) いきます。,へ,を,で,が,へ (read e) marks direction of movement; に also OK. / 方向を表す「へ」。
+N5-474,5 Grammar fill-in (particle/form),Grammar: へ (direction),まいにち がっこう( ) いきます。,へ,を,で,が,Go to school: がっこうへいきます。
+N5-475,5 Grammar fill-in (particle/form),Grammar: ます form,まいにち にほんごを べんきょう( )。,します,です,あります,いきます,Noun + します = to do. / 「勉強＋します」。
+N5-476,5 Grammar fill-in (particle/form),Grammar: ます form,きのう えいがを ( )。,みました,みます,みません,みましょう,Past polite: ～ました. / 過去形は「～ました」。
+N5-477,5 Grammar fill-in (particle/form),Grammar: ます form,あした ともだちに ( )。,あいます,あいました,あいませんでした,あいましょう,Future / habit: ～ます. / 未来は「～ます」。
+N5-478,5 Grammar fill-in (particle/form),Grammar: ませんか / ましょう,いっしょに ひるごはんを たべ( )。,ませんか,ません,ました,ます,～ませんか = invitation ('Won't you...?'). / 誘い「～ませんか」。
+N5-479,5 Grammar fill-in (particle/form),Grammar: ませんか / ましょう,いっしょに かえり( )。,ましょう,ました,ません,ます,～ましょう = Let's... / 「～ましょう」＝一緒にしよう。
+N5-480,5 Grammar fill-in (particle/form),Grammar: ませんか / ましょう,A「コーヒーを のみませんか。」B「ええ、のみ( )。」,ましょう,ません,ました,ますか,Accept an invitation with ～ましょう. / 誘いに応じる。
+N5-481,5 Grammar fill-in (particle/form),Grammar: ませんでした,きのうは どこへも ( )。,いきませんでした,いきません,いきました,いきます,Past negative: ～ませんでした. / 過去の否定。
+N5-482,5 Grammar fill-in (particle/form),Grammar: ませんでした,わたしは さけが きらいですから、さけを ( )。,のみません,のみました,のみましょう,のみます,Negative polite: ～ません. / 否定形「～ません」。
+N5-483,5 Grammar fill-in (particle/form),Grammar: も (also),わたしは がくせいです。ともだち( )がくせいです。,も,を,に,で,も replaces は/が/を to mean 'also'. / 「も」は「～も」＝同じ。
+N5-484,5 Grammar fill-in (particle/form),Grammar: も (also),へやには だれ( ) いませんでした。,も,を,で,へ,Question word + も + negative = nobody/nothing. / 疑問詞＋も＋否定。
+N5-485,5 Grammar fill-in (particle/form),Grammar: を (object),まいあさ パン( ) たべます。,を,に,で,へ,を marks the direct object of an action verb. / 動作の対象を示す「を」。
+N5-486,5 Grammar fill-in (particle/form),Grammar: を (object),おんがく( ) ききます。,を,に,で,へ,Listen to music: おんがくをききます。
+N5-487,5 Grammar fill-in (particle/form),Grammar: を (object),てがみ( ) かきます。,を,に,で,へ,Write a letter: てがみをかきます。
+N5-488,5 Grammar fill-in (particle/form),Grammar: ～たいです (want to),わたしは みずを のみ( )です。,たい,ます,たく,ない,Verb stem + たいです = want to. / 「ます形の語幹＋たいです」。
+N5-489,5 Grammar fill-in (particle/form),Grammar: ～たいです (want to),わたしは にほんへ いき( )です。,たい,ます,たく,ない,Stem + たいです. / 「いきたいです」。
+N5-490,5 Grammar fill-in (particle/form),Grammar: ～たいです (want to),あしたは どこへも いき( )です。,たくない,たい,ません,たく,Negative: ～たくないです. / 「～たくないです」。
+N5-491,5 Grammar fill-in (particle/form),Grammar: ～ています,いま テレビを み( )。,ています,ました,ましょう,たいです,～ています = doing now. / 進行中の動作。
+N5-492,5 Grammar fill-in (particle/form),Grammar: ～ています,いま ははは りょうりを つくっ( )。,ています,ました,ます,ません,つくっています = is making. / 「つくっています」。
+N5-493,5 Grammar fill-in (particle/form),Grammar: ～ています,わたしは とうきょうに すん( )。,でいます,ています,でました,でません,Resulting state: すんでいます = I live in. / 状態「住んでいます」。
+N5-494,5 Grammar fill-in (particle/form),Grammar: ～てください (request),ここに なまえを かい( )。,てください,ました,ないで,ません,て-form + ください = Please... / 「～てください」。
+N5-495,5 Grammar fill-in (particle/form),Grammar: ～てください (request),ちょっと ま( )ください。,って,ちて,んで,いて,まつ → まって (う・つ・る → って). / 「待って」。
+N5-496,5 Grammar fill-in (particle/form),Grammar: ～てください (request),ゆっくり はな( )ください。,して,すて,いて,んで,はなす → はなして (す → して). / 「話して」。
+N5-497,5 Grammar fill-in (particle/form),Grammar: ～てください (request),この ほんを よん( )ください。,で,て,って,いて,よむ → よんで (む → んで). / 「読んで」。
+N5-498,5 Grammar fill-in (particle/form),Grammar: ～てもいいです / ～てはいけません,ここで しゃしんを とっ( )いいですか。,ても,では,ないで,ては,～てもいいですか = May I...? / 許可を求める。
+N5-499,5 Grammar fill-in (particle/form),Grammar: ～てもいいです / ～てはいけません,ここで たばこを すっ( )いけません。,ては,ても,ないで,たり,～てはいけません = must not. / 禁止「～てはいけません」。
+N5-500,5 Grammar fill-in (particle/form),Grammar: ～ないでください,ここで しゃしんを とら( )ください。,ないで,なくて,なく,ません,ない-form + でください = Please don't. / 「～ないでください」。
