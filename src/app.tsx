@@ -248,7 +248,7 @@ export default function App() {
 
   // Browse search & filter state
   const [searchQuery, setSearchQuery] = useState('');
-  const [browseRow, setBrowseRow] = useState('All');
+  const [browseCategory, setBrowseCategory] = useState('All');
 
   // Active quiz state
   const [quizTitle, setQuizTitle] = useState('');
@@ -286,12 +286,6 @@ export default function App() {
       });
     }
   }, [selectedOption]);
-
-  // Unique vocabulary rows
-  const vocabRows = useMemo(() => {
-    const set = new Set(N5_VOCAB_LIST.map((v) => v.row));
-    return Array.from(set);
-  }, []);
 
   const vocabCategories = useMemo(
     () => Array.from(new Set(N5_VOCAB_LIST.map((v) => v.category))),
@@ -390,7 +384,7 @@ export default function App() {
   const filteredBrowseVocab = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return N5_VOCAB_LIST.filter((item) => {
-      if (browseRow !== 'All' && item.row !== browseRow) return false;
+      if (browseCategory !== 'All' && item.category !== browseCategory) return false;
       if (!q) return true;
       return (
         item.kanji.toLowerCase().includes(q) ||
@@ -399,7 +393,16 @@ export default function App() {
         item.meaning.toLowerCase().includes(q)
       );
     });
-  }, [searchQuery, browseRow]);
+  }, [searchQuery, browseCategory]);
+
+  const groupedBrowseVocab = useMemo(() => {
+    const groups = new Map();
+    filteredBrowseVocab.forEach((item) => {
+      if (!groups.has(item.category)) groups.set(item.category, []);
+      groups.get(item.category).push(item);
+    });
+    return Array.from(groups.entries());
+  }, [filteredBrowseVocab]);
 
   // Start a quiz from a vocab list or static question list
   const startVocabQuiz = (title, entries) => {
@@ -798,7 +801,7 @@ export default function App() {
               <div>
                 <h2 className="text-xl font-bold text-slate-900">Browse N5 Vocab</h2>
                 <p className="text-xs text-stone-500 mt-0.5">
-                  Showing {filteredBrowseVocab.length} of {N5_VOCAB_LIST.length} words (rows あ〜そ)
+                  Showing {filteredBrowseVocab.length} of {N5_VOCAB_LIST.length} words, grouped by category
                 </p>
               </div>
               <button
@@ -821,46 +824,54 @@ export default function App() {
               />
             </div>
 
-            {/* Row Chips */}
+            {/* Category Chips */}
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
-              {['All', ...vocabRows].map((r) => (
+              {['All', ...vocabCategories].map((category) => (
                 <button
-                  key={r}
-                  onClick={() => setBrowseRow(r)}
+                  key={category}
+                  onClick={() => setBrowseCategory(category)}
                   className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                    browseRow === r
+                    browseCategory === category
                       ? 'bg-indigo-700 text-white'
                       : 'bg-white border border-slate-200 text-slate-600'
                   }`}
                 >
-                  {r}
+                  {category}
                 </button>
               ))}
             </div>
 
-            {/* Vocab List Cards */}
-            <div className="space-y-2">
-              {filteredBrowseVocab.map((v, idx) => (
-                <div
-                  key={`${v.romaji}-${idx}`}
-                  className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between gap-3"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-baseline gap-2 flex-wrap">
-                      <span className="text-lg font-bold text-slate-900">{v.kanji}</span>
-                      {v.kanji !== v.furigana && (
-                        <span className="text-xs font-medium text-indigo-700">{v.furigana}</span>
-                      )}
+            {/* Vocab List Groups */}
+            <div className="space-y-6">
+              {groupedBrowseVocab.map(([category, words]) => (
+                <section key={category} className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <h3 className="text-sm font-semibold text-slate-800">{category}</h3>
+                    <span className="text-xs text-stone-500">{words.length} words</span>
+                  </div>
+                  {words.map((v, idx) => (
+                    <div
+                      key={`${v.romaji}-${idx}`}
+                      className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between gap-3"
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-baseline gap-2 flex-wrap">
+                          <span className="text-lg font-bold text-slate-900">{v.kanji}</span>
+                          {v.kanji !== v.furigana && (
+                            <span className="text-xs font-medium text-indigo-700">{v.furigana}</span>
+                          )}
+                        </div>
+                        {showRomaji && (
+                          <p className="text-[11px] font-medium text-stone-400">{v.romaji}</p>
+                        )}
+                      </div>
+                      <div className="text-right shrink-0 max-w-[50%]">
+                        <p className="text-sm font-semibold text-slate-700">{v.meaning}</p>
+                        <span className="text-[10px] font-bold text-stone-400">{v.row}</span>
+                      </div>
                     </div>
-                    {showRomaji && (
-                      <p className="text-[11px] font-medium text-stone-400">{v.romaji}</p>
-                    )}
-                  </div>
-                  <div className="text-right shrink-0 max-w-[50%]">
-                    <p className="text-sm font-semibold text-slate-700">{v.meaning}</p>
-                    <span className="text-[10px] font-bold text-stone-400">{v.row}</span>
-                  </div>
-                </div>
+                  ))}
+                </section>
               ))}
             </div>
           </div>
