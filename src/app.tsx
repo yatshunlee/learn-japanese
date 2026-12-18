@@ -336,8 +336,13 @@ export default function App() {
     // 3. N5 Pilot Decks
     const pilotMap = new Map();
     N5_PILOT_QUESTIONS.forEach((q) => {
-      if (!pilotMap.has(q.topic)) pilotMap.set(q.topic, []);
-      pilotMap.get(q.topic).push(q);
+      const topicName = q.topic.startsWith('Grammar:')
+        ? 'Grammar'
+        : q.topic.startsWith('Vocab in context: Question words')
+          ? 'Vocab in context: Question words and phrases'
+          : q.topic;
+      if (!pilotMap.has(topicName)) pilotMap.set(topicName, []);
+      pilotMap.get(topicName).push(q);
     });
     pilotMap.forEach((questions, topicName) => {
       cards.push({
@@ -550,9 +555,6 @@ export default function App() {
               <h1 className="text-base font-bold leading-tight text-slate-900">
                 N5 Kana &amp; Quiz
               </h1>
-              <p className="text-[11px] font-medium text-stone-500 leading-tight">
-                {N5_VOCAB_LIST.length} Vocab • {GRAMMAR_QUESTIONS.length} Grammar
-              </p>
             </div>
           </button>
 
@@ -603,9 +605,6 @@ export default function App() {
 
                 <div>
                   <h2 className="text-xl font-bold tracking-tight">Ready to practice?</h2>
-                  <p className="text-sm text-slate-600 mt-0.5">
-                    {N5_VOCAB_LIST.length} N5 words across あ〜そ rows with dynamic distractors.
-                  </p>
                 </div>
 
                 {/* Quick Mode & Length Selector */}
