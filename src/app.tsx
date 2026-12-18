@@ -904,14 +904,6 @@ export default function App() {
             </div>
 
             <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-3 shadow-sm">
-              <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-md ${
-                currentQ.category === 'Vocab'
-                  ? 'bg-rose-50 text-rose-700'
-                  : 'bg-indigo-50 text-indigo-700'
-              }`}>
-                {currentQ.category} • {currentQ.topic}
-              </span>
-
               <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-relaxed pt-1 break-words">
                 {currentQ.question}
               </h2>
