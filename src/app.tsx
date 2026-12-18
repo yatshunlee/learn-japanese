@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   BookOpen,
   Languages,
@@ -256,6 +256,7 @@ export default function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
   const [answersLog, setAnswersLog] = useState([]);
+  const nextQuestionButtonRef = useRef(null);
 
   const createQuizRandom = () =>
     practiceMode === 'daily' ? createSeededRandom(getHktDateKey()) : Math.random;
@@ -276,6 +277,15 @@ export default function App() {
       console.error('Failed to save appearance preference', error);
     }
   }, [isDarkMode]);
+
+  useEffect(() => {
+    if (selectedOption !== null) {
+      nextQuestionButtonRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      });
+    }
+  }, [selectedOption]);
 
   // Unique vocabulary rows
   const vocabRows = useMemo(() => {
@@ -1010,6 +1020,7 @@ export default function App() {
                 <p className="text-sm text-slate-700 leading-relaxed">{currentQ.explanation}</p>
 
                 <button
+                  ref={nextQuestionButtonRef}
                   onClick={handleNext}
                   className="w-full mt-2 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] text-white font-semibold py-3.5 rounded-xl transition-colors shadow-sm text-sm"
                 >
