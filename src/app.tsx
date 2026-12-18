@@ -18,11 +18,6 @@ import {
   Search,
   List
 } from 'lucide-react';
-import {
-  grammarQuestions as GRAMMAR_QUESTIONS,
-  n5PilotQuestions as N5_PILOT_QUESTIONS,
-  vocabularyList as N5_VOCAB_LIST
-} from './data';
 
 function getHktDateKey(date = new Date()) {
   const dateParts = Object.fromEntries(
@@ -245,6 +240,47 @@ export default function App() {
   // Navigation: 'topics' | 'browse' | 'quiz' | 'results'
   const [view, setView] = useState('topics');
   const [activeTab, setActiveTab] = useState('N5 Pilot'); // 'N5 Pilot' | 'Grammar' | 'Vocab'
+  const [N5_VOCAB_LIST, setN5VocabList] = useState([]);
+  const [GRAMMAR_QUESTIONS, setGrammarQuestions] = useState([]);
+  const [N5_PILOT_QUESTIONS, setN5PilotQuestions] = useState([]);
+  const [dataLoading, setDataLoading] = useState({});
+  const [dataError, setDataError] = useState('');
+  const loadedDatasets = useRef({});
+
+  const ensureDataset = (dataset) => {
+    if (loadedDatasets.current[dataset]) return loadedDatasets.current[dataset];
+
+    setDataLoading((current) => ({ ...current, [dataset]: true }));
+    setDataError('');
+
+    const loader = dataset === 'Vocab'
+      ? import('./vocabularyData').then((module) => module.loadVocabularyList()).then((list) => {
+          setN5VocabList(list);
+          return list;
+        })
+      : dataset === 'Grammar'
+        ? import('./grammarData').then((module) => module.loadGrammarQuestions()).then((list) => {
+            setGrammarQuestions(list);
+            return list;
+          })
+        : import('./n5PilotData').then((module) => module.loadN5PilotQuestions()).then((list) => {
+            setN5PilotQuestions(list);
+            return list;
+          });
+
+    loadedDatasets.current[dataset] = loader
+      .catch((error) => {
+        console.error(`Failed to load ${dataset} data`, error);
+        setDataError(error instanceof Error ? error.message : `Failed to load ${dataset} data`);
+        delete loadedDatasets.current[dataset];
+        throw error;
+      })
+      .finally(() => {
+        setDataLoading((current) => ({ ...current, [dataset]: false }));
+      });
+
+    return loadedDatasets.current[dataset];
+  };
 
   // Browse search & filter state
   const [searchQuery, setSearchQuery] = useState('');
@@ -287,9 +323,21 @@ export default function App() {
     }
   }, [selectedOption]);
 
+  useEffect(() => {
+    if (activeTab !== 'Custom') {
+      ensureDataset(activeTab).catch(() => {});
+    }
+  }, [activeTab]);
+
+  useEffect(() => {
+    if (view === 'browse') {
+      ensureDataset('Vocab').catch(() => {});
+    }
+  }, [view]);
+
   const vocabCategories = useMemo(
     () => Array.from(new Set(N5_VOCAB_LIST.map((v) => v.category))),
-    []
+    [N5_VOCAB_LIST]
   );
 
   // Build Topic Cards (vocabulary categories + Grammar topics + pilot categories + custom topics)
@@ -373,7 +421,7 @@ export default function App() {
     });
 
     return cards;
-  }, [vocabCategories, customQuestions]);
+  }, [vocabCategories, customQuestions, GRAMMAR_QUESTIONS, N5_PILOT_QUESTIONS]);
 
   const filteredTopics = useMemo(() => {
     if (activeTab === 'Custom') return topicCards.filter((t) => t.isCustom);
@@ -393,7 +441,7 @@ export default function App() {
         item.meaning.toLowerCase().includes(q)
       );
     });
-  }, [searchQuery, browseCategory]);
+  }, [searchQuery, browseCategory, N5_VOCAB_LIST]);
 
   const groupedBrowseVocab = useMemo(() => {
     const groups = new Map();
@@ -452,9 +500,15 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const startMixedReview = () => {
+  const startMixedReview = async () => {
     if (activeTab === 'Vocab') {
-      startVocabQuiz('Learn Vocab Quick Mix', N5_VOCAB_LIST);
+      let entries = N5_VOCAB_LIST;
+      try {
+        entries = await ensureDataset('Vocab');
+      } catch {
+        return;
+      }
+      startVocabQuiz('Learn Vocab Quick Mix', entries);
       return;
     }
 
@@ -462,38 +516,62 @@ export default function App() {
       [...questions].sort(() => random() - 0.5).slice(0, count);
 
     if (activeTab === 'Grammar') {
+      let entries = GRAMMAR_QUESTIONS;
+      try {
+        entries = await ensureDataset('Grammar');
+      } catch {
+        return;
+      }
       startStaticQuiz(
         'Grammar Quick Mix',
-        sampleQuestions(GRAMMAR_QUESTIONS, quizLength, createQuizRandom()),
+        sampleQuestions(entries, quizLength, createQuizRandom()),
         true
       );
       return;
     }
 
     if (activeTab === 'N5 Pilot') {
+      let entries = N5_PILOT_QUESTIONS;
+      try {
+        entries = await ensureDataset('N5 Pilot');
+      } catch {
+        return;
+      }
       startStaticQuiz(
         'N5 Pilot Quick Mix',
-        sampleQuestions(N5_PILOT_QUESTIONS, quizLength, createQuizRandom()),
+        sampleQuestions(entries, quizLength, createQuizRandom()),
         true
       );
       return;
     }
 
+    let [vocabEntries, grammarEntries, pilotEntries] =
+      [N5_VOCAB_LIST, GRAMMAR_QUESTIONS, N5_PILOT_QUESTIONS];
+    try {
+      [vocabEntries, grammarEntries, pilotEntries] = await Promise.all([
+        ensureDataset('Vocab'),
+        ensureDataset('Grammar'),
+        ensureDataset('N5 Pilot')
+      ]);
+    } catch {
+      return;
+    }
+
     const random = createQuizRandom();
-    const grammarCount = Math.min(Math.floor(quizLength / 3), GRAMMAR_QUESTIONS.length);
-    const pilotCount = Math.min(Math.floor(quizLength / 3), N5_PILOT_QUESTIONS.length);
+    const grammarCount = Math.min(Math.floor(quizLength / 3), grammarEntries.length);
+    const pilotCount = Math.min(Math.floor(quizLength / 3), pilotEntries.length);
     const vocabCount = quizLength - grammarCount - pilotCount;
-    const sampleVocab = [...N5_VOCAB_LIST]
+    const sampleVocab = [...vocabEntries]
       .sort(() => random() - 0.5)
       .slice(0, vocabCount);
     const vocabQuestions = generateVocabQuestions(
       sampleVocab,
-      N5_VOCAB_LIST,
+      vocabEntries,
       'jp-to-en',
       random
     );
-    const grammarQuestions = sampleQuestions(GRAMMAR_QUESTIONS, grammarCount, random);
-    const pilotQuestions = sampleQuestions(N5_PILOT_QUESTIONS, pilotCount, random);
+    const grammarQuestions = sampleQuestions(grammarEntries, grammarCount, random);
+    const pilotQuestions = sampleQuestions(pilotEntries, pilotCount, random);
     startStaticQuiz(
       'Mixed N5 Review',
       [...vocabQuestions, ...grammarQuestions, ...pilotQuestions],
@@ -727,7 +805,23 @@ export default function App() {
             </div>
 
             {/* Topic Cards Grid */}
-            {filteredTopics.length === 0 ? (
+            {dataLoading[activeTab] && filteredTopics.length === 0 ? (
+              <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center" role="status">
+                <div className="w-8 h-8 border-2 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-3" />
+                <p className="font-semibold text-slate-700">Loading {activeTab} questions...</p>
+              </div>
+            ) : dataError && !dataLoading[activeTab] ? (
+              <div className="bg-white border border-red-200 rounded-2xl p-8 text-center">
+                <h3 className="font-bold text-red-700">Could not load questions</h3>
+                <p className="text-sm text-stone-500 mt-1">{dataError}</p>
+                <button
+                  onClick={() => ensureDataset(activeTab).catch(() => {})}
+                  className="mt-4 bg-indigo-600 text-white font-semibold px-4 py-2 rounded-lg"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : filteredTopics.length === 0 ? (
               <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center">
                 <FileSpreadsheet className="w-10 h-10 text-stone-300 mx-auto mb-3" />
                 <h3 className="font-bold text-slate-800">No custom topics yet</h3>
@@ -825,6 +919,23 @@ export default function App() {
             </div>
 
             {/* Category Chips */}
+            {dataLoading.Vocab ? (
+              <div className="bg-white border border-slate-200 rounded-xl p-6 text-center" role="status">
+                <div className="w-7 h-7 border-2 border-indigo-200 border-t-indigo-600 rounded-full animate-spin mx-auto mb-2" />
+                <p className="text-sm font-semibold text-slate-700">Loading vocabulary...</p>
+              </div>
+            ) : dataError ? (
+              <div className="bg-white border border-red-200 rounded-xl p-6 text-center">
+                <p className="text-sm font-semibold text-red-700">{dataError}</p>
+                <button
+                  onClick={() => ensureDataset('Vocab').catch(() => {})}
+                  className="mt-3 bg-indigo-600 text-white font-semibold px-4 py-2 rounded-lg text-sm"
+                >
+                  Retry
+                </button>
+              </div>
+            ) : (
+              <>
             <div className="flex items-center gap-2 overflow-x-auto pb-1">
               {['All', ...vocabCategories].map((category) => (
                 <button
@@ -874,6 +985,8 @@ export default function App() {
                 </section>
               ))}
             </div>
+              </>
+            )}
           </div>
         )}
 
