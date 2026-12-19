@@ -72,6 +72,14 @@ function shouldSpeakJapaneseAnswer(question, option) {
   );
 }
 
+function hiraganaToKatakana(text) {
+  return text
+    .replace(/[\u3041-\u3096]/g, (character) =>
+      String.fromCharCode(character.charCodeAt(0) + 0x60)
+    )
+    .replace(/\s+/g, '');
+}
+
 // Curated hiragana pool for synthesizing plausible fallback distractors
 const HIRAGANA_POOL = [
   'あ', 'い', 'う', 'え', 'お',
@@ -283,10 +291,10 @@ export default function App() {
       if (Object.prototype.hasOwnProperty.call(VOICE_MODE_LABELS, savedVoiceMode)) {
         return savedVoiceMode;
       }
-      return localStorage.getItem('n5_voice_enabled') === 'false' ? 'off' : 'on';
+      return localStorage.getItem('n5_voice_enabled') === 'false' ? 'off' : 'auto-question';
     } catch (error) {
       console.error('Failed to read voice preference', error);
-      return 'on';
+      return 'auto-question';
     }
   });
   const isVoiceEnabled = voiceMode !== 'off';
@@ -626,10 +634,7 @@ export default function App() {
       return;
     }
 
-    const pronunciationText = text.replace(
-      /([\u3040-\u30ff])\s+([\u3040-\u30ff])/g,
-      '$1$2'
-    );
+    const pronunciationText = hiraganaToKatakana(text);
     const utterance = new SpeechSynthesisUtterance(pronunciationText);
     utterance.lang = 'ja-JP';
     const japaneseVoice =
@@ -736,7 +741,7 @@ export default function App() {
   }, [view, voiceMode, currentIndex, quizQuestions, questionHasJapanese, questionPronunciation]);
 
   const nextVoiceMode =
-    voiceMode === 'on' ? 'auto-question' : voiceMode === 'auto-question' ? 'off' : 'on';
+    voiceMode === 'auto-question' ? 'on' : voiceMode === 'on' ? 'off' : 'auto-question';
   const voiceModeTitle = `${VOICE_MODE_LABELS[voiceMode]}. Click to switch to ${VOICE_MODE_LABELS[nextVoiceMode].toLowerCase()}.`;
 
   return (
