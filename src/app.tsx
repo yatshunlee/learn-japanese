@@ -615,7 +615,11 @@ export default function App() {
       return;
     }
 
-    const utterance = new SpeechSynthesisUtterance(text);
+    const pronunciationText = text.replace(
+      /([\u3040-\u30ff])\s+([\u3040-\u30ff])/g,
+      '$1$2'
+    );
+    const utterance = new SpeechSynthesisUtterance(pronunciationText);
     utterance.lang = 'ja-JP';
     const japaneseVoice =
       japaneseVoices.find((voice) => /google/i.test(voice.name)) ?? japaneseVoices[0];
