@@ -1150,6 +1150,11 @@ export default function App() {
                   {currentQ.romaji}
                 </p>
               )}
+              {speechError && !currentQuestionHasJapaneseAudio && (
+                <p className="text-sm text-red-600" role="status">
+                  {speechError}
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 gap-2.5">
