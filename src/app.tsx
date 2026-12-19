@@ -697,6 +697,10 @@ export default function App() {
   const questionPronunciation = currentQ?.vocabMeta?.furigana ?? currentQ?.question;
   const currentQuestionHasJapaneseAudio =
     currentQ?.options.some((option) => shouldSpeakJapaneseAnswer(currentQ, option)) ?? false;
+  const handleSpeakQuestion = () => {
+    setSpeechError('');
+    speakJapanese(questionPronunciation);
+  };
 
   return (
     <div
@@ -1109,33 +1113,56 @@ export default function App() {
               />
             </div>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-3 shadow-sm">
+            <div
+              role={questionHasJapanese ? 'button' : undefined}
+              tabIndex={questionHasJapanese ? 0 : undefined}
+              aria-label={
+                questionHasJapanese
+                  ? isVoiceEnabled
+                    ? `Play pronunciation for ${currentQ.question}`
+                    : 'Voice is off'
+                  : undefined
+              }
+              aria-disabled={questionHasJapanese ? !isVoiceEnabled : undefined}
+              title={
+                questionHasJapanese
+                  ? isVoiceEnabled
+                    ? 'Play question pronunciation'
+                    : 'Voice is off'
+                  : undefined
+              }
+              onClick={questionHasJapanese ? handleSpeakQuestion : undefined}
+              onKeyDown={
+                questionHasJapanese
+                  ? (event) => {
+                      if (
+                        !event.repeat &&
+                        (event.key === 'Enter' || event.key === ' ')
+                      ) {
+                        event.preventDefault();
+                        handleSpeakQuestion();
+                      }
+                    }
+                  : undefined
+              }
+              className={`bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-3 shadow-sm ${
+                questionHasJapanese
+                  ? 'cursor-pointer hover:border-indigo-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500'
+                  : ''
+              }`}
+            >
               <div className="flex items-center justify-center gap-2">
                 <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-relaxed pt-1 break-words">
                   {currentQ.question}
                 </h2>
                 {questionHasJapanese && (
-                  <button
-                    type="button"
-                    disabled={!isVoiceEnabled}
-                    onClick={() => {
-                      setSpeechError('');
-                      speakJapanese(questionPronunciation);
-                    }}
-                    aria-label={
-                      isVoiceEnabled
-                        ? 'Play question pronunciation'
-                        : 'Voice is off'
-                    }
-                    title={isVoiceEnabled ? 'Play question pronunciation' : 'Voice is off'}
-                    className="p-2 rounded-full text-indigo-600 hover:bg-indigo-50 disabled:text-slate-400 disabled:cursor-not-allowed shrink-0"
-                  >
+                <span className="p-2 shrink-0" aria-hidden="true">
                     {isVoiceEnabled ? (
                       <Volume2 className="w-5 h-5" />
                     ) : (
                       <VolumeX className="w-5 h-5" />
                     )}
-                  </button>
+                  </span>
                 )}
               </div>
 
