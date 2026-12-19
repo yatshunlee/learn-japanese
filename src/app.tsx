@@ -634,12 +634,39 @@ export default function App() {
     }
   };
 
+  const getJapanesePronunciation = (question, option) => {
+    const matchingVocab = question.vocabMeta
+      ? N5_VOCAB_LIST.find(
+          (entry) =>
+            entry.meaning === option ||
+            entry.kanji === option ||
+            entry.furigana === option ||
+            `${entry.kanji}（${entry.furigana}）` === option
+        )
+      : undefined;
+
+    return (
+      (question.questionType === 'kana-to-kanji' &&
+      option === question.vocabMeta?.kanji
+        ? question.vocabMeta.furigana
+        : matchingVocab?.furigana) ??
+      option.match(/（([^）]+)）/)?.[1] ??
+      option
+    );
+  };
+
   const handleSelectOption = (optionIdx) => {
     const currentQ = quizQuestions[currentIndex];
-    if (isAnswerConfirmed) return;
-
     const option = currentQ.options[optionIdx];
     const usesJapaneseAudio = shouldSpeakJapaneseAnswer(currentQ, option);
+    if (isAnswerConfirmed) {
+      if (usesJapaneseAudio) {
+        setSpeechError('');
+        speakJapanese(getJapanesePronunciation(currentQ, option));
+      }
+      return;
+    }
+
     const confirmAnswer = () => {
       const isCorrect = optionIdx === currentQ.answer;
       setIsAnswerConfirmed(true);
@@ -660,23 +687,7 @@ export default function App() {
 
     if (!usesJapaneseAudio || !isVoiceEnabled) return;
 
-    const matchingVocab = currentQ.vocabMeta
-      ? N5_VOCAB_LIST.find(
-          (entry) =>
-            entry.meaning === option ||
-            entry.kanji === option ||
-            entry.furigana === option ||
-            `${entry.kanji}（${entry.furigana}）` === option
-        )
-      : undefined;
-    const pronunciation =
-      (currentQ.questionType === 'kana-to-kanji' &&
-      option === currentQ.vocabMeta?.kanji
-        ? currentQ.vocabMeta.furigana
-        : matchingVocab?.furigana) ??
-      option.match(/（([^）]+)）/)?.[1] ??
-      option;
-    speakJapanese(pronunciation);
+    speakJapanese(getJapanesePronunciation(currentQ, option));
   };
 
   const handleNext = () => {
@@ -1177,7 +1188,7 @@ export default function App() {
                   {currentQ.romaji}
                 </p>
               )}
-              {speechError && !currentQuestionHasJapaneseAudio && (
+              {speechError && (isAnswerConfirmed || !currentQuestionHasJapaneseAudio) && (
                 <p className="text-sm text-red-600" role="status">
                   {speechError}
                 </p>
@@ -1207,15 +1218,35 @@ export default function App() {
                     badgeStyle = 'bg-slate-200 text-slate-500';
                   }
                 } else if (isSelected) {
-                  btnStyle = 'bg-indigo-50 border-indigo-400 text-indigo-900 ring-1 ring-indigo-300';
+                  btnStyle = 'bg-indigo-50 border-indigo-400 text-indigo-700 ring-1 ring-indigo-300';
                   badgeStyle = 'bg-indigo-600 text-white';
                 }
 
                 return (
                   <button
                     key={idx}
-                    disabled={hasAnswered}
+                    disabled={hasAnswered && !optionUsesJapaneseAudio}
                     onClick={() => handleSelectOption(idx)}
+                    onBlur={(event) => {
+                      if (!hasAnswered && isSelected && event.relatedTarget) {
+                        setSelectedOption(null);
+                        setSpeechError('');
+                      }
+                    }}
+                    aria-label={
+                      hasAnswered && optionUsesJapaneseAudio
+                        ? isVoiceEnabled
+                          ? `Replay pronunciation for ${opt}`
+                          : 'Voice is off'
+                        : undefined
+                    }
+                    title={
+                      hasAnswered && optionUsesJapaneseAudio
+                        ? isVoiceEnabled
+                          ? 'Replay pronunciation'
+                          : 'Voice is off'
+                        : undefined
+                    }
                     className={`w-full min-h-[58px] px-4 py-3.5 rounded-xl border text-left flex items-center justify-between gap-3 transition-colors ${btnStyle}`}
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
@@ -1229,13 +1260,7 @@ export default function App() {
                       </span>
                     </div>
 
-                    {hasAnswered && isCorrect && (
-                      <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                    )}
-                    {hasAnswered && isSelected && !isCorrect && (
-                      <XCircle className="w-5 h-5 text-red-500 shrink-0" />
-                    )}
-                    {!hasAnswered && isSelected && optionUsesJapaneseAudio &&
+                    {((!hasAnswered && isSelected) || hasAnswered) && optionUsesJapaneseAudio &&
                       (isVoiceEnabled ? (
                         <Volume2 className="w-5 h-5 text-indigo-600 shrink-0" />
                       ) : (
