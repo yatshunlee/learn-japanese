@@ -22,6 +22,18 @@ npm run dev
 
 Create a production build with `npm run build`; preview it with `npm run preview`.
 
+## Firebase
+
+Copy `.env.example` to `.env.local`, then fill in `VITE_FIREBASE_API_KEY` and
+`VITE_FIREBASE_APP_ID` from the web app configuration in Firebase Console
+(Project settings → General). The Firebase client and Firestore instance are
+available from `src/firebase.ts`.
+
+Vite exposes `VITE_` variables in the browser bundle, so these values are
+public configuration, not secrets. Never put a Firebase service-account key in
+the frontend. Configure Firestore Security Rules (and restrict the API key to
+the APIs this app needs) in Firebase Console before enabling data access.
+
 ## Deploy to GitHub Pages
 
 The GitHub Actions workflow builds and deploys the site when changes are pushed
