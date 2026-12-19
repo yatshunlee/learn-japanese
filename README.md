@@ -8,6 +8,11 @@ their category, and the **N5 Pilot** tab contains practice questions from
 [`data/n5_intensive.csv`](./data/n5_intensive.csv). CSV upload and paste import
 are disabled in the app.
 
+Vocabulary practice includes Kanji → Kana, Kana → Kanji, EN → JP, and JP → EN
+modes. Japanese questions and answer choices can play their pronunciation,
+preferring the browser's Google Japanese voice when available; playback can be
+toggled in the header.
+
 ## Run locally
 
 ```sh

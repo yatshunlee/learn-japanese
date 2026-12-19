@@ -16,7 +16,9 @@ import {
   ChevronRight,
   Layers,
   Search,
-  List
+  List,
+  Volume2,
+  VolumeX
 } from 'lucide-react';
 import {
   grammarQuestions as GRAMMAR_QUESTIONS,
@@ -50,6 +52,19 @@ function createSeededRandom(seed) {
     value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
     return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+const JAPANESE_AUDIO_QUESTION_TYPES = new Set(['kanji-to-kana', 'kana-to-kanji']);
+
+function containsJapaneseText(text) {
+  return /[\u3040-\u30ff\u3400-\u9fff]/.test(text);
+}
+
+function shouldSpeakJapaneseAnswer(question, option) {
+  return (
+    JAPANESE_AUDIO_QUESTION_TYPES.has(question?.questionType) ||
+    containsJapaneseText(option)
+  );
 }
 
 // Curated hiragana pool for synthesizing plausible fallback distractors
@@ -99,9 +114,11 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en', r
     const hasKanji = entry.kanji && entry.kanji !== entry.furigana;
     let qType = mode;
     if (mode === 'mixed') {
-      const types = hasKanji ? ['jp-to-en', 'en-to-jp', 'kanji-to-kana'] : ['jp-to-en', 'en-to-jp'];
+      const types = hasKanji
+        ? ['jp-to-en', 'en-to-jp', 'kanji-to-kana', 'kana-to-kanji']
+        : ['jp-to-en', 'en-to-jp'];
       qType = types[i % types.length];
-    } else if (mode === 'kanji-to-kana' && !hasKanji) {
+    } else if (['kanji-to-kana', 'kana-to-kanji'].includes(mode) && !hasKanji) {
       qType = 'jp-to-en';
     }
 
@@ -109,11 +126,13 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en', r
 
     // Build plausible distractor pool ensuring no duplicate meanings or furigana readings
     const isKanjiToKana = qType === 'kanji-to-kana';
+    const isKanaToKanji = qType === 'kana-to-kanji';
     const isJpToEn = qType === 'jp-to-en';
 
     const distractors = [];
     const seenFurigana = new Set([entry.furigana]);
     const seenMeaning = new Set([entry.meaning]);
+    const seenKanji = new Set([entry.kanji]);
 
     if (isKanjiToKana) {
       // Priority 1: Real N5 words with the same first and last furigana characters
@@ -155,19 +174,30 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en', r
         (v) =>
           v.meaning !== entry.meaning &&
           v.furigana !== entry.furigana &&
+          (!isKanaToKanji ||
+            (v.kanji && v.kanji !== v.furigana && !seenKanji.has(v.kanji))) &&
           v.row === entry.row
       );
       const fallbackPool = allVocabPool.filter(
-        (v) => v.meaning !== entry.meaning && v.furigana !== entry.furigana
+        (v) =>
+          v.meaning !== entry.meaning &&
+          v.furigana !== entry.furigana &&
+          (!isKanaToKanji ||
+            (v.kanji && v.kanji !== v.furigana && !seenKanji.has(v.kanji)))
       );
       const sourcePool = sameRowPool.length >= 3 ? sameRowPool : fallbackPool;
       const shuffledSource = [...sourcePool].sort(() => random() - 0.5);
 
       for (const candidate of shuffledSource) {
         if (distractors.length >= 3) break;
-        if (!seenMeaning.has(candidate.meaning) && !seenFurigana.has(candidate.furigana)) {
+        if (
+          !seenMeaning.has(candidate.meaning) &&
+          !seenFurigana.has(candidate.furigana) &&
+          (!isKanaToKanji || !seenKanji.has(candidate.kanji))
+        ) {
           seenMeaning.add(candidate.meaning);
           seenFurigana.add(candidate.furigana);
+          seenKanji.add(candidate.kanji);
           distractors.push(candidate);
         }
       }
@@ -189,6 +219,21 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en', r
         explanation: `${entry.kanji} (${entry.furigana} / ${entry.romaji}) = ${entry.meaning}`,
         vocabMeta: entry,
         questionType: 'kanji-to-kana'
+      };
+    }
+
+    if (isKanaToKanji) {
+      return {
+        id: `vocab-kana2k-${entry.row}-${entry.romaji}-${i}-${random().toString(36).slice(2, 5)}`,
+        category: 'Vocab',
+        topic: `N5 Vocab (${entry.row})`,
+        question: entry.furigana,
+        romaji: '',
+        options: choices.map((c) => c.kanji),
+        answer: answerIndex,
+        explanation: `${entry.kanji} (${entry.furigana} / ${entry.romaji}) = ${entry.meaning}`,
+        vocabMeta: entry,
+        questionType: 'kana-to-kanji'
       };
     }
 
@@ -227,6 +272,14 @@ export default function App() {
   });
 
   const [showRomaji, setShowRomaji] = useState(true);
+  const [isVoiceEnabled, setIsVoiceEnabled] = useState(() => {
+    try {
+      return localStorage.getItem('n5_voice_enabled') !== 'false';
+    } catch (error) {
+      console.error('Failed to read voice preference', error);
+      return true;
+    }
+  });
   const [isDarkMode, setIsDarkMode] = useState(() => {
     try {
       const savedTheme = localStorage.getItem('n5_theme');
@@ -239,8 +292,9 @@ export default function App() {
     }
   });
   const [practiceMode, setPracticeMode] = useState('daily');
-  const [quizMode, setQuizMode] = useState('jp-to-en'); // 'jp-to-en' | 'en-to-jp' | 'mixed'
+  const [quizMode, setQuizMode] = useState('kanji-to-kana');
   const [quizLength, setQuizLength] = useState(10); // 5 | 10 | 15
+  const [japaneseVoices, setJapaneseVoices] = useState([]);
 
   // Navigation: 'topics' | 'browse' | 'quiz' | 'results'
   const [view, setView] = useState('topics');
@@ -255,6 +309,8 @@ export default function App() {
   const [quizQuestions, setQuizQuestions] = useState([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
+  const [isAnswerConfirmed, setIsAnswerConfirmed] = useState(false);
+  const [speechError, setSpeechError] = useState('');
   const [answersLog, setAnswersLog] = useState([]);
   const nextQuestionButtonRef = useRef(null);
 
@@ -279,13 +335,43 @@ export default function App() {
   }, [isDarkMode]);
 
   useEffect(() => {
-    if (selectedOption !== null) {
+    try {
+      localStorage.setItem('n5_voice_enabled', String(isVoiceEnabled));
+    } catch (error) {
+      console.error('Failed to save voice preference', error);
+    }
+
+    if (!isVoiceEnabled && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }, [isVoiceEnabled]);
+
+  useEffect(() => {
+    if (!('speechSynthesis' in window)) return undefined;
+
+    const updateJapaneseVoices = () => {
+      setJapaneseVoices(
+        window.speechSynthesis
+          .getVoices()
+          .filter((voice) => voice.lang.toLowerCase().startsWith('ja'))
+      );
+    };
+
+    updateJapaneseVoices();
+    window.speechSynthesis.addEventListener('voiceschanged', updateJapaneseVoices);
+    return () => {
+      window.speechSynthesis.removeEventListener('voiceschanged', updateJapaneseVoices);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isAnswerConfirmed) {
       nextQuestionButtonRef.current?.scrollIntoView({
         behavior: 'smooth',
         block: 'center'
       });
     }
-  }, [selectedOption]);
+  }, [isAnswerConfirmed]);
 
   const vocabCategories = useMemo(
     () => Array.from(new Set(N5_VOCAB_LIST.map((v) => v.category))),
@@ -415,13 +501,17 @@ export default function App() {
     // For Kanji → Kana mode, prefer entries that actually have kanji different from furigana
     const kanjiOnly = entries.filter((e) => e.kanji && e.kanji !== e.furigana);
     const pool =
-      quizMode === 'kanji-to-kana' && kanjiOnly.length > 0 ? kanjiOnly : entries;
+      ['kanji-to-kana', 'kana-to-kanji'].includes(quizMode) && kanjiOnly.length > 0
+        ? kanjiOnly
+        : entries;
     const shuffled = [...pool].sort(() => random() - 0.5).slice(0, quizLength);
     const qs = generateVocabQuestions(shuffled, N5_VOCAB_LIST, quizMode, random);
     setQuizTitle(title);
     setQuizQuestions(qs);
     setCurrentIndex(0);
     setSelectedOption(null);
+    setIsAnswerConfirmed(false);
+    setSpeechError('');
     setAnswersLog([]);
     setView('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -452,6 +542,8 @@ export default function App() {
     setQuizQuestions(deck);
     setCurrentIndex(0);
     setSelectedOption(null);
+    setIsAnswerConfirmed(false);
+    setSpeechError('');
     setAnswersLog([]);
     setView('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -509,24 +601,90 @@ export default function App() {
   const retryQuiz = () => {
     setCurrentIndex(0);
     setSelectedOption(null);
+    setIsAnswerConfirmed(false);
+    setSpeechError('');
     setAnswersLog([]);
     setView('quiz');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const speakJapanese = (text) => {
+    if (!isVoiceEnabled) return;
+    if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+      setSpeechError('Speech playback is not supported in this browser.');
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'ja-JP';
+    const japaneseVoice =
+      japaneseVoices.find((voice) => /google/i.test(voice.name)) ?? japaneseVoices[0];
+    if (japaneseVoice) utterance.voice = japaneseVoice;
+    utterance.onerror = () => {
+      setSpeechError('Could not play the pronunciation. Please try again.');
+    };
+
+    try {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(utterance);
+    } catch (error) {
+      console.error('Failed to play the pronunciation', error);
+      setSpeechError('Could not play the pronunciation. Please try again.');
+    }
+  };
+
   const handleSelectOption = (optionIdx) => {
-    if (selectedOption !== null) return;
     const currentQ = quizQuestions[currentIndex];
-    const isCorrect = optionIdx === currentQ.answer;
+    if (isAnswerConfirmed) return;
+
+    const option = currentQ.options[optionIdx];
+    const usesJapaneseAudio = shouldSpeakJapaneseAnswer(currentQ, option);
+    const confirmAnswer = () => {
+      const isCorrect = optionIdx === currentQ.answer;
+      setIsAnswerConfirmed(true);
+      setSpeechError('');
+      setAnswersLog((prev) => [
+        ...prev,
+        { question: currentQ, selected: optionIdx, isCorrect }
+      ]);
+    };
+
+    if (selectedOption === optionIdx) {
+      confirmAnswer();
+      return;
+    }
 
     setSelectedOption(optionIdx);
-    setAnswersLog((prev) => [...prev, { question: currentQ, selected: optionIdx, isCorrect }]);
+    setSpeechError('');
+
+    if (!usesJapaneseAudio || !isVoiceEnabled) return;
+
+    const matchingVocab = currentQ.vocabMeta
+      ? N5_VOCAB_LIST.find(
+          (entry) =>
+            entry.meaning === option ||
+            entry.kanji === option ||
+            entry.furigana === option ||
+            `${entry.kanji}（${entry.furigana}）` === option
+        )
+      : undefined;
+    const pronunciation =
+      (currentQ.questionType === 'kana-to-kanji' &&
+      option === currentQ.vocabMeta?.kanji
+        ? currentQ.vocabMeta.furigana
+        : matchingVocab?.furigana) ??
+      option.match(/（([^）]+)）/)?.[1] ??
+      option;
+    speakJapanese(pronunciation);
   };
 
   const handleNext = () => {
     if (currentIndex + 1 < quizQuestions.length) {
       setCurrentIndex((i) => i + 1);
       setSelectedOption(null);
+      setIsAnswerConfirmed(false);
+      setSpeechError('');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
       setView('results');
@@ -535,6 +693,10 @@ export default function App() {
   };
 
   const currentQ = quizQuestions[currentIndex];
+  const questionHasJapanese = currentQ && containsJapaneseText(currentQ.question);
+  const questionPronunciation = currentQ?.vocabMeta?.furigana ?? currentQ?.question;
+  const currentQuestionHasJapaneseAudio =
+    currentQ?.options.some((option) => shouldSpeakJapaneseAnswer(currentQ, option)) ?? false;
 
   return (
     <div
@@ -570,6 +732,27 @@ export default function App() {
             >
               {showRomaji ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
               <span className="hidden xs:inline">Romaji</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setIsVoiceEnabled((enabled) => !enabled);
+                setSpeechError('');
+              }}
+              aria-label={isVoiceEnabled ? 'Turn voice off' : 'Turn voice on'}
+              aria-pressed={isVoiceEnabled}
+              className={`p-2 rounded-full border transition-colors ${
+                isVoiceEnabled
+                  ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
+                  : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
+              }`}
+              title={isVoiceEnabled ? 'Turn voice off' : 'Turn voice on'}
+            >
+              {isVoiceEnabled ? (
+                <Volume2 className="w-4 h-4" />
+              ) : (
+                <VolumeX className="w-4 h-4" />
+              )}
             </button>
             <button
               type="button"
@@ -639,10 +822,10 @@ export default function App() {
                   {activeTab === 'Vocab' && (
                     <div className="inline-flex flex-wrap rounded-lg bg-slate-100 p-0.5 text-[11px] font-semibold">
                       {[
-                        { id: 'jp-to-en', label: 'JP → EN' },
-                        { id: 'en-to-jp', label: 'EN → JP' },
                         { id: 'kanji-to-kana', label: 'Kanji → Kana' },
-                        { id: 'mixed', label: 'Mix' }
+                        { id: 'kana-to-kanji', label: 'Kana → Kanji' },
+                        { id: 'en-to-jp', label: 'EN → JP' },
+                        { id: 'jp-to-en', label: 'JP → EN' }
                       ].map((m) => (
                         <button
                           key={m.id}
@@ -749,7 +932,9 @@ export default function App() {
                               item.topic,
                               item.questions,
                               item.shuffleOptions,
-                              item.category === 'N5 Pilot' ? quizLength : undefined
+                              ['N5 Pilot', 'Grammar'].includes(item.category)
+                                ? quizLength
+                                : undefined
                             )
                       }
                       className="group bg-white border border-slate-200 hover:border-indigo-300 rounded-xl p-4 text-left transition-all hover:shadow-sm flex flex-col gap-3"
@@ -811,6 +996,12 @@ export default function App() {
               </button>
             </div>
 
+            {speechError && (
+              <p className="text-sm text-red-600" role="status">
+                {speechError}
+              </p>
+            )}
+
             {/* Search Input */}
             <div className="relative">
               <Search className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -849,9 +1040,20 @@ export default function App() {
                     <span className="text-xs text-stone-500">{words.length} words</span>
                   </div>
                   {words.map((v, idx) => (
-                    <div
+                    <button
+                      type="button"
                       key={`${v.romaji}-${idx}`}
-                      className="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between gap-3"
+                      onClick={() => {
+                        setSpeechError('');
+                        speakJapanese(v.furigana);
+                      }}
+                      aria-label={
+                        isVoiceEnabled
+                          ? `Play pronunciation for ${v.kanji} (${v.furigana})`
+                          : 'Voice is off. Turn voice on to hear this pronunciation.'
+                      }
+                      title={isVoiceEnabled ? 'Play pronunciation' : 'Voice is off'}
+                      className="w-full bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
                     >
                       <div className="min-w-0">
                         <div className="flex items-baseline gap-2 flex-wrap">
@@ -868,7 +1070,12 @@ export default function App() {
                         <p className="text-sm font-semibold text-slate-700">{v.meaning}</p>
                         <span className="text-[10px] font-bold text-stone-400">{v.row}</span>
                       </div>
-                    </div>
+                      {isVoiceEnabled ? (
+                        <Volume2 className="w-4 h-4 shrink-0 text-indigo-600" aria-hidden="true" />
+                      ) : (
+                        <VolumeX className="w-4 h-4 shrink-0 text-slate-400" aria-hidden="true" />
+                      )}
+                    </button>
                   ))}
                 </section>
               ))}
@@ -897,15 +1104,40 @@ export default function App() {
               <div
                 className="h-full bg-indigo-600 rounded-full transition-all duration-300 ease-out"
                 style={{
-                  width: `${((currentIndex + (selectedOption !== null ? 1 : 0)) / quizQuestions.length) * 100}%`
+                  width: `${((currentIndex + (isAnswerConfirmed ? 1 : 0)) / quizQuestions.length) * 100}%`
                 }}
               />
             </div>
 
             <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center space-y-3 shadow-sm">
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-relaxed pt-1 break-words">
-                {currentQ.question}
-              </h2>
+              <div className="flex items-center justify-center gap-2">
+                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 leading-relaxed pt-1 break-words">
+                  {currentQ.question}
+                </h2>
+                {questionHasJapanese && (
+                  <button
+                    type="button"
+                    disabled={!isVoiceEnabled}
+                    onClick={() => {
+                      setSpeechError('');
+                      speakJapanese(questionPronunciation);
+                    }}
+                    aria-label={
+                      isVoiceEnabled
+                        ? 'Play question pronunciation'
+                        : 'Voice is off'
+                    }
+                    title={isVoiceEnabled ? 'Play question pronunciation' : 'Voice is off'}
+                    className="p-2 rounded-full text-indigo-600 hover:bg-indigo-50 disabled:text-slate-400 disabled:cursor-not-allowed shrink-0"
+                  >
+                    {isVoiceEnabled ? (
+                      <Volume2 className="w-5 h-5" />
+                    ) : (
+                      <VolumeX className="w-5 h-5" />
+                    )}
+                  </button>
+                )}
+              </div>
 
               {currentQ.subtitleHint && (
                 <p className="text-base font-medium text-stone-500">
@@ -924,7 +1156,8 @@ export default function App() {
               {currentQ.options.map((opt, idx) => {
                 const isSelected = selectedOption === idx;
                 const isCorrect = idx === currentQ.answer;
-                const hasAnswered = selectedOption !== null;
+                const hasAnswered = isAnswerConfirmed;
+                const optionUsesJapaneseAudio = shouldSpeakJapaneseAnswer(currentQ, opt);
 
                 let btnStyle =
                   'bg-white border-slate-200 text-slate-800 hover:border-indigo-300 hover:bg-slate-50 active:scale-[0.99]';
@@ -941,6 +1174,9 @@ export default function App() {
                     btnStyle = 'bg-slate-50 border-slate-200 text-slate-400 opacity-75';
                     badgeStyle = 'bg-slate-200 text-slate-500';
                   }
+                } else if (isSelected) {
+                  btnStyle = 'bg-indigo-50 border-indigo-400 text-indigo-900 ring-1 ring-indigo-300';
+                  badgeStyle = 'bg-indigo-600 text-white';
                 }
 
                 return (
@@ -967,12 +1203,29 @@ export default function App() {
                     {hasAnswered && isSelected && !isCorrect && (
                       <XCircle className="w-5 h-5 text-red-500 shrink-0" />
                     )}
+                    {!hasAnswered && isSelected && optionUsesJapaneseAudio &&
+                      (isVoiceEnabled ? (
+                        <Volume2 className="w-5 h-5 text-indigo-600 shrink-0" />
+                      ) : (
+                        <VolumeX className="w-5 h-5 text-slate-400 shrink-0" />
+                      ))}
                   </button>
                 );
               })}
             </div>
 
-            {selectedOption !== null && (
+            {!isAnswerConfirmed && (
+              <p className="text-center text-sm text-indigo-700" role="status">
+                {speechError ||
+                  (selectedOption === null
+                    ? isVoiceEnabled && currentQuestionHasJapaneseAudio
+                      ? 'Tap a Japanese choice to hear its pronunciation, then tap it again to confirm.'
+                      : 'Tap a choice to select it, then tap it again to confirm.'
+                    : 'Tap the selected choice again to confirm your answer.')}
+              </p>
+            )}
+
+            {isAnswerConfirmed && (
               <div
                 className={`rounded-2xl p-5 border space-y-3 ${
                   selectedOption === currentQ.answer
