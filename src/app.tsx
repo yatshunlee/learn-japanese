@@ -55,6 +55,11 @@ function createSeededRandom(seed) {
 }
 
 const JAPANESE_AUDIO_QUESTION_TYPES = new Set(['kanji-to-kana', 'kana-to-kanji']);
+const VOICE_MODE_LABELS = {
+  on: 'Voice on',
+  'auto-question': 'Voice on with automatic question pronunciation',
+  off: 'Voice off'
+};
 
 function containsJapaneseText(text) {
   return /[\u3040-\u30ff\u3400-\u9fff]/.test(text);
@@ -272,14 +277,19 @@ export default function App() {
   });
 
   const [showRomaji, setShowRomaji] = useState(true);
-  const [isVoiceEnabled, setIsVoiceEnabled] = useState(() => {
+  const [voiceMode, setVoiceMode] = useState(() => {
     try {
-      return localStorage.getItem('n5_voice_enabled') !== 'false';
+      const savedVoiceMode = localStorage.getItem('n5_voice_mode');
+      if (Object.prototype.hasOwnProperty.call(VOICE_MODE_LABELS, savedVoiceMode)) {
+        return savedVoiceMode;
+      }
+      return localStorage.getItem('n5_voice_enabled') === 'false' ? 'off' : 'on';
     } catch (error) {
       console.error('Failed to read voice preference', error);
-      return true;
+      return 'on';
     }
   });
+  const isVoiceEnabled = voiceMode !== 'off';
   const [isDarkMode, setIsDarkMode] = useState(() => {
     try {
       const savedTheme = localStorage.getItem('n5_theme');
@@ -336,6 +346,7 @@ export default function App() {
 
   useEffect(() => {
     try {
+      localStorage.setItem('n5_voice_mode', voiceMode);
       localStorage.setItem('n5_voice_enabled', String(isVoiceEnabled));
     } catch (error) {
       console.error('Failed to save voice preference', error);
@@ -344,7 +355,7 @@ export default function App() {
     if (!isVoiceEnabled && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
-  }, [isVoiceEnabled]);
+  }, [isVoiceEnabled, voiceMode]);
 
   useEffect(() => {
     if (!('speechSynthesis' in window)) return undefined;
@@ -717,6 +728,17 @@ export default function App() {
     speakJapanese(questionPronunciation);
   };
 
+  useEffect(() => {
+    if (view === 'quiz' && voiceMode === 'auto-question' && questionHasJapanese) {
+      setSpeechError('');
+      speakJapanese(questionPronunciation);
+    }
+  }, [view, voiceMode, currentIndex, quizQuestions, questionHasJapanese, questionPronunciation]);
+
+  const nextVoiceMode =
+    voiceMode === 'on' ? 'auto-question' : voiceMode === 'auto-question' ? 'off' : 'on';
+  const voiceModeTitle = `${VOICE_MODE_LABELS[voiceMode]}. Click to switch to ${VOICE_MODE_LABELS[nextVoiceMode].toLowerCase()}.`;
+
   return (
     <div
       className="min-h-screen bg-slate-50 text-slate-800 flex flex-col pb-24 sm:pb-12"
@@ -755,22 +777,26 @@ export default function App() {
             <button
               type="button"
               onClick={() => {
-                setIsVoiceEnabled((enabled) => !enabled);
+                setVoiceMode(nextVoiceMode);
                 setSpeechError('');
               }}
-              aria-label={isVoiceEnabled ? 'Turn voice off' : 'Turn voice on'}
-              aria-pressed={isVoiceEnabled}
-              className={`p-2 rounded-full border transition-colors ${
+              aria-label={voiceModeTitle}
+              className={`relative p-2 rounded-full border transition-colors ${
                 isVoiceEnabled
                   ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
                   : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
               }`}
-              title={isVoiceEnabled ? 'Turn voice off' : 'Turn voice on'}
+              title={voiceModeTitle}
             >
               {isVoiceEnabled ? (
                 <Volume2 className="w-4 h-4" />
               ) : (
                 <VolumeX className="w-4 h-4" />
+              )}
+              {voiceMode === 'auto-question' && (
+                <span className="absolute -right-0.5 -top-0.5 rounded-full bg-indigo-600 px-1 text-[8px] font-bold leading-3 text-white">
+                  Q
+                </span>
               )}
             </button>
             <button
