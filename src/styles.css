@@ -15,6 +15,12 @@ textarea {
   font: inherit;
 }
 
+.text-slate-400,
+.text-stone-400,
+.text-stone-300 {
+  color: #64748b;
+}
+
 html.dark {
   color-scheme: dark;
 }
@@ -92,7 +98,7 @@ html.dark .text-stone-500 {
 html.dark .text-slate-400,
 html.dark .text-stone-400,
 html.dark .text-stone-300 {
-  color: #64748b;
+  color: #94a3b8;
 }
 
 html.dark .text-indigo-700,
