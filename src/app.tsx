@@ -656,8 +656,8 @@ export default function App() {
     const japaneseVoice =
       japaneseVoices.find((voice) => /google/i.test(voice.name)) ?? japaneseVoices[0];
     if (japaneseVoice) utterance.voice = japaneseVoice;
-    utterance.onerror = () => {
-      setSpeechError('Could not play the pronunciation. Please try again.');
+    utterance.onerror = (event) => {
+      console.error('Speech synthesis playback failed', event.error);
     };
 
     try {
@@ -666,7 +666,6 @@ export default function App() {
       window.speechSynthesis.speak(utterance);
     } catch (error) {
       console.error('Failed to play the pronunciation', error);
-      setSpeechError('Could not play the pronunciation. Please try again.');
     }
   };
 
@@ -889,8 +888,8 @@ export default function App() {
                   {activeTab === 'Vocab' && (
                     <div className="inline-flex flex-wrap rounded-lg bg-slate-100 p-0.5 text-[11px] font-semibold">
                       {[
-                        { id: 'kanji-to-kana', label: 'Kanji → Kana' },
                         { id: 'kana-to-kanji', label: 'Kana → Kanji' },
+                        { id: 'kanji-to-kana', label: 'Kanji → Kana' },
                         { id: 'en-to-jp', label: 'EN → JP' },
                         { id: 'jp-to-en', label: 'JP → EN' }
                       ].map((m) => (
