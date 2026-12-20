@@ -113,14 +113,24 @@ function getCounterNumberOrder(word) {
   return COUNT_NUMBER_ORDER.get(numberWord) ?? Number.POSITIVE_INFINITY;
 }
 
+function isCounterDefinition(word) {
+  return word.row === 'Counter' || word.kanji.startsWith('〜') || word.kanji === '番号';
+}
+
 function getNumberBrowseSections(words) {
   const numberOrder = new Map(BASIC_NUMBER_READINGS.map((reading, index) => [reading, index]));
   const measurementOrder = new Map(MEASUREMENT_READINGS.map((reading, index) => [reading, index]));
+  const isMeasurement = (word) => measurementOrder.has(word.furigana) || word.row === '円';
   const numbers = words
-    .filter((word) => numberOrder.has(word.furigana))
+    .filter(
+      (word) =>
+        numberOrder.has(word.furigana) &&
+        !isCounterDefinition(word) &&
+        !isMeasurement(word)
+    )
     .sort((a, b) => numberOrder.get(a.furigana) - numberOrder.get(b.furigana));
   const measurements = words
-    .filter((word) => measurementOrder.has(word.furigana) || word.row === '円')
+    .filter(isMeasurement)
     .sort((a, b) => {
       const getOrder = (word) =>
         measurementOrder.get(word.furigana) ?? measurementOrder.get('えん');
@@ -128,15 +138,12 @@ function getNumberBrowseSections(words) {
     });
   const counters = words.filter(
     (word) =>
-      !numberOrder.has(word.furigana) &&
-      !measurementOrder.has(word.furigana) &&
-      word.row !== '円'
+      !isMeasurement(word) &&
+      (isCounterDefinition(word) || !numberOrder.has(word.furigana))
   );
-  const counterDefinitions = counters.filter(
-    (word) => word.row === 'Counter' || word.kanji.startsWith('〜') || word.kanji === '番号'
-  );
+  const counterDefinitions = counters.filter(isCounterDefinition);
   const counterExamples = counters.filter(
-    (word) => word.row !== 'Counter' && !word.kanji.startsWith('〜') && word.kanji !== '番号'
+    (word) => !isCounterDefinition(word)
   ).sort(
     (a, b) =>
       getCounterGroupOrder(a) - getCounterGroupOrder(b) ||
@@ -176,8 +183,6 @@ function getQuestionPronunciation(question) {
 }
 
 function getVocabularyEntryForOption(question, option) {
-  if (!question?.vocabMeta) return undefined;
-
   return N5_VOCAB_LIST.find(
     (entry) =>
       entry.meaning === option ||

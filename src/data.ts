@@ -1,5 +1,5 @@
 import grammarCsv from '../data/grammar.csv?raw';
-import n5IntensiveCsv from '../data/n5_intensive.csv?raw';
+import n5IntensiveCsv from '../data/n5_intensive_new.csv?raw';
 import vocabularyCsv from '../data/vocabulary.csv?raw';
 
 export type VocabularyEntry = {
@@ -150,12 +150,13 @@ export const n5PilotQuestions: PilotQuestion[] = parseTable(n5IntensiveCsv, [
   'option_3',
   'option_4',
   'explanation',
+  'question_translation',
 ]).map((entry) => ({
   id: entry.id,
   category: 'N5 Pilot',
   topic: entry.category,
   question: entry.question,
-  subtitleHint: entry.type,
+  subtitleHint: entry.question_translation.split(' / ')[0].trim(),
   romaji: '',
   options: [entry.answer, entry.option_2, entry.option_3, entry.option_4],
   answer: 0,
