@@ -61,9 +61,92 @@ const VOICE_MODE_LABELS = {
   'auto-question': 'Voice on with automatic question pronunciation',
   off: 'Voice off'
 };
+const NUMBER_VOCAB_CATEGORY = 'numbers, counters & measurements';
+const BASIC_NUMBER_READINGS = [
+  'ぜろ', 'いち', 'に', 'さん', 'し', 'ご', 'ろく', 'はち',
+  'きゅう', 'く', 'じゅう', 'ひゃく', 'せん', 'まん', 'はん', 'はんぶん'
+];
+const MEASUREMENT_READINGS = ['きろ', 'ぐらむ', 'めーとる', 'り', 'えん'];
+const COUNTER_ROW_ORDER = [
+  'つ', '人', '枚', '本', '匹', '台', '個', '歳/才', '回', '階', '週', '週間', 'か月', '年'
+];
+const COUNTER_GROUPS_BY_MEANING = [
+  [/\bthings?\b/i, 'つ'],
+  [/\b(?:person|people)\b/i, '人'],
+  [/flat object/i, '枚'],
+  [/long object/i, '本'],
+  [/small animals?/i, '匹'],
+  [/machines?|vehicles?/i, '台'],
+  [/small objects?/i, '個'],
+  [/years? old|age/i, '歳/才'],
+  [/\btimes?\b/i, '回'],
+  [/floors?/i, '階'],
+  [/weeks?/i, '週'],
+  [/months?/i, 'か月'],
+  [/years?/i, '年']
+];
+const COUNT_NUMBER_ORDER = new Map([
+  ['one', 1], ['first', 1], ['two', 2], ['second', 2],
+  ['three', 3], ['third', 3], ['four', 4], ['fourth', 4],
+  ['five', 5], ['fifth', 5], ['six', 6], ['sixth', 6],
+  ['seven', 7], ['seventh', 7], ['eight', 8], ['eighth', 8],
+  ['nine', 9], ['ninth', 9], ['ten', 10], ['tenth', 10]
+]);
 
 function containsJapaneseText(text) {
   return /[\u3040-\u30ff\u3400-\u9fff]/.test(text);
+}
+
+function getCounterGroupOrder(word) {
+  const rowOrder = COUNTER_ROW_ORDER.indexOf(word.row);
+  if (rowOrder !== -1) return rowOrder;
+
+  const group = COUNTER_GROUPS_BY_MEANING.find(([pattern]) => pattern.test(word.meaning));
+  return group ? COUNTER_ROW_ORDER.indexOf(group[1]) : COUNTER_ROW_ORDER.length;
+}
+
+function getCounterNumberOrder(word) {
+  const numberWord = word.meaning.match(
+    /^(one|first|two|second|three|third|four|fourth|five|fifth|six|sixth|seven|seventh|eight|eighth|nine|ninth|ten|tenth)\b/i
+  )?.[1]?.toLowerCase();
+  return COUNT_NUMBER_ORDER.get(numberWord) ?? Number.POSITIVE_INFINITY;
+}
+
+function getNumberBrowseSections(words) {
+  const numberOrder = new Map(BASIC_NUMBER_READINGS.map((reading, index) => [reading, index]));
+  const measurementOrder = new Map(MEASUREMENT_READINGS.map((reading, index) => [reading, index]));
+  const numbers = words
+    .filter((word) => numberOrder.has(word.furigana))
+    .sort((a, b) => numberOrder.get(a.furigana) - numberOrder.get(b.furigana));
+  const measurements = words
+    .filter((word) => measurementOrder.has(word.furigana) || word.row === '円')
+    .sort((a, b) => {
+      const getOrder = (word) =>
+        measurementOrder.get(word.furigana) ?? measurementOrder.get('えん');
+      return getOrder(a) - getOrder(b);
+    });
+  const counters = words.filter(
+    (word) =>
+      !numberOrder.has(word.furigana) &&
+      !measurementOrder.has(word.furigana) &&
+      word.row !== '円'
+  );
+  const counterDefinitions = counters.filter(
+    (word) => word.row === 'Counter' || word.kanji.startsWith('〜') || word.kanji === '番号'
+  );
+  const counterExamples = counters.filter(
+    (word) => word.row !== 'Counter' && !word.kanji.startsWith('〜') && word.kanji !== '番号'
+  ).sort(
+    (a, b) =>
+      getCounterGroupOrder(a) - getCounterGroupOrder(b) ||
+      getCounterNumberOrder(a) - getCounterNumberOrder(b)
+  );
+
+  return [
+    { title: 'Numbers', words: numbers },
+    { title: 'Counters', words: [...counterDefinitions, ...counterExamples] },
+    { title: 'Measurements', words: measurements }
+  ].filter((section) => section.words.length > 0);
 }
 
 function normalizeJapanesePronunciation(text) {
@@ -92,44 +175,6 @@ function hiraganaToKatakana(text) {
       String.fromCharCode(character.charCodeAt(0) + 0x60)
     )
     .replace(/\s+/g, '');
-}
-
-// Curated hiragana pool for synthesizing plausible fallback distractors
-const HIRAGANA_POOL = [
-  'あ', 'い', 'う', 'え', 'お',
-  'か', 'き', 'く', 'け', 'こ',
-  'さ', 'し', 'す', 'せ', 'そ',
-  'た', 'ち', 'つ', 'て', 'と',
-  'な', 'に', 'ぬ', 'ね', 'の',
-  'は', 'ひ', 'ふ', 'へ', 'ほ',
-  'ま', 'み', 'む', 'め', 'も',
-  'や', 'ゆ', 'よ',
-  'ら', 'り', 'る', 'れ', 'ろ',
-  'わ', 'ん',
-  'が', 'ぎ', 'ぐ', 'げ', 'ご',
-  'ざ', 'じ', 'ず', 'ぜ', 'ぞ',
-  'だ', 'で', 'ど',
-  'ば', 'び', 'ぶ', 'べ', 'ぼ',
-  'ぱ', 'ぴ', 'ぷ', 'ぺ', 'ぽ'
-];
-
-// Synthesize a furigana distractor preserving the first and last characters
-function makeFakeFurigana(targetFurigana, seenSet, random) {
-  const firstChar = targetFurigana.slice(0, 1);
-  const endingChar = targetFurigana.slice(-1);
-  const targetLen = Math.max(3, targetFurigana.length);
-
-  for (let attempt = 0; ; attempt += 1) {
-    const candidateLen = targetLen + Math.floor(attempt / 25);
-    let middle = '';
-    for (let k = 0; k < candidateLen - 2; k += 1) {
-      middle += HIRAGANA_POOL[Math.floor(random() * HIRAGANA_POOL.length)];
-    }
-    const candidate = firstChar + middle + endingChar;
-    if (!seenSet.has(candidate)) {
-      return candidate;
-    }
-  }
 }
 
 // ============================================================================
@@ -174,27 +219,17 @@ function generateVocabQuestions(vocabEntries, allVocabPool, mode = 'jp-to-en', r
             v.furigana.slice(-1) === endingChar
         )
         .sort(() => random() - 0.5);
+      const fallbackPool = allVocabPool
+        .filter((v) => v.meaning !== entry.meaning && v.furigana !== entry.furigana)
+        .sort(() => random() - 0.5);
 
-      for (const candidate of sameBoundaryPool) {
+      for (const candidate of [...sameBoundaryPool, ...fallbackPool]) {
         if (distractors.length >= 3) break;
-        if (!seenFurigana.has(candidate.furigana)) {
+        if (!seenMeaning.has(candidate.meaning) && !seenFurigana.has(candidate.furigana)) {
+          seenMeaning.add(candidate.meaning);
           seenFurigana.add(candidate.furigana);
           distractors.push(candidate);
         }
-      }
-
-      // Priority 2: Synthesize furigana with the same first and last characters
-      while (distractors.length < 3) {
-        const fakeReading = makeFakeFurigana(entry.furigana, seenFurigana, random);
-        seenFurigana.add(fakeReading);
-        distractors.push({
-          kanji: '',
-          furigana: fakeReading,
-          romaji: '',
-          meaning: '',
-          row: entry.row,
-          isSynthetic: true
-        });
       }
     } else {
       const sameRowPool = allVocabPool.filter(
@@ -324,7 +359,7 @@ export default function App() {
     }
   });
   const [practiceMode, setPracticeMode] = useState('daily');
-  const [quizMode, setQuizMode] = useState('kanji-to-kana');
+  const [quizMode, setQuizMode] = useState('kana-to-kanji');
   const [quizLength, setQuizLength] = useState(10); // 5 | 10 | 15
   const [japaneseVoices, setJapaneseVoices] = useState([]);
 
@@ -525,7 +560,15 @@ export default function App() {
       if (!groups.has(item.category)) groups.set(item.category, []);
       groups.get(item.category).push(item);
     });
-    return Array.from(groups.entries());
+
+    return Array.from(groups.entries()).map(([category, words]) => ({
+      category,
+      wordCount: words.length,
+      sections:
+        category === NUMBER_VOCAB_CATEGORY
+          ? getNumberBrowseSections(words)
+          : [{ title: '', words }]
+    }));
   }, [filteredBrowseVocab]);
 
   // Start a quiz from a vocab list or static question list
@@ -538,7 +581,7 @@ export default function App() {
         ? kanjiOnly
         : entries;
     const shuffled = [...pool].sort(() => random() - 0.5).slice(0, quizLength);
-    const qs = generateVocabQuestions(shuffled, N5_VOCAB_LIST, quizMode, random);
+    const qs = generateVocabQuestions(shuffled, entries, quizMode, random);
     setQuizTitle(title);
     setQuizQuestions(qs);
     setCurrentIndex(0);
@@ -1099,49 +1142,58 @@ export default function App() {
 
             {/* Vocab List Groups */}
             <div className="space-y-6">
-              {groupedBrowseVocab.map(([category, words]) => (
-                <section key={category} className="space-y-2">
+              {groupedBrowseVocab.map(({ category, wordCount, sections }) => (
+                <section key={category} className="space-y-3">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-semibold text-slate-800">{category}</h3>
-                    <span className="text-xs text-stone-500">{words.length} words</span>
+                    <span className="text-xs text-stone-500">{wordCount} words</span>
                   </div>
-                  {words.map((v, idx) => (
-                    <button
-                      type="button"
-                      key={`${v.romaji}-${idx}`}
-                      onClick={() => {
-                        setSpeechError('');
-                        speakJapanese(v.furigana);
-                      }}
-                      aria-label={
-                        isVoiceEnabled
-                          ? `Play pronunciation for ${v.kanji} (${v.furigana})`
-                          : 'Voice is off. Turn voice on to hear this pronunciation.'
-                      }
-                      title={isVoiceEnabled ? 'Play pronunciation' : 'Voice is off'}
-                      className="w-full bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-baseline gap-2 flex-wrap">
-                          <span className="text-lg font-bold text-slate-900">{v.kanji}</span>
-                          {v.kanji !== v.furigana && (
-                            <span className="text-xs font-medium text-indigo-700">{v.furigana}</span>
-                          )}
-                        </div>
-                        {showRomaji && (
-                          <p className="text-[11px] font-medium text-stone-400">{v.romaji}</p>
-                        )}
-                      </div>
-                      <div className="text-right shrink-0 max-w-[50%]">
-                        <p className="text-sm font-semibold text-slate-700">{v.meaning}</p>
-                        <span className="text-[10px] font-bold text-stone-400">{v.row}</span>
-                      </div>
-                      {isVoiceEnabled ? (
-                        <Volume2 className="w-4 h-4 shrink-0 text-indigo-600" aria-hidden="true" />
-                      ) : (
-                        <VolumeX className="w-4 h-4 shrink-0 text-slate-400" aria-hidden="true" />
+                  {sections.map(({ title, words }) => (
+                    <div key={title || category} className="space-y-2">
+                      {title && (
+                        <h4 className="text-xs font-bold uppercase tracking-wide text-indigo-700">
+                          {title}
+                        </h4>
                       )}
-                    </button>
+                      {words.map((v, idx) => (
+                        <button
+                          type="button"
+                          key={`${v.romaji}-${idx}`}
+                          onClick={() => {
+                            setSpeechError('');
+                            speakJapanese(v.furigana);
+                          }}
+                          aria-label={
+                            isVoiceEnabled
+                              ? `Play pronunciation for ${v.kanji} (${v.furigana})`
+                              : 'Voice is off. Turn voice on to hear this pronunciation.'
+                          }
+                          title={isVoiceEnabled ? 'Play pronunciation' : 'Voice is off'}
+                          className="w-full bg-white border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50 rounded-xl px-4 py-3 flex items-center justify-between gap-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-baseline gap-2 flex-wrap">
+                              <span className="text-lg font-bold text-slate-900">{v.kanji}</span>
+                              {v.kanji !== v.furigana && (
+                                <span className="text-xs font-medium text-indigo-700">{v.furigana}</span>
+                              )}
+                            </div>
+                            {showRomaji && (
+                              <p className="text-[11px] font-medium text-stone-400">{v.romaji}</p>
+                            )}
+                          </div>
+                          <div className="text-right shrink-0 max-w-[50%]">
+                            <p className="text-sm font-semibold text-slate-700">{v.meaning}</p>
+                            <span className="text-[10px] font-bold text-stone-400">{v.row}</span>
+                          </div>
+                          {isVoiceEnabled ? (
+                            <Volume2 className="w-4 h-4 shrink-0 text-indigo-600" aria-hidden="true" />
+                          ) : (
+                            <VolumeX className="w-4 h-4 shrink-0 text-slate-400" aria-hidden="true" />
+                          )}
+                        </button>
+                      ))}
+                    </div>
                   ))}
                 </section>
               ))}
