@@ -11,6 +11,7 @@ import {
   EyeOff,
   Moon,
   Sun,
+  Info,
   FileSpreadsheet,
   Shuffle,
   ChevronRight,
@@ -63,6 +64,19 @@ const VOICE_MODE_LABELS = {
 
 function containsJapaneseText(text) {
   return /[\u3040-\u30ff\u3400-\u9fff]/.test(text);
+}
+
+function normalizeJapanesePronunciation(text) {
+  const withParticleReadings = text.replace(
+    /(^|[\s、。！？!?])([^\s、。！？!?]+)は(?=$|[\s、。！？!?])/g,
+    (match, boundary, stem) =>
+      stem === 'は' ? match : `${boundary}${stem}わ`
+  );
+
+  return withParticleReadings.replace(
+    /([\u3040-\u30ff])\s+([\u3040-\u30ff])/g,
+    '$1$2'
+  );
 }
 
 function shouldSpeakJapaneseAnswer(question, option) {
@@ -634,7 +648,9 @@ export default function App() {
       return;
     }
 
-    const pronunciationText = hiraganaToKatakana(text);
+    const pronunciationText = hiraganaToKatakana(
+      normalizeJapanesePronunciation(text)
+    );
     const utterance = new SpeechSynthesisUtterance(pronunciationText);
     utterance.lang = 'ja-JP';
     const japaneseVoice =
@@ -742,7 +758,7 @@ export default function App() {
 
   const nextVoiceMode =
     voiceMode === 'auto-question' ? 'on' : voiceMode === 'on' ? 'off' : 'auto-question';
-  const voiceModeTitle = `${VOICE_MODE_LABELS[voiceMode]}. Click to switch to ${VOICE_MODE_LABELS[nextVoiceMode].toLowerCase()}.`;
+  const voiceModeTitle = `${VOICE_MODE_LABELS[voiceMode]}. Click to switch to ${VOICE_MODE_LABELS[nextVoiceMode].toLowerCase()}. On iPhone, turn off Silent Mode to hear browser audio.`;
 
   return (
     <div
@@ -786,7 +802,7 @@ export default function App() {
                 setSpeechError('');
               }}
               aria-label={voiceModeTitle}
-              className={`relative p-2 rounded-full border transition-colors ${
+              className={`relative flex items-center gap-1.5 p-2 rounded-full border transition-colors ${
                 isVoiceEnabled
                   ? 'bg-indigo-50 border-indigo-200 text-indigo-700'
                   : 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
@@ -798,6 +814,7 @@ export default function App() {
               ) : (
                 <VolumeX className="w-4 h-4" />
               )}
+              <span className="text-xs font-semibold">Sound</span>
               {voiceMode === 'auto-question' && (
                 <span className="absolute -right-0.5 -top-0.5 rounded-full bg-indigo-600 px-1 text-[8px] font-bold leading-3 text-white">
                   Q
@@ -1133,6 +1150,54 @@ export default function App() {
           </div>
         )}
 
+        {view === 'howto' && (
+          <div className="space-y-5">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900">How to</h2>
+              <p className="mt-1 text-sm text-stone-500">
+                Add this study tool to your iPhone Home Screen and choose a practice rhythm.
+              </p>
+            </div>
+
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <h3 className="font-bold text-slate-900">Add to Home Screen on iPhone</h3>
+              <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-slate-700">
+                <li>Open this page in Safari.</li>
+                <li>Tap the Share button (the square with an arrow pointing up).</li>
+                <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+                <li>
+                  If <strong>Open as Web App</strong> is shown, turn it on, then tap{' '}
+                  <strong>Add</strong>.
+                </li>
+              </ol>
+              <p className="text-xs leading-relaxed text-stone-500">
+                The app icon will appear on your Home Screen. Open it from there for a
+                standalone app-style window.
+              </p>
+            </section>
+
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <h3 className="font-bold text-slate-900">Choose a practice mode</h3>
+              <div className="space-y-3 text-sm leading-relaxed text-slate-700">
+                <div>
+                  <h4 className="font-semibold text-indigo-700">Daily — build a habit</h4>
+                  <p>
+                    Questions stay consistent for the day and change at midnight Hong Kong
+                    time (HKT). Start a new quiz after midnight to get the new daily set.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-indigo-700">Random — prepare for JLPT</h4>
+                  <p>
+                    Get a fresh random selection and order each time you start a quiz. Use
+                    it for varied review before your JLPT test.
+                  </p>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
         {/* ==================== VIEW: ACTIVE QUIZ ==================== */}
         {view === 'quiz' && currentQ && (
           <div className="space-y-4">
@@ -1311,7 +1376,7 @@ export default function App() {
                 {speechError ||
                   (selectedOption === null
                     ? isVoiceEnabled && currentQuestionHasJapaneseAudio
-                      ? 'Tap a Japanese choice to hear its pronunciation, then tap it again to confirm.'
+                      ? 'Tap a Japanese choice to hear its pronunciation, then tap it again to confirm. If there is no sound on iPhone, turn off Silent Mode.'
                       : 'Tap a choice to select it, then tap it again to confirm.'
                     : 'Tap the selected choice again to confirm your answer.')}
               </p>
@@ -1460,10 +1525,15 @@ export default function App() {
       </main>
 
       {/* Mobile-First Bottom Navigation Bar */}
-      <nav className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 sm:hidden">
+      <nav
+        aria-label="Main navigation"
+        className="fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-stone-200 sm:hidden"
+      >
         <div className="max-w-md mx-auto flex items-center justify-around h-16 px-2">
           <button
+            type="button"
             onClick={() => setView('topics')}
+            aria-current={view === 'topics' || view === 'quiz' || view === 'results' ? 'page' : undefined}
             className={`flex flex-col items-center justify-center gap-1 w-20 py-1.5 rounded-xl transition-colors ${
               view === 'topics' || view === 'quiz' || view === 'results'
                 ? 'text-indigo-700'
@@ -1475,13 +1545,27 @@ export default function App() {
           </button>
 
           <button
+            type="button"
             onClick={() => setView('browse')}
+            aria-current={view === 'browse' ? 'page' : undefined}
             className={`flex flex-col items-center justify-center gap-1 w-20 py-1.5 rounded-xl transition-colors ${
               view === 'browse' ? 'text-indigo-700' : 'text-slate-400'
             }`}
           >
             <List className="w-5 h-5" />
             <span className="text-[11px] font-bold">Browse</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setView('howto')}
+            aria-current={view === 'howto' ? 'page' : undefined}
+            className={`flex flex-col items-center justify-center gap-1 w-20 py-1.5 rounded-xl transition-colors ${
+              view === 'howto' ? 'text-indigo-700' : 'text-slate-400'
+            }`}
+          >
+            <Info className="w-5 h-5" />
+            <span className="text-[11px] font-bold">How to</span>
           </button>
 
         </div>
