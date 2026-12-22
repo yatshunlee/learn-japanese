@@ -1361,9 +1361,26 @@ export default function App() {
             <div>
               <h2 className="text-xl font-bold text-slate-900">How to</h2>
               <p className="mt-1 text-sm text-stone-500">
-                Add this study tool to your iPhone Home Screen and choose a practice rhythm.
+                Get started, hear pronunciation, and choose a practice rhythm.
               </p>
             </div>
+
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <h3 className="font-bold text-slate-900">Hear pronunciation on iPhone</h3>
+              <p className="text-sm leading-relaxed text-slate-700">
+                If you can’t hear the pronunciation, check that your media volume is turned
+                up. If your iPhone is still in Silent Mode, temporarily turn it off and try
+                again.
+              </p>
+            </section>
+
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
+              <h3 className="font-bold text-slate-900">New to Japanese?</h3>
+              <p className="text-sm leading-relaxed text-slate-700">
+                If you’re starting from scratch, learn hiragana and katakana with the MARU
+                Japanese app first, then come back here to practice.
+              </p>
+            </section>
 
             <section className="rounded-2xl border border-slate-200 bg-white p-5 space-y-3">
               <h3 className="font-bold text-slate-900">Add to Home Screen on iPhone</h3>
