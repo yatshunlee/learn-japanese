@@ -89,6 +89,18 @@ function parseTable(csv: string, requiredHeaders: string[]): Record<string, stri
   });
 }
 
+function hideKanjiMeaningHint(questionTranslation: string): string {
+  const englishTranslation = questionTranslation.split(' / ')[0].trim();
+  const closingQuote = englishTranslation.indexOf('」');
+  const questionMark = englishTranslation.indexOf('?', closingQuote + 1);
+
+  if (closingQuote !== -1 && questionMark !== -1) {
+    return `${englishTranslation.slice(0, closingQuote + 1)}${englishTranslation.slice(questionMark)}`;
+  }
+
+  return englishTranslation;
+}
+
 export const vocabularyList: VocabularyEntry[] = parseTable(vocabularyCsv, [
   'kanji',
   'furigana',
@@ -156,7 +168,9 @@ export const n5PilotQuestions: PilotQuestion[] = parseTable(n5IntensiveCsv, [
   category: 'N5 Pilot',
   topic: entry.category,
   question: entry.question,
-  subtitleHint: entry.question_translation.split(' / ')[0].trim(),
+  subtitleHint: entry.type === '3 Hiragana→Kanji'
+    ? hideKanjiMeaningHint(entry.question_translation)
+    : entry.question_translation.split(' / ')[0].trim(),
   romaji: '',
   options: [entry.answer, entry.option_2, entry.option_3, entry.option_4],
   answer: 0,
